@@ -7,9 +7,10 @@ const Experience = () => {
   return (
     <section id="experience" style={{ paddingBottom: '20px', paddingTop: '20px' }}>
       <div className="container">
-        <div className="s-lbl fi">03 / Experience</div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '30px' }}>
-          <h2 className="s-title fi d1" style={{ marginBottom: 0 }}>Where I've <em>Been</em></h2>
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+          <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
+            <span className="doodle-num">03</span> Experience
+          </h2>
         </div>
 
         <div id="exp-list" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1px', backgroundColor: 'var(--border)', padding: 0 }}>

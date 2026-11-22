@@ -7,9 +7,10 @@ const About = () => {
   return (
     <section id="about" style={{ paddingBottom: '40px', paddingTop: '40px' }}>
       <div className="container">
-        <div className="s-lbl fi">01 / About</div>
-        <div className="s-header-row">
-          <h2 className="s-title fi d1" style={{ marginBottom: 0 }}>Where <em>code</em> meets <em>intelligence</em></h2>
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+          <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
+            <span className="doodle-num">01</span> About
+          </h2>
         </div>
 
         <div className="about-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1px', backgroundColor: 'var(--border)', alignItems: 'stretch' }}>

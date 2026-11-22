@@ -159,9 +159,10 @@ const Services = () => {
       `}</style>
 
       <div className="container">
-        <div className="s-lbl fi" style={{ marginBottom: '10px' }}>06 / Services</div>
-        <div className="services-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
-          <h2 className="s-title fi d1" style={{ marginBottom: 0, fontSize: 'clamp(42px, 6vw, 64px)' }}>How  can I <em>Help You ?</em></h2>
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+          <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
+            <span className="doodle-num">06</span> Services
+          </h2>
         </div>
 
         <div className="services-grid" style={{

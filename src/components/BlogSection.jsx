@@ -12,9 +12,10 @@ const BlogSection = () => {
   return (
     <section id="blog">
       <div className="container">
-        <div className="s-lbl fi">07 / Blog</div>
-        <div className="s-header-row">
-          <h2 className="s-title fi d1" style={{marginBottom:0}}>Latest<br/><em>Writing</em></h2>
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+          <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
+            <span className="doodle-num">07</span> Blog
+          </h2>
           {blogs && blogs.length > 3 && (
             <button 
               onClick={() => setShowAll(!showAll)} 

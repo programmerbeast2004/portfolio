@@ -7,8 +7,11 @@ const Testimonials = () => {
   return (
     <section id="testimonials">
       <div className="container">
-        <div className="s-lbl fi">06 / Testimonials</div>
-        <h2 className="s-title fi d1">What people<br/><em>say</em></h2>
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+          <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
+            <span className="doodle-num">06</span> Testimonials
+          </h2>
+        </div>
         <div className="testi-g fi d2" id="testi-grid">
           {testimonials && testimonials.map((testi, idx) => (
             <div key={idx} className="testi-c">

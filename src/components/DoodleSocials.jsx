@@ -8,12 +8,12 @@ const DoodleSocials = () => {
   const coffeeUrl = personal.buy_me_a_coffee_url || socialUrls?.coffee || '#';
 
   const icons = {
-    github: <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.9 3.18 9.06 7.6 10.53.56.1.77-.24.77-.54v-1.9c-3.09.67-3.74-1.49-3.74-1.49-.5-1.28-1.22-1.62-1.22-1.62-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.67 2.57 1.19 3.2.91.1-.71.38-1.2.7-1.47-2.47-.28-5.07-1.23-5.07-5.5 0-1.22.43-2.21 1.13-2.99-.11-.28-.49-1.41.11-2.93 0 0 .92-.29 3.02 1.14.88-.24 1.82-.36 2.76-.36s1.88.12 2.76.36c2.1-1.43 3.02-1.14 3.02-1.14.6 1.52.22 2.65.11 2.93.7.78 1.13 1.77 1.13 2.99 0 4.28-2.61 5.22-5.09 5.49.39.33.73.98.73 1.98v2.94c0 .3.2.65.78.54 4.41-1.47 7.59-5.63 7.59-10.53C23.25 5.48 18.27.5 12 .5z"/></svg>,
-    linkedin: <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM.2 8h4.6v14H.2V8zm7.8 0h4.4v1.9h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.48 3.04 5.48 7v7.47h-4.6v-6.62c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.53 1.72-2.53 3.5v6.73H8V8z"/></svg>,
-    twitter: <svg viewBox="0 0 100 100"><path d="M53.564 38.947 87.066 0h-7.941L50.033 33.816 26.801 0H0l35.136 51.137L0 91.977h7.941l30.722 -35.712 24.54 35.712H90L53.561 38.947zM42.686 51.588l-3.56 -5.093L10.8 5.977h12.194l22.86 32.699 3.56 5.093 29.714 42.503H66.935L42.686 51.591z"/></svg>,
-    mail: <svg viewBox="0 0 100 100"><path d="M20 80A12 12 0 0 1 8 68v-40A12 12 0 0 1 20 16h56A12 12 0 0 1 88 28v40A12 12 0 0 1 76 80zm10.5 -47.12a4 4 0 1 0 -5.001 6.24l15.001 12.004a12 12 0 0 0 15.001 0l15.001 -12a4 4 0 1 0 -5.001 -6.247l-15.001 12a4 4 0 0 1 -5.001 0z"/></svg>,
+    github: <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.9 3.18 9.06 7.6 10.53.56.1.77-.24.77-.54v-1.9c-3.09.67-3.74-1.49-3.74-1.49-.5-1.28-1.22-1.62-1.22-1.62-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.67 2.57 1.19 3.2.91.1-.71.38-1.2.7-1.47-2.47-.28-5.07-1.23-5.07-5.5 0-1.22.43-2.21 1.13-2.99-.11-.28-.49-1.41.11-2.93 0 0 .92-.29 3.02 1.14.88-.24 1.82-.36 2.76-.36s1.88.12 2.76.36c2.1-1.43 3.02-1.14 3.02-1.14.6 1.52.22 2.65.11 2.93.7.78 1.13 1.77 1.13 2.99 0 4.28-2.61 5.22-5.09 5.49.39.33.73.98.73 1.98v2.94c0 .3.2.65.78.54 4.41-1.47 7.59-5.63 7.59-10.53C23.25 5.48 18.27.5 12 .5z" /></svg>,
+    linkedin: <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM.2 8h4.6v14H.2V8zm7.8 0h4.4v1.9h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.48 3.04 5.48 7v7.47h-4.6v-6.62c0-1.58-.03-3.61-2.2-3.61-2.2 0-2.53 1.72-2.53 3.5v6.73H8V8z" /></svg>,
+    twitter: <svg viewBox="0 0 100 100"><path d="M53.564 38.947 87.066 0h-7.941L50.033 33.816 26.801 0H0l35.136 51.137L0 91.977h7.941l30.722 -35.712 24.54 35.712H90L53.561 38.947zM42.686 51.588l-3.56 -5.093L10.8 5.977h12.194l22.86 32.699 3.56 5.093 29.714 42.503H66.935L42.686 51.591z" /></svg>,
+    mail: <svg viewBox="0 0 100 100"><path d="M20 80A12 12 0 0 1 8 68v-40A12 12 0 0 1 20 16h56A12 12 0 0 1 88 28v40A12 12 0 0 1 76 80zm10.5 -47.12a4 4 0 1 0 -5.001 6.24l15.001 12.004a12 12 0 0 0 15.001 0l15.001 -12a4 4 0 1 0 -5.001 -6.247l-15.001 12a4 4 0 0 1 -5.001 0z" /></svg>,
     leetcode: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ fill: 'none' }}><path d="M16 4 L6 13 L10.5 17" /><path d="M10.5 17 C 17 23, 22 14, 14 7" /><line x1="9" y1="13" x2="19" y2="13" /></svg>,
-    codeforces: <svg viewBox="0 0 24 24"><path d="M4.5 7.5v12h3v-12h-3zm6-3v15h3v-15h-3zm6 5.5v9.5h3v-9.5h-3z"/></svg>
+    codeforces: <svg viewBox="0 0 24 24"><path d="M4.5 7.5v12h3v-12h-3zm6-3v15h3v-15h-3zm6 5.5v9.5h3v-9.5h-3z" /></svg>
   };
 
   const socialsList = [
@@ -42,24 +42,24 @@ const DoodleSocials = () => {
               </li>
             ))}
           </ul>
-          
+
           <div className="doodle-btns-wrapper">
             <a href="/resume" onClick={(e) => { e.preventDefault(); if (window.Router) window.Router.showResume(); }} className="doodle-action-btn doodle-resume-btn">
-              <svg viewBox="0 0 24 24" fill="currentColor" style={{width:'16px',height:'16px', marginRight: '7px', transform: 'rotate(-4deg)'}}>
-                <path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/>
+              <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: '16px', height: '16px', marginRight: '7px', transform: 'rotate(-4deg)' }}>
+                <path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z" />
               </svg>
               DOWNLOAD RESUME
             </a>
 
-            <a 
-              href={coffeeUrl} 
-              target="_blank" 
-              rel="noreferrer" 
+            <a
+              href={coffeeUrl}
+              target="_blank"
+              rel="noreferrer"
               className="doodle-action-btn doodle-coffee-btn"
               title="Buy Me a Coffee"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" style={{width:'16px',height:'16px', marginRight: '7px', transform: 'rotate(-3deg)'}}>
-                <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/>
+              <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: '16px', height: '16px', marginRight: '7px', transform: 'rotate(-3deg)' }}>
+                <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z" />
               </svg>
               BUY ME A COFFEE
             </a>
@@ -92,7 +92,7 @@ const StyledWrapper = styled.div`
     border-radius: 16px; /* Straight, clean rounded corners */
 
     /* Heavy pop-art pencil shadow - perfectly matches theme */
-    box-shadow: 6px 8px 0px #0b0c10; /* Always black shadow so it doesn't blob outside in dark mode */
+    box-shadow: 6px 8px 0px var(--text);
 
     /* MAGIC TRICK: Applies the SVG pencil texture to the whole box! */
     filter: url(#pencil-texture);
@@ -126,8 +126,9 @@ const StyledWrapper = styled.div`
     }
     .doodle-action-btn {
       padding: 9px 16px !important;
-      font-size: 11px !important;
-      letter-spacing: 1.5px !important;
+      font-size: 11.5px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.8px !important;
       border-width: 2.5px !important;
       box-shadow: 3px 4px 0px var(--text) !important;
     }
@@ -192,13 +193,13 @@ const StyledWrapper = styled.div`
     width: 46px; /* Elegant, large touch targets */
     height: 46px;
     text-decoration: none;
-    /* Force light pastel color even on dark backgrounds */
+    /* Original light pastel color inside */
     background-color: color-mix(in srgb, var(--brand-color) 20%, #ffffff);
 
-    /* ALWAYS black hand-drawn circles */
-    border: 3px solid #0b0c10;
+    /* Outer border and shadow react dynamically to theme toggle */
+    border: 3px solid var(--text);
     border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-    box-shadow: 3px 4px 0px #0b0c10; /* ALWAYS black shadow */
+    box-shadow: 3px 4px 0px var(--text);
 
     transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
@@ -209,15 +210,24 @@ const StyledWrapper = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #0b0c10; /* ALWAYS black icon */
+    color: #0b0c10; /* Original black icon inside */
+    fill: currentColor;
     transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
   /* Hover state adapts to contrast */
+  .doodle-link:hover {
+    transform: scale(1.1);
+    box-shadow: 5px 6px 0px var(--text);
+    animation: child-wiggle 0.3s ease-in-out infinite alternate;
+    background-color: var(--brand-color) !important;
+    border-radius: 60% 40% 40% 60% / 50% 50% 40% 60%;
+  }
+
   .doodle-link:hover .doodle-svg-wrapper {
-    color: #ffffff; /* ALWAYS white on hover */
-    fill: #ffffff;
-    filter: drop-shadow(1px 1px 0px #0b0c10);
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.5));
     transform: rotate(15deg) scale(1.15);
   }
 
@@ -244,11 +254,13 @@ const StyledWrapper = styled.div`
     color: var(--bg); /* Reversed text */
     padding: 12px 24px;
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
+    font-weight: 900 !important;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     text-decoration: none;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     border: 3px solid var(--text); /* Adapts to theme */
     box-shadow: 4px 5px 0px var(--text); /* Adapts to theme */
     transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);

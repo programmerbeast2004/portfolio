@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ExternalLink, Code, Calendar, Clock, IdCard, CheckCircle } from 'lucide-react';
 import { portfolioConfig as STATE } from '../data/config';
+import Bookshelf from './Bookshelf';
 
 // Utility for escaping text
 const esc = (str) => {
@@ -14,7 +15,11 @@ export const BlogListPage = () => {
     <div id="blog-list-page" className="page sub-p active">
       <div className="container">
         <Link to="/" className="back-l"><ArrowLeft size={16} />Portfolio</Link>
-        <div className="s-lbl">Writing</div><h1 className="s-title">All <em>Posts</em></h1>
+        <div className="s-header-row" style={{ marginTop: '20px', marginBottom: '36px' }}>
+          <h1 className="doodle-title" style={{ margin: 0 }}>
+            <span className="doodle-num">Blog</span> All Posts
+          </h1>
+        </div>
         <div className="all-blog-g" id="all-blog-grid">
           {STATE.blogs.map(b => (
             <Link to={`/blog/${b.id}`} className="blog-c" key={b.id} style={{textDecoration:'none'}}>
@@ -66,44 +71,88 @@ export const BlogPostPage = () => {
 };
 
 export const ProjListPage = () => {
-  const projects = STATE.projects || [];
+  const allProjects = STATE.projects || [];
+  const [filter, setFilter] = React.useState('all'); // 'all', 'featured', 'archive'
+
+  const filteredProjects = React.useMemo(() => {
+    if (filter === 'featured') return allProjects.filter(p => p.featured);
+    if (filter === 'archive') return allProjects.filter(p => !p.featured);
+    return allProjects;
+  }, [allProjects, filter]);
+
   return (
     <div id="proj-page" className="page sub-p active">
       <div className="container" id="proj-page-cont">
         <Link to="/" className="back-l">
           <ArrowLeft size={16} />Portfolio
         </Link>
-        <div className="s-lbl">Projects</div>
-        <h1 className="s-title">All <em>Work</em></h1>
-        <div className="proj-g" id="all-proj-grid">
-          {projects.length === 0 ? (
-            <p style={{color:'var(--muted)'}}>No projects found.</p>
-          ) : (
-            projects.map((p, idx) => (
-              <Link to={`/projects/${p.id}`} className="proj-c" key={p.id} style={{textDecoration:'none', display: 'flex', flexDirection: 'column', padding: '32px', gap: '16px'}}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <div className="proj-n" style={{ marginBottom: '8px' }}>0{idx + 1}</div>
-                    <h3 className="proj-t" style={{ margin: 0 }}>{esc(p.title)}</h3>
-                  </div>
-                  {p.featured && <div className="feat-b" style={{ position: 'static', marginTop: '4px' }}>Featured</div>}
-                </div>
-                
-                {p.screenshot_url && (
-                  <div className="proj-img" style={{ marginBottom: 0 }}>
-                    <img src={p.screenshot_url} alt={esc(p.title)} />
-                  </div>
-                )}
-                
-                <p className="proj-d" style={{ margin: 0, flex: 1 }}>{esc(p.description)}</p>
-                
-                <div className="proj-tags" style={{ margin: 0, gap: '6px' }}>
-                  {(p.tech || []).slice(0, 4).map((t, i) => <span key={i} className="ptag">{esc(t)}</span>)}
-                </div>
-              </Link>
-            ))
-          )}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px', marginTop: '20px', marginBottom: '36px' }}>
+          <h1 className="doodle-title" style={{ margin: 0 }}>
+            <span className="doodle-num">Projects</span> All Works
+          </h1>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button
+              type="button"
+              onClick={() => setFilter('all')}
+              className={`ptag ${filter === 'all' ? 'active' : ''}`}
+              style={{
+                cursor: 'pointer',
+                padding: '6px 14px',
+                borderRadius: '999px',
+                background: filter === 'all' ? 'var(--text)' : 'var(--tag-bg)',
+                color: filter === 'all' ? 'var(--bg)' : 'var(--text)',
+                border: '1px solid var(--border)',
+                fontWeight: 500,
+                transition: 'all 0.2s ease',
+              }}
+            >
+              All ({allProjects.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilter('featured')}
+              className={`ptag ${filter === 'featured' ? 'active' : ''}`}
+              style={{
+                cursor: 'pointer',
+                padding: '6px 14px',
+                borderRadius: '999px',
+                background: filter === 'featured' ? 'var(--text)' : 'var(--tag-bg)',
+                color: filter === 'featured' ? 'var(--bg)' : 'var(--text)',
+                border: '1px solid var(--border)',
+                fontWeight: 500,
+                transition: 'all 0.2s ease',
+              }}
+            >
+              Featured ({allProjects.filter(p => p.featured).length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilter('archive')}
+              className={`ptag ${filter === 'archive' ? 'active' : ''}`}
+              style={{
+                cursor: 'pointer',
+                padding: '6px 14px',
+                borderRadius: '999px',
+                background: filter === 'archive' ? 'var(--text)' : 'var(--tag-bg)',
+                color: filter === 'archive' ? 'var(--bg)' : 'var(--text)',
+                border: '1px solid var(--border)',
+                fontWeight: 500,
+                transition: 'all 0.2s ease',
+              }}
+            >
+              Non-Featured ({allProjects.filter(p => !p.featured).length})
+            </button>
+          </div>
         </div>
+
+        {/* The Single Long Scrollable Bookshelf */}
+        {filteredProjects.length === 0 ? (
+          <p style={{color:'var(--muted)', padding: '40px 0'}}>No projects found in this shelf section.</p>
+        ) : (
+          <div style={{ width: '100%', margin: '20px 0 40px 0' }}>
+            <Bookshelf projects={filteredProjects} mode="scrollable" />
+          </div>
+        )}
       </div>
       <div style={{height:'80px'}}></div>
     </div>
@@ -124,7 +173,7 @@ export const SingleProjPage = () => {
         </Link>
         <div className="sp-grid">
           <div>
-            <div className="s-lbl" style={{ marginBottom: '16px' }}>{p.type === 'app' ? 'Mobile App' : 'Web Project'}</div>
+            <div className="doodle-num" style={{ marginBottom: '16px', display: 'inline-flex' }}>{p.type === 'app' ? 'Mobile App' : 'Web Project'}</div>
             <h1 className="pp-title" style={{ fontSize: 'clamp(36px, 5vw, 64px)', marginBottom: '24px' }}>{esc(p.title)}</h1>
             <p className="pp-long" style={{ marginBottom: '36px' }}>{esc(p.long_description || p.description)}</p>
             
@@ -182,9 +231,10 @@ export const CertsListPage = () => {
         <Link to="/" className="back-l">
           <ArrowLeft size={16} />Portfolio
         </Link>
-        <div className="certs-page-header">
-          <div className="s-lbl">All Certifications</div>
-          <h1 className="s-title">All <em>Certificates</em></h1>
+        <div className="certs-page-header" style={{ marginTop: '20px', marginBottom: '36px' }}>
+          <h1 className="doodle-title" style={{ margin: 0 }}>
+            <span className="doodle-num">Certs</span> All Certificates
+          </h1>
           <p style={{fontSize:'13px',color:'var(--text2)'}}>
             {STATE.certifications.length} total certifications across {STATE.certSources.length} platforms.
           </p>
@@ -231,8 +281,9 @@ export const CertsSourcePage = () => {
             </span>
             <span className="certs-source-badge-name">{esc(source ? source.name : 'Certifications')}</span>
           </div>
-          <div className="s-lbl">Certifications</div>
-          <h1 className="s-title">{esc(source ? source.name : 'All')} <em>Certificates</em></h1>
+          <h1 className="doodle-title" style={{ marginTop: '16px', marginBottom: '12px' }}>
+            <span className="doodle-num">Certs</span> {esc(source ? source.name : 'All')} Certificates
+          </h1>
           <p style={{fontSize:'13px',color:'var(--text2)',maxWidth:'500px'}}>
             {certs.length} certificate{certs.length !== 1 ? 's' : ''} earned from {esc(source ? source.name : 'this platform')}.
           </p>

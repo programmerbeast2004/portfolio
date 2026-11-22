@@ -9,9 +9,10 @@ const Certs = () => {
   return (
     <section id="certs">
       <div className="container">
-        <div className="s-lbl fi">05 / Certifications</div>
-        <div className="s-header-row">
-          <h2 className="s-title fi d1" style={{marginBottom:0}}>Earned<br/><em>Credentials</em></h2>
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+          <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
+            <span className="doodle-num">05</span> Certifications
+          </h2>
           <Link to="/certs" className="doodle-btn doodle-btn-certs fi d2" title="View all credentials">
             <svg viewBox="0 0 24 24" fill="currentColor" style={{width:'15px', height:'15px', marginRight:'7px', transform: 'rotate(-3deg)'}}>
               <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>

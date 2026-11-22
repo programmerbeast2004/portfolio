@@ -168,11 +168,11 @@ export const portfolioConfig = {
     },
     {
       id: "proj_pico_photobooth",
-      title: "Comic Café Photobooth Studio",
+      title: "Pico",
       featured: true,
       type: "web",
-      description: "A beautiful 2D black-and-white comic-styled photobooth app. Snap photos, build a cute strip, add stickers, and download it — all in the browser.",
-      long_description: "A beautiful 2D black-and-white comic-styled photobooth app built with React + Tailwind CSS. Snap photos, build a cute strip, add stickers, and download it — all in the browser. No backend needed.\n\nFeatures include a live camera booth with countdown timers, 9 photo filters (Clear, B&W, Manga, Vintage, Dreamy, Sketch, Rosé, Fade, Comic), brightness and contrast adjustments, and a robust strip studio with 2/3/4-photo layouts. It also comes with 8 frame styles, 10 backgrounds, 40 draggable/resizable stickers, and a high-quality JPEG export feature.",
+      description: "Pico — A beautiful 2D black-and-white comic-styled photobooth app. Snap photos, build a cute strip, add stickers, and download it — all in the browser.",
+      long_description: "Pico is a beautiful 2D black-and-white comic-styled photobooth app built with React + Tailwind CSS. Snap photos, build a cute strip, add stickers, and download it — all in the browser. No backend needed.\n\nFeatures include a live camera booth with countdown timers, 9 photo filters (Clear, B&W, Manga, Vintage, Dreamy, Sketch, Rosé, Fade, Comic), brightness and contrast adjustments, and a robust strip studio with 2/3/4-photo layouts. It also comes with 8 frame styles, 10 backgrounds, 40 draggable/resizable stickers, and a high-quality JPEG export feature.",
       tech: ["React", "Tailwind CSS", "JavaScript", "html2canvas"],
       github_url: "https://github.com/programmerbeast2004/PICO",
       live_url: "https://pico.its-apoorv.me/",
@@ -210,7 +210,7 @@ export const portfolioConfig = {
     },
     {
       id: "5391a3f9-6d73-4a43-92ff-48888303fb9e",
-      title: "Mechanical Elevator Clock",
+      title: "MEL Clock",
       featured: false,
       type: "web",
       description: "A visually engaging elevator-style digital clock that simulates moving number towers using smooth animations.",

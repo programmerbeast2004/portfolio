@@ -7,9 +7,10 @@ const Contact = () => {
   return (
     <section id="contact" style={{ paddingBottom: '10px', paddingTop: '20px' }}>
       <div className="container">
-        <div className="s-lbl fi">08 / Contact</div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '24px' }}>
-          <h2 className="s-title fi d1" style={{ marginBottom: 0 }}>Let's build<br/>something <em>smart</em></h2>
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+          <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
+            <span className="doodle-num">08</span> Contact
+          </h2>
         </div>
 
         <div className="contact-g" style={{ display: 'flex', flexDirection: 'column' }}>

@@ -7,8 +7,11 @@ const Skills = () => {
   return (
     <section id="skills">
       <div className="container">
-        <div className="s-lbl fi">02 / Skills</div>
-        <h2 className="s-title fi d1">The <em>Stack</em></h2>
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+          <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
+            <span className="doodle-num">02</span> Skills
+          </h2>
+        </div>
         <div className="skills-g fi d2" id="skills-grid">
           {skills.map((group, i) => (
             <div key={i} className="skill-c">
