@@ -111,6 +111,57 @@ const StyledWrapper = styled.div`
     max-width: 100%;
   }
 
+  /* Compact layout for tablet split view (768px - 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .doodle-container {
+      padding: 12px 10px !important;
+      gap: 12px !important;
+      width: 100% !important;
+      max-width: 260px !important;
+      box-sizing: border-box !important;
+      margin: 8px auto 0 auto !important;
+    }
+    .doodle-icons-list {
+      gap: 6px !important;
+      justify-content: center !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      flex-wrap: nowrap !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .doodle-link {
+      width: 32px !important;
+      height: 32px !important;
+      border-width: 2px !important;
+      box-shadow: 2px 2.5px 0px var(--text) !important;
+    }
+    .doodle-svg-wrapper {
+      width: 16px !important;
+      height: 16px !important;
+    }
+    .doodle-action-btn {
+      padding: 7px 10px !important;
+      font-size: 10px !important;
+      letter-spacing: 0.5px !important;
+      border-width: 2px !important;
+      box-shadow: 2px 3px 0px var(--text) !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .doodle-action-btn svg {
+      width: 13px !important;
+      height: 13px !important;
+      margin-right: 4px !important;
+    }
+    .doodle-btns-wrapper {
+      gap: 8px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  }
+
   /* Responsive fixes so it doesn't overflow mobile screens */
   @media (max-width: 600px) {
     .doodle-container {

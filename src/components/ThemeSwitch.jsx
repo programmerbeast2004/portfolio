@@ -7,7 +7,7 @@ const ThemeSwitch = ({ theme, toggleTheme }) => {
   
   return (
     <SwitchWrapper 
-      onClick={toggleTheme} 
+      onClick={(e) => toggleTheme && toggleTheme(e)} 
       aria-label="Toggle theme"
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
@@ -34,8 +34,9 @@ const SwitchWrapper = styled.button`
   align-items: center;
   padding: 0 4px;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  margin-right: 16px;
+  margin: 0;
   outline: none;
+  flex-shrink: 0;
   
   &:hover {
     border-color: var(--text2);

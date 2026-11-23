@@ -799,50 +799,95 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
   // Keyboard navigation for open book modal (ESC closes)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (openBookIndex === null) return;
-      if (e.key === 'Escape') {
-        setOpenBookIndex(null);
+      if (openBookIndex !== null) {
+        if (e.key === 'Escape') {
+          setOpenBookIndex(null);
+        }
+      } else {
+        if (e.key === 'ArrowLeft') {
+          handlePrevBook();
+        } else if (e.key === 'ArrowRight') {
+          handleNextBook();
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [openBookIndex]);
+  }, [openBookIndex, projects.length]);
 
-  // Smoothly center active single book on small devices / mobile with deterministic pitch (Zero jerk)
+  // Mobile / desktop smooth arrow navigation (Infinite Cycling)
+  const handlePrevBook = (e) => {
+    e?.stopPropagation();
+    isNavigatingRef.current = true;
+    setActiveIdx((prev) => (prev > 0 ? prev - 1 : projects.length - 1));
+    setTimeout(() => {
+      isNavigatingRef.current = false;
+    }, 450);
+  };
+
+  const handleNextBook = (e) => {
+    e?.stopPropagation();
+    isNavigatingRef.current = true;
+    setActiveIdx((prev) => (prev < projects.length - 1 ? prev + 1 : 0));
+    setTimeout(() => {
+      isNavigatingRef.current = false;
+    }, 450);
+  };
+
+  // Smoothly center active single book across devices
   useEffect(() => {
     if (!scrollRef.current) return;
     const container = scrollRef.current;
 
-    if (window.innerWidth <= 768) {
-      // Deterministic mobile pitch: 44px slot + 12px gap = 56px
-      // Direct, instantaneous target calculation prevents fluctuating layout jerks
+    if (window.innerWidth < 768) {
+      // Mobile: Deterministic pitch (44px slot + 12px gap = 56px)
       const targetScroll = activeIdx * 56;
       container.scrollTo({
         left: targetScroll,
         behavior: 'smooth'
       });
     } else {
-      // Desktop: Keep active book gracefully centered or in view
+      // Tablet & Desktop: Gracefully center active book in view
       const activeElem = container.querySelector('.shelf-book-slot.is-active');
       if (activeElem) {
         const containerLeft = container.scrollLeft;
         const containerWidth = container.offsetWidth;
         const elemLeft = activeElem.offsetLeft;
         const elemWidth = activeElem.offsetWidth;
-        if (elemLeft < containerLeft + 80) {
+        const targetScroll = elemLeft - (containerWidth / 2) + (elemWidth / 2);
+        container.scrollTo({
+          left: Math.max(0, targetScroll),
+          behavior: 'smooth'
+        });
+      }
+    }
+  }, [activeIdx]);
+
+  // Keep center alignment on window resize
+  useEffect(() => {
+    const handleResize = () => {
+      if (!scrollRef.current) return;
+      if (window.innerWidth < 768) {
+        scrollRef.current.scrollTo({
+          left: activeIdx * 56,
+          behavior: 'auto'
+        });
+      } else {
+        const container = scrollRef.current;
+        const activeElem = container.querySelector('.shelf-book-slot.is-active');
+        if (activeElem) {
+          const containerWidth = container.offsetWidth;
+          const targetScroll = activeElem.offsetLeft - (containerWidth / 2) + (activeElem.offsetWidth / 2);
           container.scrollTo({
-            left: Math.max(0, elemLeft - 100),
-            behavior: 'smooth'
-          });
-        } else if (elemLeft + elemWidth > containerLeft + containerWidth - 80) {
-          container.scrollTo({
-            left: elemLeft + elemWidth - containerWidth + 100,
-            behavior: 'smooth'
+            left: Math.max(0, targetScroll),
+            behavior: 'auto'
           });
         }
       }
-    }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, [activeIdx]);
 
   if (!projects || projects.length === 0) {
@@ -870,49 +915,29 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
     }
   };
 
-  const handleBookHover = (idx) => {
-    // Only activate on hover for desktop, and ignore when navigating via buttons
-    if (window.innerWidth <= 768) return;
-    if (isNavigatingRef.current) return;
-    if (activeIdx !== idx) {
-      setActiveIdx(idx);
-    }
+  // Drag-to-scroll support for desktop and mobile touch
+  const touchStartXRef = useRef(0);
+  const touchStartYRef = useRef(0);
+
+  const handleTouchStart = (e) => {
+    if (!e.touches || e.touches.length === 0) return;
+    touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
   };
 
-  // Smooth scroll helper for chevron buttons
-  const scrollShelf = (offset) => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: offset, behavior: 'smooth' });
-    }
-  };
-
-  // Mobile / desktop smooth arrow navigation
-  const handlePrevBook = () => {
-    isNavigatingRef.current = true;
-    setActiveIdx((prev) => (prev > 0 ? prev - 1 : projects.length - 1));
-    setTimeout(() => {
-      isNavigatingRef.current = false;
-    }, 450);
-  };
-
-  const handleNextBook = () => {
-    isNavigatingRef.current = true;
-    setActiveIdx((prev) => (prev < projects.length - 1 ? prev + 1 : 0));
-    setTimeout(() => {
-      isNavigatingRef.current = false;
-    }, 450);
-  };
-
-  // Convert vertical mouse wheel to horizontal shelf scroll
-  const handleWheel = (e) => {
-    if (scrollRef.current) {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        scrollRef.current.scrollLeft += e.deltaY * 0.9;
+  const handleTouchEnd = (e) => {
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    const diffX = e.changedTouches[0].clientX - touchStartXRef.current;
+    const diffY = e.changedTouches[0].clientY - touchStartYRef.current;
+    if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX < 0) {
+        handleNextBook();
+      } else {
+        handlePrevBook();
       }
     }
   };
 
-  // Drag-to-scroll support for desktop and mobile
   const handleMouseDown = (e) => {
     if (!scrollRef.current) return;
     setIsDragging(true);
@@ -936,13 +961,15 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
       {/* ── The Shelf Aisle ───────────────────────────────────── */}
       <div className="bookshelf-aisle">
         {/* Navigation Arrows for effortless scrolling across devices */}
+        {/* Hand-Drawn Navigation Arrows for effortless scrolling across all devices */}
         <button
           type="button"
           className="shelf-nav-arrow shelf-nav-left"
           onClick={handlePrevBook}
           aria-label="Previous book"
+          title="Previous Book (Left Arrow)"
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={24} strokeWidth={2.8} />
         </button>
 
         <button
@@ -950,14 +977,16 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
           className="shelf-nav-arrow shelf-nav-right"
           onClick={handleNextBook}
           aria-label="Next book"
+          title="Next Book (Right Arrow)"
         >
-          <ChevronRight size={20} />
+          <ChevronRight size={24} strokeWidth={2.8} />
         </button>
 
         <div
           className={`bookshelf-scroll-container ${isDragging ? 'is-dragging' : ''}`}
           ref={scrollRef}
-          onWheel={handleWheel}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -975,7 +1004,6 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
                   key={proj.id || idx}
                   className={`shelf-book-slot book-drop-in ${isActive ? 'is-active' : ''}`}
                   style={{ animationDelay: `${idx * 40}ms` }}
-                  onMouseEnter={() => handleBookHover(idx)}
                   onClick={() => handleBookClick(idx)}
                   title={`Click to open "${shortTitle}"`}
                 >

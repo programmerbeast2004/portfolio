@@ -9,13 +9,88 @@ const Navbar = ({ onOpenTalk }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
+  const toggleTheme = (e) => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+
+    // If View Transitions API is not supported or user prefers reduced motion, fallback to immediate switch
+    if (
+      typeof document === 'undefined' ||
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setTheme(nextTheme);
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      try {
+        localStorage.setItem('portfolio-theme', nextTheme);
+      } catch (err) {}
+      return;
+    }
+
+    // Get click origin coordinates (fallback to toggle button center)
+    let x = e?.clientX;
+    let y = e?.clientY;
+
+    if (x === undefined || y === undefined || (x === 0 && y === 0)) {
+      const btn = document.querySelector('[aria-label="Toggle theme"]');
+      if (btn) {
+        const rect = btn.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      } else {
+        x = window.innerWidth - 40;
+        y = 35;
+      }
+    }
+
+    // Calculate maximum radius from click point to furthest viewport corner
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    document.documentElement.classList.add('theme-transitioning');
+
+    const transition = document.startViewTransition(() => {
+      setTheme(nextTheme);
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      try {
+        localStorage.setItem('portfolio-theme', nextTheme);
+      } catch (err) {}
+    });
+
+    transition.ready.then(() => {
+      const anim = document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 500,
+          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+      anim.onfinish = () => {
+        document.documentElement.classList.remove('theme-transitioning');
+      };
+    });
+
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove('theme-transitioning');
+    });
   };
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem('portfolio-theme');
+      if (saved && (saved === 'dark' || saved === 'light')) {
+        setTheme(saved);
+        document.documentElement.setAttribute('data-theme', saved);
+        return;
+      }
+    } catch (err) {}
     document.documentElement.setAttribute('data-theme', theme);
   }, []);
 
@@ -58,7 +133,6 @@ const Navbar = ({ onOpenTalk }) => {
           <li><a href="/#blog" onClick={(e) => handleNavClick(e, 'blog')}>Blog</a></li>
         </ul>
         <div className="nav-r">
-          <ThemeSwitch theme={theme} toggleTheme={toggleTheme} />
           <button 
             onClick={(e) => handleNavClick(e, 'contact')} 
             className="doodle-btn doodle-btn-hire nav-cta-desktop"
@@ -66,6 +140,7 @@ const Navbar = ({ onOpenTalk }) => {
           >
             Hire Me
           </button>
+          <ThemeSwitch theme={theme} toggleTheme={toggleTheme} />
           <button id="nav-burger" onClick={() => setBurgerOpen(!burgerOpen)} className={`nav-burger-btn ${burgerOpen ? 'open' : ''}`}>
             <span></span>
             <span></span>

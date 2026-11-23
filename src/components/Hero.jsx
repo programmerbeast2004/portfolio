@@ -139,23 +139,21 @@ export const HeroContent = () => {
             gap: '20px'
           }}>
             <div className="h-btns" style={{ justifyContent: 'flex-start', gap: '16px', display: 'flex', marginTop: 0 }}>
-              <Link to="/projects" className="btn-p">View Projects →</Link>
+              <a
+                href="/#projects"
+                className="btn-p"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (window.Router) {
+                    window.Router.navTo(e, 'projects');
+                  } else {
+                    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+              >
+                View Projects →
+              </a>
               <a href="/#contact" className="btn-s" onClick={(e) => { e.preventDefault(); if (window.Router) { window.Router.navTo(e, 'contact'); } }}>Let's Talk ↗</a>
-            </div>
-
-            <div className="h-scroll-prompt" style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              fontFamily: "'DM Mono', monospace",
-              fontSize: '10px',
-              fontWeight: '700',
-              letterSpacing: '3px',
-              textTransform: 'uppercase',
-              color: 'var(--text3)'
-            }}>
-              <div style={{ width: '32px', height: '1px', background: 'var(--border-h)' }}></div>
-              <span>scroll</span>
             </div>
           </div>
         </div>

@@ -28,17 +28,7 @@ const Projects = () => {
   return (
     <section id="projects" style={{ paddingBottom: '30px', paddingTop: '20px' }}>
       <div className="container">
-        <div
-          className="s-header-row"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '16px',
-            marginBottom: '36px'
-          }}
-        >
+        <div className="s-header-row" style={{ marginBottom: '36px' }}>
           <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
             <span className="doodle-num">04</span> Projects
           </h2>

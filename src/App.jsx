@@ -33,8 +33,20 @@ const RouterBridge = () => {
       goHome: () => navigate('/'),
       showAllBlogs: () => navigate('/blog'),
       showBlogPost: (id) => navigate(`/blog/${id}`),
-      showAllProjects: () => navigate('/projects'),
-      showProjPage: (id) => navigate(`/projects/${id}`),
+      showAllProjects: () => {
+        navigate('/');
+        setTimeout(() => {
+          const el = document.getElementById('projects');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      },
+      showProjPage: (id) => {
+        navigate('/');
+        setTimeout(() => {
+          const el = document.getElementById('projects');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      },
       showAllCerts: () => navigate('/certs'),
       showCertsPage: (sourceId) => navigate(`/certs/${sourceId}`),
       showResume: () => navigate('/resume'),

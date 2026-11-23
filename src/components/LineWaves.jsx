@@ -145,7 +145,9 @@ export default function LineWaves({
   mouseInfluence = 2.0
 }) {
   const containerRef = useRef(null);
+  const programRef = useRef(null);
 
+  // Initialize WebGL context and rendering loop once
   useEffect(() => {
     if (!containerRef.current) return;
     const container = containerRef.current;
@@ -203,6 +205,7 @@ export default function LineWaves({
         uEnableMouse: { value: enableMouseInteraction }
       }
     });
+    programRef.current = program;
 
     const mesh = new Mesh(gl, { geometry, program });
     container.appendChild(gl.canvas);
@@ -239,10 +242,46 @@ export default function LineWaves({
         window.removeEventListener('mousemove', handleMouseMove);
         window.removeEventListener('mouseleave', handleMouseLeave);
       }
-      container.removeChild(gl.canvas);
+      programRef.current = null;
+      if (container.contains(gl.canvas)) {
+        container.removeChild(gl.canvas);
+      }
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [speed, innerLineCount, outerLineCount, warpIntensity, rotation, edgeFadeWidth, colorCycleSpeed, brightness, color1, color2, color3, enableMouseInteraction, mouseInfluence]);
+  }, []);
+
+  // Update uniforms dynamically on theme or prop change without rebuilding WebGL context
+  useEffect(() => {
+    if (programRef.current) {
+      programRef.current.uniforms.uBrightness.value = brightness;
+      programRef.current.uniforms.uColor1.value = hexToVec3(color1);
+      programRef.current.uniforms.uColor2.value = hexToVec3(color2);
+      programRef.current.uniforms.uColor3.value = hexToVec3(color3);
+      programRef.current.uniforms.uSpeed.value = speed;
+      programRef.current.uniforms.uInnerLines.value = innerLineCount;
+      programRef.current.uniforms.uOuterLines.value = outerLineCount;
+      programRef.current.uniforms.uWarpIntensity.value = warpIntensity;
+      programRef.current.uniforms.uRotation.value = (rotation * Math.PI) / 180;
+      programRef.current.uniforms.uEdgeFadeWidth.value = edgeFadeWidth;
+      programRef.current.uniforms.uColorCycleSpeed.value = colorCycleSpeed;
+      programRef.current.uniforms.uMouseInfluence.value = mouseInfluence;
+      programRef.current.uniforms.uEnableMouse.value = enableMouseInteraction;
+    }
+  }, [
+    brightness,
+    color1,
+    color2,
+    color3,
+    speed,
+    innerLineCount,
+    outerLineCount,
+    warpIntensity,
+    rotation,
+    edgeFadeWidth,
+    colorCycleSpeed,
+    mouseInfluence,
+    enableMouseInteraction
+  ]);
 
   return <div ref={containerRef} style={{width: '100%', height: '100%'}} />;
 }

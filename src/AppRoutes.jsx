@@ -5,8 +5,6 @@ import Home from './components/Home';
 import { 
   BlogListPage, 
   BlogPostPage, 
-  ProjListPage, 
-  SingleProjPage, 
   CertsListPage, 
   CertsSourcePage, 
   ResumePage 
@@ -18,8 +16,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Home />} />
       <Route path="/blog" element={<BlogListPage />} />
       <Route path="/blog/:id" element={<BlogPostPage />} />
-      <Route path="/projects" element={<ProjListPage />} />
-      <Route path="/projects/:id" element={<SingleProjPage />} />
+      <Route path="/projects/*" element={<Navigate to="/" replace />} />
       <Route path="/certs" element={<CertsListPage />} />
       <Route path="/certs/:sourceId" element={<CertsSourcePage />} />
       <Route path="/resume" element={<ResumePage />} />
