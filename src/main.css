@@ -3217,7 +3217,7 @@ nav {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   CIRCULAR EXPANDING LIGHT WAVE (THEME SWITCH VIEW TRANSITION)
+   VENOM SYMBIOTE TAKEOVER (THEME SWITCH VIEW TRANSITION)
    ═══════════════════════════════════════════════════════════ */
 html.theme-transitioning,
 html.theme-transitioning body,
@@ -3226,7 +3226,7 @@ html.theme-transitioning * {
 }
 
 ::view-transition-group(root) {
-  animation-duration: 0.5s !important;
+  animation-duration: 1.35s !important;
 }
 
 ::view-transition-old(root),

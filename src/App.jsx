@@ -6,6 +6,7 @@ import TalkModal from './components/TalkModal';
 import Terminal from './components/Terminal';
 import AppRoutes from './AppRoutes';
 import { portfolioConfig } from './data/config';
+import { attachGlobalClickSound } from './utils/clickSound';
 
 // Import exact CSS
 import './main.css';
@@ -47,9 +48,8 @@ const RouterBridge = () => {
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 120);
       },
-      showAllCerts: () => navigate('/certs'),
-      showCertsPage: (sourceId) => navigate(`/certs/${sourceId}`),
       showResume: () => navigate('/resume'),
+      showAgent: () => navigate('/agent'),
       navTo: (e, id) => {
         if (e && e.preventDefault) e.preventDefault();
         navigate('/');
@@ -146,7 +146,10 @@ function App() {
     });
     routeObserver.observe(document.body, { childList: true, subtree: true });
 
+    const detachClickSound = attachGlobalClickSound();
+
     return () => {
+      detachClickSound();
       if (timer) clearTimeout(timer);
       window.removeEventListener('mousemove', moveCursor);
       mutationObserver.disconnect();

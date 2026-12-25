@@ -4,7 +4,6 @@ import About from './About';
 import Skills from './Skills';
 import Experience from './Experience';
 import Projects from './Projects';
-import Certs from './Certs';
 import Services from './Services';
 import BlogSection from './BlogSection';
 import Contact from './Contact';
@@ -27,8 +26,6 @@ const Home = () => {
           <Experience />
           <div className="sep"></div>
           <Projects />
-          <div className="sep"></div>
-          <Certs />
           <div className="sep"></div>
           <Services />
           <div className="sep"></div>

@@ -151,8 +151,17 @@ export default function LineWaves({
   useEffect(() => {
     if (!containerRef.current) return;
     const container = containerRef.current;
-    const renderer = new Renderer({ alpha: true, premultipliedAlpha: false });
-    const gl = renderer.gl;
+
+    let renderer;
+    let gl;
+    try {
+      renderer = new Renderer({ alpha: true, premultipliedAlpha: false });
+      gl = renderer?.gl;
+    } catch {
+      return;
+    }
+    if (!gl) return;
+
     gl.clearColor(0, 0, 0, 0);
 
     let program;

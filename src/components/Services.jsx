@@ -161,7 +161,7 @@ const Services = () => {
       <div className="container">
         <div className="s-header-row" style={{ marginBottom: '36px' }}>
           <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
-            <span className="doodle-num">06</span> Services
+            <span className="doodle-num">05</span> Services
           </h2>
         </div>
 

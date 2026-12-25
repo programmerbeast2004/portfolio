@@ -2,6 +2,12 @@
 User-agent: *
 Allow: /
 
+# AI Agents & LLM Context
+# llms.txt: https://its-apoorv.me/llms.txt
+# llms-full.txt: https://its-apoorv.me/llms-full.txt
+# agent.json: https://its-apoorv.me/agent.json
+# agent page: https://its-apoorv.me/agent
+
 # Sitemap
 Sitemap: https://its-apoorv.me/sitemap.xml
 Host: its-apoorv.me

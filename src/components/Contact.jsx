@@ -9,7 +9,7 @@ const Contact = () => {
       <div className="container">
         <div className="s-header-row" style={{ marginBottom: '36px' }}>
           <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
-            <span className="doodle-num">08</span> Contact
+            <span className="doodle-num">07</span> Contact
           </h2>
         </div>
 

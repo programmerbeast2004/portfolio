@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import ThemeSwitch from './ThemeSwitch';
+import { triggerSymbioteThemeTransition } from '../utils/symbioteTransition';
+import { playToggleSound } from '../utils/clickSound';
 
 
 const Navbar = ({ onOpenTalk }) => {
@@ -10,75 +12,21 @@ const Navbar = ({ onOpenTalk }) => {
   const navigate = useNavigate();
 
   const toggleTheme = (e) => {
+    playToggleSound();
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
-    // If View Transitions API is not supported or user prefers reduced motion, fallback to immediate switch
-    if (
-      typeof document === 'undefined' ||
-      !document.startViewTransition ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setTheme(nextTheme);
-      document.documentElement.setAttribute('data-theme', nextTheme);
+    const applyTheme = (targetTheme) => {
+      setTheme(targetTheme);
+      document.documentElement.setAttribute('data-theme', targetTheme);
       try {
-        localStorage.setItem('portfolio-theme', nextTheme);
+        localStorage.setItem('portfolio-theme', targetTheme);
       } catch (err) {}
-      return;
-    }
+    };
 
-    // Get click origin coordinates (fallback to toggle button center)
-    let x = e?.clientX;
-    let y = e?.clientY;
-
-    if (x === undefined || y === undefined || (x === 0 && y === 0)) {
-      const btn = document.querySelector('[aria-label="Toggle theme"]');
-      if (btn) {
-        const rect = btn.getBoundingClientRect();
-        x = rect.left + rect.width / 2;
-        y = rect.top + rect.height / 2;
-      } else {
-        x = window.innerWidth - 40;
-        y = 35;
-      }
-    }
-
-    // Calculate maximum radius from click point to furthest viewport corner
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
-    document.documentElement.classList.add('theme-transitioning');
-
-    const transition = document.startViewTransition(() => {
-      setTheme(nextTheme);
-      document.documentElement.setAttribute('data-theme', nextTheme);
-      try {
-        localStorage.setItem('portfolio-theme', nextTheme);
-      } catch (err) {}
-    });
-
-    transition.ready.then(() => {
-      const anim = document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`
-          ]
-        },
-        {
-          duration: 500,
-          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-          pseudoElement: '::view-transition-new(root)'
-        }
-      );
-      anim.onfinish = () => {
-        document.documentElement.classList.remove('theme-transitioning');
-      };
-    });
-
-    transition.finished.finally(() => {
-      document.documentElement.classList.remove('theme-transitioning');
+    triggerSymbioteThemeTransition({
+      event: e,
+      nextTheme,
+      applyTheme
     });
   };
 
@@ -128,9 +76,9 @@ const Navbar = ({ onOpenTalk }) => {
           <li><a href="/#skills" onClick={(e) => handleNavClick(e, 'skills')}>Skills</a></li>
           <li><a href="/#experience" onClick={(e) => handleNavClick(e, 'experience')}>Experience</a></li>
           <li><a href="/#projects" onClick={(e) => handleNavClick(e, 'projects')}>Projects</a></li>
-          <li><a href="/#certs" onClick={(e) => handleNavClick(e, 'certs')}>Certs</a></li>
           <li><a href="/#services" onClick={(e) => handleNavClick(e, 'services')}>Services</a></li>
           <li><a href="/#blog" onClick={(e) => handleNavClick(e, 'blog')}>Blog</a></li>
+          <li><Link to="/agent" onClick={() => setBurgerOpen(false)} title="Machine-readable Agent Mode">Agent</Link></li>
         </ul>
         <div className="nav-r">
           <button 
@@ -154,9 +102,9 @@ const Navbar = ({ onOpenTalk }) => {
         <a href="/#skills" onClick={(e) => handleNavClick(e, 'skills')}>Skills</a>
         <a href="/#experience" onClick={(e) => handleNavClick(e, 'experience')}>Experience</a>
         <a href="/#projects" onClick={(e) => handleNavClick(e, 'projects')}>Projects</a>
-        <a href="/#certs" onClick={(e) => handleNavClick(e, 'certs')}>Certs</a>
         <a href="/#services" onClick={(e) => handleNavClick(e, 'services')}>Services</a>
         <a href="/#blog" onClick={(e) => handleNavClick(e, 'blog')}>Blog</a>
+        <Link to="/agent" onClick={() => setBurgerOpen(false)}>Agent Mode</Link>
         <hr style={{margin: '8px 0', border: 'none', borderTop: '1px solid var(--border)'}} />
         <button onClick={(e) => handleNavClick(e, 'contact')} style={{color: 'var(--text)', fontWeight: 'bold', background: 'transparent', border: 'none', padding: '15px 0', textAlign: 'left', fontSize: '18px', cursor: 'pointer', textTransform: 'uppercase', fontFamily: 'inherit'}}>Hire Me</button>
       </div>

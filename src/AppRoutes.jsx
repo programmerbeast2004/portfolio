@@ -2,11 +2,10 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 
 import Home from './components/Home';
+import AgentPage from './components/AgentPage';
 import { 
   BlogListPage, 
   BlogPostPage, 
-  CertsListPage, 
-  CertsSourcePage, 
   ResumePage 
 } from './components/SubPages';
 
@@ -17,9 +16,8 @@ const AppRoutes = () => {
       <Route path="/blog" element={<BlogListPage />} />
       <Route path="/blog/:id" element={<BlogPostPage />} />
       <Route path="/projects/*" element={<Navigate to="/" replace />} />
-      <Route path="/certs" element={<CertsListPage />} />
-      <Route path="/certs/:sourceId" element={<CertsSourcePage />} />
       <Route path="/resume" element={<ResumePage />} />
+      <Route path="/agent" element={<AgentPage />} />
       {/* Catch-all route for undefined paths, redirect to home to secure from exposing 404/broken paths */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
