@@ -112,6 +112,8 @@ export const HeroContent = () => {
               <div className="rsep"></div>
               <span>MERN Developer</span>
               <div className="rsep"></div>
+              <span>Software Tester</span>
+              <div className="rsep"></div>
               <span>Problem Solver</span>
             </div>
 

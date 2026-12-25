@@ -24,7 +24,7 @@ export const portfolioConfig = {
   personal: {
     id: null,
     name: "Apoorv Mehrotra",
-    title: "AIML Enthusiast & MERN Stack Developer", // Displays under your name
+    title: "AIML Enthusiast, MERN Stack Developer & Software Tester", // Displays under your name
     email: "apoorv.mehrotra.work@gmail.com",
     location: "India · Open to Onsite & Remote",
     available: true, // Changes the green/red dot status

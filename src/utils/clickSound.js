@@ -6,8 +6,10 @@
 
 const CLICK_SOUND_URL = '/sounds/click.mp3';
 const TOGGLE_SOUND_URL = '/sounds/toggle.mp3';
+const INTRO_SOUND_URL = '/sounds/intro.mp3';
 
 let audioCtx = null;
+const rawBuffers = {};
 const decodedBuffers = {};
 const loadingFlags = {};
 const fallbackAudios = {};
@@ -47,7 +49,7 @@ function getAudioContext() {
 }
 
 function preloadSound(url) {
-  if (typeof window === 'undefined' || decodedBuffers[url] || loadingFlags[url]) return;
+  if (typeof window === 'undefined' || rawBuffers[url] || loadingFlags[url]) return;
   loadingFlags[url] = true;
 
   if (!fallbackAudios[url]) {
@@ -56,16 +58,11 @@ function preloadSound(url) {
     fallbackAudios[url] = audio;
   }
 
+  // Fetch raw bytes only — never create AudioContext before a user gesture
   fetch(url)
     .then((res) => (res.ok ? res.arrayBuffer() : null))
     .then((buf) => {
-      if (!buf) return null;
-      const ctx = getAudioContext();
-      if (!ctx) return null;
-      return ctx.decodeAudioData(buf);
-    })
-    .then((decoded) => {
-      if (decoded) decodedBuffers[url] = decoded;
+      if (buf) rawBuffers[url] = buf;
     })
     .catch(() => {})
     .finally(() => {
@@ -73,8 +70,23 @@ function preloadSound(url) {
     });
 }
 
+function decodeSoundIfReady(url) {
+  if (decodedBuffers[url] || !rawBuffers[url]) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const copy = rawBuffers[url].slice(0);
+  delete rawBuffers[url];
+  ctx
+    .decodeAudioData(copy)
+    .then((decoded) => {
+      if (decoded) decodedBuffers[url] = decoded;
+    })
+    .catch(() => {});
+}
+
 function playSoundUrl(url, volume = 0.85) {
   try {
+    decodeSoundIfReady(url);
     const ctx = getAudioContext();
     const buffer = decodedBuffers[url];
     if (ctx && buffer) {
@@ -109,6 +121,87 @@ export function playClickSound() {
 
 export function playToggleSound() {
   playSoundUrl(TOGGLE_SOUND_URL, 0.9);
+}
+
+let introStarted = false;
+
+/**
+ * Plays the entry chime (/sounds/intro.mp3) once on first-time landing page load.
+ * Fires onPlay() on the exact 'playing' frame so visual animations stay 100% synced.
+ * If browser autoplay is blocked, calls onBlocked() and waits for first gesture.
+ */
+export function playIntroSound({ onBlocked, onPlay, onEnded } = {}) {
+  if (typeof window === 'undefined' || introStarted) return () => {};
+
+  let cancelled = false;
+  let audioEl = null;
+
+  const detachUnlock = () => {
+    window.removeEventListener('pointerdown', onFirstGesture, true);
+    window.removeEventListener('keydown', onFirstGesture, true);
+  };
+
+  const notifyPlay = () => {
+    if (cancelled || introStarted) return;
+    introStarted = true;
+    detachUnlock();
+    const durationMs =
+      audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0
+        ? Math.round(audioEl.duration * 1000)
+        : 2100;
+    if (onPlay) onPlay(durationMs);
+  };
+
+  const startPlayback = () => {
+    if (introStarted || cancelled) return;
+    try {
+      audioEl = new Audio(INTRO_SOUND_URL);
+      audioEl.preload = 'auto';
+      audioEl.volume = 0.85;
+
+      audioEl.addEventListener('playing', notifyPlay, { once: true });
+      if (onEnded) {
+        audioEl.addEventListener(
+          'ended',
+          () => {
+            if (!cancelled) onEnded();
+          },
+          { once: true }
+        );
+      }
+
+      const promise = audioEl.play();
+      if (promise && typeof promise.then === 'function') {
+        promise
+          .then(() => {
+            notifyPlay();
+          })
+          .catch(() => {
+            if (!cancelled && onBlocked) onBlocked();
+          });
+      }
+    } catch {
+      if (!cancelled && onBlocked) onBlocked();
+    }
+  };
+
+  const onFirstGesture = () => {
+    if (cancelled || introStarted) return;
+    startPlayback();
+  };
+
+  window.addEventListener('pointerdown', onFirstGesture, { capture: true, once: true, passive: true });
+  window.addEventListener('keydown', onFirstGesture, { capture: true, once: true, passive: true });
+
+  startPlayback();
+
+  return () => {
+    cancelled = true;
+    detachUnlock();
+    if (audioEl) {
+      audioEl.removeEventListener('playing', notifyPlay);
+    }
+  };
 }
 
 /**

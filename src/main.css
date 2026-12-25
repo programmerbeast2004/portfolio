@@ -2943,152 +2943,154 @@ footer {
    PRELOADER
 ═══════════════════════════════════════════════════════════ */
 /* ═══════════════════════════════════════════════════════════
-   PRELOADER - MODERN ZOOM DRIBBBLE
+   PRELOADER - OBSIDIAN EDITORIAL AV MONOGRAM + SIGNATURE
 ═══════════════════════════════════════════════════════════ */
+html.pre-active,
+body.pre-active {
+  overflow: hidden !important;
+  height: 100dvh !important;
+}
+
 #pre {
   position: fixed;
   inset: 0;
-  background: #080808;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 44%, #11131a 0%, #060709 74%);
+  color: #f5f5f7;
   z-index: 10000;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 30px;
-  transition: visibility 0.8s;
+  gap: 22px;
+  padding: 24px;
+  box-sizing: border-box;
+  opacity: 1;
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.85s;
 }
 
 #pre.loaded {
-  animation: slideUpCurtain 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  opacity: 0;
+  transform: translateY(-14px) scale(1.015);
+  filter: blur(8px);
+  visibility: hidden;
   pointer-events: none;
 }
 
-@keyframes slideUpCurtain {
-  0% {
-    transform: translateY(0);
-  }
+.pre-editorial-rule {
+  width: clamp(90px, 18vw, 160px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.32) 50%, transparent 100%);
+  transform: scaleX(0);
+  animation: ruleExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
 
-  100% {
-    transform: translateY(-100%);
-    visibility: hidden;
+.pre-editorial-rule.bottom {
+  animation-delay: 0.75s;
+}
+
+@keyframes ruleExpand {
+  to {
+    transform: scaleX(1);
   }
 }
 
-.pre-name {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 72px;
-  letter-spacing: 12px;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
-  background: linear-gradient(to right, #ffffff, #666666);
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: zoomDribbble 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  position: relative;
-  text-align: center;
-}
-
-.pre-name::after {
-  content: "APOORV";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  color: transparent;
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 70%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: preloaderShine 3s infinite linear;
-}
-
-@keyframes preloaderShine {
-  0% {
-    background-position: 200% center;
-  }
-
-  100% {
-    background-position: -200% center;
-  }
-}
-
-@keyframes zoomDribbble {
-  0% {
-    opacity: 0;
-    transform: scale(0.7) translateY(30px);
-    filter: blur(12px);
-  }
-
-  50% {
-    filter: blur(0px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0px);
-  }
-}
-
-.dmx-root {
+.pre-lockup {
   display: flex;
-  gap: 8px;
-  animation: prein 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
-  opacity: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
-.dmx-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: #58a6ff;
-  animation: bounceDot 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  box-shadow: 0 0 10px rgba(88, 166, 255, 0.5);
+/* AV Logo SVG Stroke-Draw Animation */
+.pre-logo-svg {
+  width: clamp(54px, 9vw, 72px);
+  height: clamp(54px, 9vw, 72px);
+  color: #ffffff;
+  filter: drop-shadow(0 6px 24px rgba(255, 255, 255, 0.12));
 }
 
-.dmx-dot:nth-child(1) {
-  animation-delay: 0s;
-  background-color: #3fb950;
-  box-shadow: 0 0 10px rgba(63, 185, 80, 0.5);
+.pre-logo-stroke {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: drawLogoStroke 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.dmx-dot:nth-child(2) {
-  animation-delay: 0.15s;
-  background-color: #58a6ff;
-  box-shadow: 0 0 10px rgba(88, 166, 255, 0.5);
-}
+.pre-logo-stroke.s1 { animation-delay: 0.05s; }
+.pre-logo-stroke.s2 { animation-delay: 0.16s; }
+.pre-logo-stroke.s3 { animation-delay: 0.27s; }
+.pre-logo-stroke.s4 { animation-delay: 0.38s; }
 
-.dmx-dot:nth-child(3) {
-  animation-delay: 0.3s;
-  background-color: #bc8cff;
-  box-shadow: 0 0 10px rgba(188, 140, 255, 0.5);
-}
-
-.dmx-dot:nth-child(4) {
-  animation-delay: 0.45s;
-  background-color: #f85149;
-  box-shadow: 0 0 10px rgba(248, 81, 73, 0.5);
-}
-
-@keyframes bounceDot {
-
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
+@keyframes drawLogoStroke {
+  to {
+    stroke-dashoffset: 0;
   }
+}
 
-  50% {
-    transform: translateY(-16px) scale(1.15);
+/* Signature Name + Pen Flourish */
+.pre-signature-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(-2deg);
+}
+
+.pre-signature {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(40px, 7.2vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  animation: writeSignature 0.85s cubic-bezier(0.35, 0, 0.2, 1) 0.32s forwards;
+}
+
+@keyframes writeSignature {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.35;
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.pre-flourish {
+  width: clamp(180px, 34vw, 270px);
+  height: 14px;
+  margin-top: -2px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.pre-flourish-path {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: drawFlourish 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.88s forwards;
+}
+
+@keyframes drawFlourish {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
 .pre-role {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 5px;
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(9.5px, 1.3vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 3.2px;
   text-transform: uppercase;
-  color: #777;
-  animation: prein 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  color: rgba(255, 255, 255, 0.56);
+  animation: prein 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
   opacity: 0;
   text-align: center;
 }
@@ -3096,7 +3098,7 @@ footer {
 @keyframes prein {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
 
   to {
