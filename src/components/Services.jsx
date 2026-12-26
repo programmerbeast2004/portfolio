@@ -42,16 +42,16 @@ const Services = () => {
       <style>{`
         .service-card {
           position: relative;
-          background: var(--bg);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 16px 20px;
+          background: var(--bg2);
+          border: 2px solid var(--text);
+          border-radius: 14px 20px 16px 18px / 18px 16px 20px 14px;
+          padding: 18px 20px;
           overflow: hidden;
-          transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+          transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
           display: flex;
           flex-direction: column;
           gap: 10px;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+          box-shadow: 4px 5px 0px var(--text);
         }
         
         .service-card::before {
@@ -67,10 +67,10 @@ const Services = () => {
         }
 
         .service-card:hover {
-          transform: translateY(-3px);
+          transform: translate(-2px, -3px);
           border-color: var(--text);
-          background: var(--bg2);
-          box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+          background: var(--bg);
+          box-shadow: 6px 7px 0px var(--text);
         }
 
         .service-card:hover::before {

@@ -17,10 +17,13 @@ const Contact = () => {
           <div className="fi" style={{ 
             padding: '24px 26px',
             marginTop: '4px',
-            backgroundColor: 'var(--bg)', 
+            backgroundColor: 'var(--bg2)',
+            border: '2px solid var(--text)',
+            borderRadius: '14px 20px 16px 18px / 18px 16px 20px 14px',
+            boxShadow: '4px 5px 0px var(--text)',
             transition: 'background 0.3s ease',
             cursor: 'pointer' 
-          }} onMouseEnter={(e) => e.currentTarget.style.background = 'var(--bg2)'} onMouseLeave={(e) => e.currentTarget.style.background = 'var(--bg)'}>
+          }} onMouseEnter={(e) => e.currentTarget.style.background = 'var(--bg)'} onMouseLeave={(e) => e.currentTarget.style.background = 'var(--bg2)'}>
             <p className="c-sub" style={{ fontSize: '18px', fontWeight: '500', marginBottom: '24px', lineHeight: '1.6', color: 'var(--text2)' }}>Got a project that needs intelligent engineering? I'd love to hear from you.</p>
             
             <div style={{ marginBottom: '28px', width: '100%', maxWidth: '100%' }}>

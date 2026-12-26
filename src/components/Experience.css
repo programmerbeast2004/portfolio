@@ -1,0 +1,129 @@
+/* ============================================================
+   EXPERIENCE SECTION — CLEAN ARCHITECTURAL LEDGER
+   Cohesive ink-bordered frame matching About, Skills, Services & Contact
+   Clean 2-column rows with zero visual clutter
+   ============================================================ */
+
+.exp-section {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.exp-ledger {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--bg2);
+  border: 2px solid var(--text);
+  border-radius: 14px 20px 16px 18px / 18px 16px 20px 14px;
+  box-shadow: 4px 5px 0px var(--text);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px 28px;
+  padding: 18px 24px;
+  background: var(--bg2);
+  border-bottom: 1.5px dashed var(--border-h, var(--border));
+  transition: background-color 0.2s ease;
+}
+
+.exp-row:last-child {
+  border-bottom: none;
+}
+
+.exp-row:hover {
+  background: var(--bg);
+}
+
+.exp-row-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.exp-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.exp-company {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 0;
+}
+
+.exp-now-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1.5px solid #22c55e;
+  color: #22c55e;
+  line-height: 1.2;
+}
+
+.exp-role {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.exp-duration {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.exp-row-right {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.exp-desc {
+  margin: 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text2);
+  overflow-wrap: break-word;
+}
+
+/* ── Tablet & Mobile ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .exp-ledger {
+    box-shadow: 3px 4px 0px var(--text);
+  }
+
+  .exp-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 15px 16px;
+  }
+
+  .exp-company {
+    font-size: 18px;
+  }
+
+  .exp-desc {
+    font-size: 13.5px;
+  }
+}
