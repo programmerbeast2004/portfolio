@@ -1265,8 +1265,8 @@ body.dark .h-bg-word {
     margin-right: 4px !important;
   }
 
-  /* Segment 2: Hero Intro Segment placed in Column 2, Row 1 (Right of pic & socials) */
-  #hero-content {
+  /* Segment 2: Main About Intro Segment placed in Column 2, Row 1 (Right of Profile Card) */
+  #about {
     grid-column: 2 !important;
     grid-row: 1 !important;
     display: flex !important;
@@ -1277,7 +1277,6 @@ body.dark .h-bg-word {
     min-height: auto !important;
     padding: 0 !important;
     margin: 0 !important;
-    gap: 16px !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
@@ -1338,8 +1337,8 @@ body.dark .h-bg-word {
     flex-wrap: wrap !important;
   }
 
-  /* The Rest of the Page: Spans Full Width (1 / -1) below the Hero */
-  .split-right > *:not(#hero-content),
+  /* The Rest of the Page: Spans Full Width (1 / -1) below the About Intro */
+  .split-right > *:not(#about),
   .split-layout > .sep {
     grid-column: 1 / -1 !important;
     width: 100% !important;

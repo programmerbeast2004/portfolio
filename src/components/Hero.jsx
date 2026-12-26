@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { portfolioConfig } from '../data/config';
 import { Link } from 'react-router-dom';
-import DoodleSocials from './DoodleSocials';
 import ProfileCard from './ProfileCard';
 
 export const HeroProfile = () => {
@@ -34,8 +33,8 @@ export const HeroProfile = () => {
         <ProfileCard
           avatarUrl={personal.photo_url || '/profile.jpg'}
           miniAvatarUrl={personal.photo_url || '/profile.jpg'}
-          name={personal.name}
-          title={personal.title}
+          name=""
+          title=""
           handle="programmerbeast2004"
           status={personal.available ? 'Available for opportunities' : 'Not available currently'}
           statusColor={personal.available ? '#22c55e' : '#ef4444'}
@@ -53,9 +52,18 @@ export const HeroProfile = () => {
           theme={theme === 'light' ? 'light' : 'dark'}
           className="mx-auto"
         />
-      </div>
-      <div style={{ marginTop: '15px', width: '100%', zIndex: 10, position: 'relative' }}>
-        <DoodleSocials />
+        {/* Curved Cursive Human Signature centered directly under Portrait Card */}
+        <div className="hero-signature-wrap" aria-label={personal.name}>
+          <span className="hero-signature">{personal.name}</span>
+          <svg className="hero-signature-flourish" viewBox="0 0 240 16" fill="none" aria-hidden="true">
+            <path
+              d="M 8 11 Q 85 2, 165 8 T 232 6"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
       </div>
     </section>
   );

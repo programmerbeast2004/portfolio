@@ -67,7 +67,7 @@ export const portfolioConfig = {
   // --------------------------------------------------------------------------
   about: [
     "I'm Apoorv Mehrotra, a developer exploring the delicate balance between human intuition and machine intelligence. I believe in transparent, honest engineering where complex systems serve a clear, human purpose.",
-    "My foundation is rooted in core Computer Science principles—mastering algorithms, robust data structures, and scalable systems architecture—powered by the versatility of the MERN ecosystem and Python.",
+    "My foundation spans AIML, Gen AI, software testing, and full-stack development—a human-centered polymath builder with years of experience in leadership and mentoring, sharpening algorithms on LeetCode and Codeforces, who loves creating and contributing to societies where humans come first.",
     "I approach problems by prioritizing clarity and resilience over hype. I strive to seamlessly integrate traditional architectural patterns with modern, agentic AI workflows to build applications that don't just function, but adapt and evolve intelligently."
   ],
 

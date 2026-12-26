@@ -1,0 +1,331 @@
+/* ============================================================
+   MAIN ABOUT SECTION + PROFILE CAPTION
+   Exact DoodleSocials inline icon buttons, action buttons & tooltips
+   ============================================================ */
+
+.ab-main-section {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  padding-bottom: 18px;
+}
+
+.ab-card {
+  padding: 20px 24px;
+  background: var(--bg2);
+  border: 2px solid var(--text);
+  border-radius: 14px 20px 16px 18px / 18px 16px 20px 14px;
+  box-shadow: 4px 5px 0px var(--text);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+.ab-role-line {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--text2);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px dashed var(--border-h, var(--border));
+}
+
+.ab-prose p {
+  margin: 0 0 14px !important;
+  font-size: clamp(13.5px, 1.5vw, 15px) !important;
+  line-height: 2.25 !important;
+  color: var(--text2);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.ab-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.ab-prose strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ── Exact Inline DoodleSocials Icon Buttons ───────────────── */
+.ab-doodle-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-family: 'DM Mono', monospace;
+}
+
+.ab-doodle-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(26px, 3.6vw, 32px);
+  height: clamp(26px, 3.6vw, 32px);
+  text-decoration: none;
+  background-color: color-mix(in srgb, var(--brand-color) 20%, #ffffff);
+  border: 2.5px solid var(--text);
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  box-shadow: 2.5px 3.5px 0px var(--text);
+  filter: url(#pencil-texture);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.ab-doodle-svg {
+  width: clamp(13px, 1.8vw, 16px);
+  height: clamp(13px, 1.8vw, 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b0c10;
+  fill: currentColor;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ab-doodle-svg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ab-doodle-link:hover {
+  transform: scale(1.1);
+  box-shadow: 4px 5px 0px var(--text);
+  animation: ab-wiggle 0.3s ease-in-out infinite alternate;
+  background-color: var(--brand-color) !important;
+  border-radius: 60% 40% 40% 60% / 50% 50% 40% 60%;
+}
+
+.ab-doodle-link:hover .ab-doodle-svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.5));
+  transform: rotate(15deg) scale(1.12);
+}
+
+@keyframes ab-wiggle {
+  0% { transform: scale(1.1) rotate(-4deg); }
+  100% { transform: scale(1.1) rotate(4deg); }
+}
+
+/* Exact Speech Bubble Tooltip */
+.ab-doodle-tooltip {
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+  padding: 4px 10px;
+  color: var(--bg);
+  background-color: var(--tooltip-color);
+  border: 2.5px solid var(--text);
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  box-shadow: 2.5px 3px 0px var(--text);
+  opacity: 0;
+  visibility: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.ab-doodle-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(15deg) skewX(25deg);
+  width: 9px;
+  height: 9px;
+  background-color: var(--tooltip-color);
+  border-bottom: 2.5px solid var(--text);
+  border-right: 2.5px solid var(--text);
+}
+
+.ab-doodle-wrap:hover .ab-doodle-tooltip {
+  opacity: 1;
+  visibility: visible;
+  top: -46px;
+  transform: translateX(-50%) rotate(3deg);
+}
+
+/* ── Exact Inline Doodle Action Buttons (Hand-drawn Pencil Texture) ─ */
+.ab-action-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: 5px;
+  margin: 0 3px;
+  background-color: transparent;
+  color: var(--bg) !important;
+  padding: clamp(2px, 0.4vw, 4px) clamp(9px, 1.2vw, 12px);
+  font-size: clamp(9.5px, 1.1vw, 10.5px);
+  font-weight: 900 !important;
+  line-height: 1.35;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  border: 2.5px solid var(--text);
+  box-shadow: 3px 3.5px 0px var(--text);
+  filter: url(#pencil-texture);
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ab-action-btn::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background-color: var(--text);
+  border-radius: inherit;
+  z-index: -1;
+  transition: background-color 0.25s;
+}
+
+.ab-action-btn svg {
+  width: clamp(11px, 1.3vw, 13px);
+  height: clamp(11px, 1.3vw, 13px);
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.ab-resume-btn {
+  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  transform: rotate(-1deg);
+}
+
+.ab-resume-btn:hover {
+  transform: translateY(-2px) scale(1.03) rotate(1deg);
+  box-shadow: 4px 5px 0px var(--text);
+  color: #000000 !important;
+  border-radius: 255px 15px 225px 15px / 15px 255px 15px 225px;
+}
+
+.ab-resume-btn:hover::before {
+  background-color: #4ade80;
+}
+
+.ab-coffee-btn {
+  border-radius: 255px 15px 225px 15px / 15px 255px 15px 225px;
+  transform: rotate(1deg);
+}
+
+.ab-coffee-btn:hover {
+  transform: translateY(-2px) scale(1.03) rotate(-1deg);
+  box-shadow: 4px 5px 0px var(--text);
+  color: #000000 !important;
+  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+}
+
+.ab-coffee-btn:hover::before {
+  background-color: #ffdd00;
+}
+
+.ab-projects-btn {
+  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  transform: rotate(-1deg);
+}
+
+.ab-projects-btn:hover {
+  transform: translateY(-2px) scale(1.03) rotate(1deg);
+  box-shadow: 4px 5px 0px var(--text);
+  color: #000000 !important;
+}
+
+.ab-projects-btn:hover::before {
+  background-color: #22d3ee;
+}
+
+.ab-talk-btn {
+  border-radius: 255px 15px 225px 15px / 15px 255px 15px 225px;
+  transform: rotate(1deg);
+}
+
+.ab-talk-btn:hover {
+  transform: translateY(-2px) scale(1.03) rotate(-1deg);
+  box-shadow: 4px 5px 0px var(--text);
+  color: #000000 !important;
+}
+
+.ab-talk-btn:hover::before {
+  background-color: #ff2a6d;
+}
+
+/* ── Curved Cursive Human Signature below Portrait ─────────── */
+#hero-profile .h-inner-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-signature-wrap {
+  margin: 14px auto 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  user-select: none;
+}
+
+.hero-signature {
+  font-family: 'Caveat', 'Brush Script MT', cursive;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text);
+  letter-spacing: 0.4px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.hero-signature-flourish {
+  width: min(195px, 65%);
+  height: 14px;
+  color: var(--text2);
+  opacity: 0.8;
+  margin-top: -2px;
+  transform: rotate(-1deg);
+}
+
+@media (max-width: 640px) {
+  .ab-card {
+    padding: 16px 14px;
+    box-shadow: 3px 4px 0px var(--text);
+  }
+
+  .ab-prose p {
+    font-size: 13.5px !important;
+    line-height: 2.3 !important;
+  }
+
+  .ab-doodle-link {
+    width: 26px;
+    height: 26px;
+    border-width: 2px;
+  }
+
+  .ab-doodle-svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .ab-action-btn {
+    padding: 2px 8px;
+    font-size: 9.5px;
+    border-width: 2px;
+    box-shadow: 2px 2.5px 0px var(--text);
+  }
+}

@@ -13,11 +13,10 @@ const Contact = () => {
           </h2>
         </div>
 
-        <div className="contact-g" style={{ display: 'flex', flexDirection: 'column' }}>
+        <div className="contact-g" style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', width: '100%' }}>
           <div className="fi" style={{ 
-            padding: '32px 36px', 
-            marginTop: '8px', 
-            marginLeft: '-36px', /* Pull it left to align text with heading */
+            padding: '24px 26px',
+            marginTop: '4px',
             backgroundColor: 'var(--bg)', 
             transition: 'background 0.3s ease',
             cursor: 'pointer' 
@@ -26,7 +25,20 @@ const Contact = () => {
             
             <div style={{ marginBottom: '28px', width: '100%', maxWidth: '100%' }}>
               <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '4px', color: 'var(--text3)', marginBottom: '12px', fontWeight: '700' }}>Start a conversation</div>
-              <a href={`mailto:${personal.email}`} className="cool-email" style={{ fontSize: 'clamp(22px, 4.5vw, 36px)', fontWeight: '700', wordBreak: 'break-all', overflowWrap: 'anywhere', display: 'inline-block', maxWidth: '100%', color: 'var(--text)' }}>
+              <a
+                href={`mailto:${personal.email}`}
+                className="cool-email"
+                style={{
+                  fontSize: 'clamp(13px, 3.7vw, 34px)',
+                  fontWeight: '700',
+                  whiteSpace: 'nowrap',
+                  wordBreak: 'normal',
+                  overflowWrap: 'normal',
+                  display: 'inline-block',
+                  maxWidth: '100%',
+                  color: 'var(--text)'
+                }}
+              >
                 {personal.email}
               </a>
             </div>

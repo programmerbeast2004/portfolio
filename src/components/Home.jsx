@@ -1,12 +1,11 @@
 import React from 'react';
-import { HeroProfile, HeroContent } from './Hero';
+import { HeroProfile } from './Hero';
 import About from './About';
 import Skills from './Skills';
 import Experience from './Experience';
 import Projects from './Projects';
 import Services from './Services';
 import Contact from './Contact';
-import Footer from './Footer';
 
 const Home = () => {
   return (
@@ -16,8 +15,6 @@ const Home = () => {
           <HeroProfile />
         </div>
         <div className="split-right">
-          <HeroContent />
-          <div className="sep" style={{marginTop: '16px'}}></div>
           <About />
           <div className="sep"></div>
           <Skills />
