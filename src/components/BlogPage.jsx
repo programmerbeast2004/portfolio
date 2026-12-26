@@ -78,12 +78,9 @@ function BlogIndex({ blogs }) {
         </div>
 
         <header className="bp-index-header">
-          <h1 className="doodle-title" style={{ marginBottom: '10px' }}>
-            <span className="doodle-num">Blog</span> Writing &amp; Notes
+          <h1 className="doodle-title" style={{ marginBottom: '18px' }}>
+            Writing &amp; Notes
           </h1>
-          <p className="bp-index-sub">
-            Essays on software architecture, AI engineering, MLOps, and lessons from building in public.
-          </p>
 
           <div className="bp-controls-row">
             <div className="bp-search-box">

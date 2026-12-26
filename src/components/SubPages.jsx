@@ -183,11 +183,13 @@ export const ResumePage = () => {
   const { personal, social } = STATE;
   const socialUrls = personal.socials || social;
   const resumeUrl = socialUrls?.resume || '#';
-  
+  const viewerRef = React.useRef(null);
+  const [iframeMetrics, setIframeMetrics] = React.useState({ scale: 1, width: '100%', height: '100%' });
+
   // Google Drive requires /preview to be embedded in an iframe
   const isGoogleDrive = resumeUrl.includes('drive.google.com');
-  const iframeUrl = isGoogleDrive 
-    ? resumeUrl.replace(/\/view.*$/, '/preview') 
+  const iframeUrl = isGoogleDrive
+    ? resumeUrl.replace(/\/view.*$/, '/preview')
     : resumeUrl;
 
   // Extract ID for direct download if Google Drive
@@ -201,29 +203,52 @@ export const ResumePage = () => {
 
   React.useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    return () => document.body.classList.remove('over-iframe');
+    const el = viewerRef.current;
+    if (!el) return () => document.body.classList.remove('over-iframe');
+
+    const updateScale = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && w < 640) {
+        const s = w / 640;
+        setIframeMetrics({
+          scale: s,
+          width: '640px',
+          height: `${Math.ceil(h / s)}px`
+        });
+      } else {
+        setIframeMetrics({ scale: 1, width: '100%', height: '100%' });
+      }
+    };
+
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    window.addEventListener('resize', updateScale);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateScale);
+      document.body.classList.remove('over-iframe');
+    };
   }, []);
 
   return (
     <div id="resume-page" className="page sub-p active" style={{ height: '100dvh', width: '100vw', display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: 0, margin: 0 }}>
-      <div id="resume-page-cont" style={{ display: 'flex', flexDirection: 'column', flex: 1, paddingTop: '85px', paddingBottom: '0px', width: '100%', paddingLeft: '15px', paddingRight: '15px', boxSizing: 'border-box' }}>
+      <div id="resume-page-cont" style={{ display: 'flex', flexDirection: 'column', flex: 1, paddingTop: '85px', paddingBottom: '0px', width: '100%', paddingLeft: '12px', paddingRight: '12px', boxSizing: 'border-box' }}>
         
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexShrink: 0, padding: '0 5px', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <Link to="/" className="back-l" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ArrowLeft size={16} />Portfolio
-            </Link>
-            <h1 className="s-title" style={{ margin: 0, fontSize: '18px' }}>My <em>Resume</em></h1>
-          </div>
-          
-          <div style={{ display: 'flex', gap: '12px' }}>
-            <a href={downloadUrl} target="_blank" rel="noreferrer" className="btn-s" style={{ padding: '6px 14px', fontSize: '12px', height: 'auto', display: 'flex', alignItems: 'center', gap: '6px', borderRadius: '6px', whiteSpace: 'nowrap' }}>
-              Download PDF
-            </a>
-          </div>
+        <div className="resume-header-bar">
+          <Link to="/" className="back-l resume-back-link" style={{ margin: 0, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <ArrowLeft size={16} />Portfolio
+          </Link>
+          <h1 className="s-title resume-main-title" style={{ margin: 0, textAlign: 'center' }}>My <em>Resume</em></h1>
+          <a href={downloadUrl} target="_blank" rel="noreferrer" className="btn-s resume-dl-link" style={{ padding: '6px 14px', fontSize: '12px', height: 'auto', display: 'inline-flex', alignItems: 'center', gap: '6px', borderRadius: '6px', whiteSpace: 'nowrap' }}>
+            Download PDF
+          </a>
         </div>
 
         <div
+          ref={viewerRef}
           className="resume-viewer"
           onMouseEnter={() => document.body.classList.add('over-iframe')}
           onMouseLeave={() => document.body.classList.remove('over-iframe')}
@@ -233,7 +258,14 @@ export const ResumePage = () => {
             <iframe 
               src={iframeUrl} 
               title="Resume" 
-              style={{ width: '100%', height: '100%', border: 'none' }}
+              style={{
+                width: iframeMetrics.width,
+                height: iframeMetrics.height,
+                border: 'none',
+                transform: iframeMetrics.scale < 1 ? `scale(${iframeMetrics.scale})` : 'none',
+                transformOrigin: 'top left',
+                display: 'block'
+              }}
               allow="autoplay"
             />
           ) : (

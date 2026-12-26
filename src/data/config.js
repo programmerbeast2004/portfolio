@@ -16,6 +16,8 @@
  * ============================================================================
  */
 
+import { calculateReadTime } from '../utils/readTime.js';
+
 export const portfolioConfig = {
 
   // --------------------------------------------------------------------------
@@ -301,7 +303,7 @@ export const portfolioConfig = {
       excerpt: "Programming is often perceived as a purely logical endeavor. Yet, there is profound spirituality hidden in the architecture of software.",
       content: "Programming is often perceived as a mechanical, purely logical endeavor. Yet, there is a profound spirituality hidden in the architecture of software. Just as meditation requires focusing the mind to observe passing thoughts, debugging requires observing the flow of execution without attachment or frustration. \n\n## The State of Flow\n\nWhen you write code, you are breathing life into abstract logic. The state of 'flow' that developers experience—where hours pass in seconds and the world fades away—is fundamentally a meditative state. It is a moment of deep, unshakeable presence.\n\n## Code as a Zen Garden\n\nBy approaching code as a craft of mindfulness, we stop fighting errors and start listening to the system. A well-architected system is like a Zen garden: minimalist, purposeful, and harmoniously balanced. Let your code reflect your inner stillness, and you will find peace even in the most complex systems.",
       date: "Jun 20, 2026",
-      read_time: "5 min",
+      get read_time() { return calculateReadTime(this.content || this.excerpt); },
       tags: ["Spirituality", "Mindfulness", "Philosophy"],
       image_url: "",
       sort_order: 1
@@ -313,7 +315,7 @@ export const portfolioConfig = {
       excerpt: "The transition from traditional software engineering to AI engineering is not just a change in tools; it’s a paradigm shift in lifecycle management.",
       content: "The transition from traditional software engineering to AI engineering is not just a change in tools; it’s a massive paradigm shift in lifecycle management. DevOps is fundamentally deterministic. You write a unit test, you compile the code, and it behaves exactly as it did locally in your staging environment.\n\n## The Probabilistic Nature of AI\n\nAI, however, is inherently probabilistic. When we discuss AI DevOps (or MLOps), we are managing models that drift, data pipelines that skew over time, and prompts that break unexpectedly due to upstream API updates or subtle distribution shifts.\n\n## Continuous Everything\n\nContinuous Integration and Continuous Deployment (CI/CD) in AI must now include Continuous Training (CT). You aren't just versioning code anymore; you are versioning massive datasets, model weights, and hyperparameter configurations. To truly scale AI safely, we must stop treating models like static binaries and start treating them like living, breathing, evolving systems.",
       date: "May 14, 2026",
-      read_time: "8 min",
+      get read_time() { return calculateReadTime(this.content || this.excerpt); },
       tags: ["DevOps", "MLOps", "AI Infrastructure"],
       image_url: "",
       sort_order: 2
@@ -325,7 +327,7 @@ export const portfolioConfig = {
       excerpt: "For years, AI was an oracle—you asked a question, and it generated an answer. The next frontier is Agentic AGI.",
       content: "We are standing at the precipice of a new era in artificial intelligence. For years, AI was an oracle—you asked a question, and it generated a text response. But the next frontier is not just conversational AI; it is Agentic AGI. \n\n## Digital Workers\n\nAgentic AI systems don't just talk; they *do*. By combining Large Language Models with tool use, long-term memory, and autonomous reasoning loops, we are creating digital workers capable of executing complex, multi-step workflows. An agent can research a topic, write code, run it in a sandbox, debug its own errors, and deploy the solution, all without human intervention.\n\n## The Shift in Human Roles\n\nAs these agents grow more robust and reliable, the role of human developers will pivot dramatically from writing syntax to orchestrating fleets of autonomous systems. We are no longer just programmers; we are rapidly becoming architects of synthetic intelligence.",
       date: "Apr 02, 2026",
-      read_time: "7 min",
+      get read_time() { return calculateReadTime(this.content || this.excerpt); },
       tags: ["AGI", "Agents", "Future Tech"],
       image_url: "",
       sort_order: 3

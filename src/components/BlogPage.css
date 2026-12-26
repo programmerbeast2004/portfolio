@@ -51,10 +51,15 @@
 /* ── BLOG INDEX HEADER & CONTROLS ──────────────────────────── */
 .bp-index-header {
   margin-bottom: 26px;
+  text-align: center;
+}
+
+.bp-index-header .doodle-title {
+  justify-content: center;
 }
 
 .bp-index-sub {
-  margin: 0 0 18px;
+  margin: 0 auto 18px;
   font-size: 15px;
   color: var(--text2);
   max-width: 620px;
