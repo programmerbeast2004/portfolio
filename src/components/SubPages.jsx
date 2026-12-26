@@ -199,6 +199,11 @@ export const ResumePage = () => {
     }
   }
 
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return () => document.body.classList.remove('over-iframe');
+  }, []);
+
   return (
     <div id="resume-page" className="page sub-p active" style={{ height: '100dvh', width: '100vw', display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: 0, margin: 0 }}>
       <div id="resume-page-cont" style={{ display: 'flex', flexDirection: 'column', flex: 1, paddingTop: '85px', paddingBottom: '0px', width: '100%', paddingLeft: '15px', paddingRight: '15px', boxSizing: 'border-box' }}>
@@ -218,7 +223,12 @@ export const ResumePage = () => {
           </div>
         </div>
 
-        <div className="resume-viewer" style={{ flex: 1, minHeight: 0, width: '100%', borderTop: '1px solid var(--border)', borderLeft: '1px solid var(--border)', borderRight: '1px solid var(--border)', borderTopLeftRadius: '12px', borderTopRightRadius: '12px', overflow: 'hidden', backgroundColor: 'var(--surface)', position: 'relative', boxShadow: '0 -10px 30px rgba(0,0,0,0.2)' }}>
+        <div
+          className="resume-viewer"
+          onMouseEnter={() => document.body.classList.add('over-iframe')}
+          onMouseLeave={() => document.body.classList.remove('over-iframe')}
+          style={{ flex: 1, minHeight: 0, width: '100%', borderTop: '1px solid var(--border)', borderLeft: '1px solid var(--border)', borderRight: '1px solid var(--border)', borderTopLeftRadius: '12px', borderTopRightRadius: '12px', overflow: 'hidden', backgroundColor: 'var(--surface)', position: 'relative', boxShadow: '0 -10px 30px rgba(0,0,0,0.2)' }}
+        >
           {resumeUrl && resumeUrl !== '#' ? (
             <iframe 
               src={iframeUrl} 

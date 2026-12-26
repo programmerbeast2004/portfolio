@@ -22,6 +22,13 @@ const SPRITE_SETS = {
 };
 
 const PURR_LINES = ['purr~ ♥', 'mrrp~ ♡', 'loves u ♥', 'nya~ ♥'];
+const TEMPT_LINES = [
+  'psst... click me! 🐾',
+  'tap me to pet or feed! 🐟',
+  'i purr if u pet me ♥',
+  'got any fishies? click! 🐟',
+  'pet me for good luck~ ♡'
+];
 const BUTTON_SELECTOR =
   '.doodle-btn, button:not(.oneko-action-btn), .arc-i, .arc-resume-btn, #cli-trigger, #scrollTopBtn, .sk-chip, .bp-card';
 
@@ -88,6 +95,28 @@ const OnekoCat = ({ hidden = false }) => {
     const img = new Image();
     img.src = '/oneko/classic.png';
   }, []);
+
+  // Greet upon entry & periodically tempt visitor to click/pet/feed
+  useEffect(() => {
+    if (hidden) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const entryTimer = setTimeout(() => {
+      showBubbleText(TEMPT_LINES[0], 3200);
+    }, 900);
+
+    const periodicTimer = setInterval(() => {
+      if (!treatRef.current) {
+        const line = TEMPT_LINES[Math.floor(Math.random() * TEMPT_LINES.length)];
+        showBubbleText(line, 2800);
+      }
+    }, 18000);
+
+    return () => {
+      clearTimeout(entryTimer);
+      clearInterval(periodicTimer);
+    };
+  }, [hidden]);
 
   const showBubbleText = (text, duration = 2000) => {
     if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current);

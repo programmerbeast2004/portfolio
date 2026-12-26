@@ -161,7 +161,7 @@ body::before {
   width: 10px;
   height: 10px;
   background: #ffffff;
-  z-index: 9999;
+  z-index: 2147483649;
   mix-blend-mode: difference;
   transition: width .2s, height .2s;
 }
@@ -170,7 +170,7 @@ body::before {
   width: 36px;
   height: 36px;
   border: 1px solid rgba(128, 128, 128, .4);
-  z-index: 9998;
+  z-index: 2147483648;
   transition: width .3s var(--ease), height .3s var(--ease);
 }
 
@@ -191,6 +191,16 @@ body.hov #cur-r {
 
 [data-theme="light"] #cur-r {
   border-color: rgba(0, 0, 0, 0.35);
+}
+
+/* Hide custom cursor only while pointer is inside the cross-origin PDF iframe */
+body.over-iframe #cur,
+body.over-iframe #cur-r {
+  opacity: 0 !important;
+}
+
+#resume-page iframe {
+  cursor: auto !important;
 }
 
 /* ── Navigation ───────────────────────────────────────────── */

@@ -3,26 +3,6 @@
    Classic monospace console with CRT phosphor vibes & ink shadow
    ============================================================ */
 
-#cli-overlay {
-  cursor: auto !important;
-}
-
-#cli-overlay * {
-  cursor: auto !important;
-}
-
-#cli-overlay a,
-#cli-overlay button,
-#cli-overlay .term-dot.r,
-#cli-overlay a *,
-#cli-overlay button * {
-  cursor: pointer !important;
-}
-
-#cli-overlay input {
-  cursor: text !important;
-}
-
 #terminal.term-hacker {
   position: relative;
   width: min(860px, 94vw);

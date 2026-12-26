@@ -821,24 +821,6 @@
   padding: 20px;
   animation: bookFadeIn 0.28s ease-out;
   overflow-y: auto;
-  cursor: auto !important;
-}
-
-.openbook-overlay * {
-  cursor: auto !important;
-}
-
-.openbook-overlay a,
-.openbook-overlay button,
-.openbook-overlay a *,
-.openbook-overlay button * {
-  cursor: pointer !important;
-}
-
-.openbook-overlay .openbook-title,
-.openbook-overlay .openbook-desc-body,
-.openbook-overlay .openbook-para {
-  cursor: text !important;
 }
 
 @keyframes bookFadeIn {
