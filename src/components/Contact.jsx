@@ -5,11 +5,11 @@ const Contact = () => {
   const { personal, social } = portfolioConfig;
 
   return (
-    <section id="contact" style={{ paddingBottom: '10px', paddingTop: '20px' }}>
+    <section id="contact" style={{ paddingBottom: '12px', paddingTop: '28px' }}>
       <div className="container">
-        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+        <div className="s-header-row" style={{ marginBottom: '24px' }}>
           <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
-            <span className="doodle-num">07</span> Contact
+            <span className="doodle-num">06</span> Contact
           </h2>
         </div>
 

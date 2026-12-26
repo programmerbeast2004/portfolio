@@ -3,9 +3,8 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 
 import Home from './components/Home';
 import AgentPage from './components/AgentPage';
+import BlogPage from './components/BlogPage';
 import { 
-  BlogListPage, 
-  BlogPostPage, 
   ResumePage 
 } from './components/SubPages';
 
@@ -13,8 +12,8 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/blog" element={<BlogListPage />} />
-      <Route path="/blog/:id" element={<BlogPostPage />} />
+      <Route path="/blog" element={<BlogPage />} />
+      <Route path="/blog/:id" element={<BlogPage />} />
       <Route path="/projects/*" element={<Navigate to="/" replace />} />
       <Route path="/resume" element={<ResumePage />} />
       <Route path="/agent" element={<AgentPage />} />

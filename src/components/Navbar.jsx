@@ -65,10 +65,12 @@ const Navbar = ({ onOpenTalk }) => {
     }
   };
 
+  const isBlogRoute = location.pathname.startsWith('/blog');
+
   return (
     <>
       <nav id="main-nav">
-        <Link className="nav-logo" to="/" style={{display:'flex', alignItems:'center'}}>
+        <Link className="nav-logo" to="/" onClick={() => setBurgerOpen(false)} style={{display:'flex', alignItems:'center'}}>
           <img src="/favicon.svg" style={{width:'28px', height:'28px'}} alt="AV" />
         </Link>
         <ul className="nav-links">
@@ -77,8 +79,7 @@ const Navbar = ({ onOpenTalk }) => {
           <li><a href="/#experience" onClick={(e) => handleNavClick(e, 'experience')}>Experience</a></li>
           <li><a href="/#projects" onClick={(e) => handleNavClick(e, 'projects')}>Projects</a></li>
           <li><a href="/#services" onClick={(e) => handleNavClick(e, 'services')}>Services</a></li>
-          <li><a href="/#blog" onClick={(e) => handleNavClick(e, 'blog')}>Blog</a></li>
-          <li><Link to="/agent" onClick={() => setBurgerOpen(false)} title="Machine-readable Agent Mode">Agent</Link></li>
+          <li><Link to="/blog" className={isBlogRoute ? 'is-active-route' : ''} onClick={() => setBurgerOpen(false)}>Blog</Link></li>
         </ul>
         <div className="nav-r">
           <button 
@@ -98,15 +99,41 @@ const Navbar = ({ onOpenTalk }) => {
       </nav>
 
       <div id="nav-burger-menu" className={burgerOpen ? 'open' : ''}>
-        <a href="/#about" onClick={(e) => handleNavClick(e, 'about')}>About</a>
-        <a href="/#skills" onClick={(e) => handleNavClick(e, 'skills')}>Skills</a>
-        <a href="/#experience" onClick={(e) => handleNavClick(e, 'experience')}>Experience</a>
-        <a href="/#projects" onClick={(e) => handleNavClick(e, 'projects')}>Projects</a>
-        <a href="/#services" onClick={(e) => handleNavClick(e, 'services')}>Services</a>
-        <a href="/#blog" onClick={(e) => handleNavClick(e, 'blog')}>Blog</a>
-        <Link to="/agent" onClick={() => setBurgerOpen(false)}>Agent Mode</Link>
-        <hr style={{margin: '8px 0', border: 'none', borderTop: '1px solid var(--border)'}} />
-        <button onClick={(e) => handleNavClick(e, 'contact')} style={{color: 'var(--text)', fontWeight: 'bold', background: 'transparent', border: 'none', padding: '15px 0', textAlign: 'left', fontSize: '18px', cursor: 'pointer', textTransform: 'uppercase', fontFamily: 'inherit'}}>Hire Me</button>
+        <div className="burger-links-list">
+          <a href="/#about" className="burger-link" onClick={(e) => handleNavClick(e, 'about')}>
+            <span className="burger-link-label">About</span>
+            <span className="burger-link-index">01</span>
+          </a>
+          <a href="/#skills" className="burger-link" onClick={(e) => handleNavClick(e, 'skills')}>
+            <span className="burger-link-label">Skills</span>
+            <span className="burger-link-index">02</span>
+          </a>
+          <a href="/#experience" className="burger-link" onClick={(e) => handleNavClick(e, 'experience')}>
+            <span className="burger-link-label">Experience</span>
+            <span className="burger-link-index">03</span>
+          </a>
+          <a href="/#projects" className="burger-link" onClick={(e) => handleNavClick(e, 'projects')}>
+            <span className="burger-link-label">Projects</span>
+            <span className="burger-link-index">04</span>
+          </a>
+          <a href="/#services" className="burger-link" onClick={(e) => handleNavClick(e, 'services')}>
+            <span className="burger-link-label">Services</span>
+            <span className="burger-link-index">05</span>
+          </a>
+          <Link to="/blog" className={`burger-link ${isBlogRoute ? 'is-active-route' : ''}`} onClick={() => setBurgerOpen(false)}>
+            <span className="burger-link-label">Blog</span>
+            <span className="burger-link-index">↗</span>
+          </Link>
+        </div>
+        <div className="burger-footer">
+          <button
+            type="button"
+            className="doodle-btn doodle-btn-hire burger-hire-btn"
+            onClick={(e) => handleNavClick(e, 'contact')}
+          >
+            Hire Me
+          </button>
+        </div>
       </div>
     </>
   );

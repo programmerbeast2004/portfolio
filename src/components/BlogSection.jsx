@@ -12,7 +12,7 @@ const BlogSection = () => {
   return (
     <section id="blog">
       <div className="container">
-        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+        <div className="s-header-row" style={{ marginBottom: '24px' }}>
           <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
             <span className="doodle-num">06</span> Blog
           </h2>

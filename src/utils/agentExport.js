@@ -4,18 +4,21 @@ const SITE_URL = 'https://its-apoorv.me';
 
 /**
  * Builds the structured JSON payload for AI agents & scrapers (/agent.json).
+ * Reads directly from portfolioConfig so UI and agent data stay 100% consistent.
  */
 export function buildAgentJson(config = portfolioConfig) {
-  const { personal, stats, skills, experience, projects, services, blogs } = config;
+  const { personal, about, skills, experience, projects, services, blogs } = config;
+  const bio = Array.isArray(about) ? about : [];
 
   return {
-    schema_version: '1.0',
+    schema_version: '1.2',
     generated_at: new Date().toISOString(),
     site_url: SITE_URL,
     endpoints: {
       llms_txt: `${SITE_URL}/llms.txt`,
       llms_full_txt: `${SITE_URL}/llms-full.txt`,
       agent_json: `${SITE_URL}/agent.json`,
+      well_known_agent_json: `${SITE_URL}/.well-known/agent.json`,
       agent_page: `${SITE_URL}/agent`,
       resume_page: `${SITE_URL}/resume`,
       blog_page: `${SITE_URL}/blog`,
@@ -27,6 +30,7 @@ export function buildAgentJson(config = portfolioConfig) {
       email: personal.email,
       location: personal.location,
       available_for_work: Boolean(personal.available),
+      bio,
       photo_url: personal.photo_url?.startsWith('http')
         ? personal.photo_url
         : `${SITE_URL}${personal.photo_url || '/profile.jpg'}`,
@@ -40,7 +44,6 @@ export function buildAgentJson(config = portfolioConfig) {
         buy_me_a_coffee: personal.buy_me_a_coffee_url || personal.socials?.coffee
       }
     },
-    stats: (stats || []).map(({ label, value }) => ({ label, value })),
     skills: (skills || []).map((group) => ({
       category: group.category,
       items: (group.items || []).map((i) => i.item)
@@ -83,7 +86,8 @@ export function buildAgentJson(config = portfolioConfig) {
  * Builds the concise /llms.txt index following the llms.txt specification.
  */
 export function buildLlmsTxt(config = portfolioConfig) {
-  const { personal, skills, experience, projects, blogs } = config;
+  const { personal, about, skills, experience, projects, blogs } = config;
+  const bioLead = Array.isArray(about) && about.length > 0 ? about[0] : '';
   const skillNames = (skills || [])
     .flatMap((g) => (g.items || []).map((i) => i.item))
     .join(', ');
@@ -93,17 +97,22 @@ export function buildLlmsTxt(config = portfolioConfig) {
     '',
     `> ${personal.title} based in ${personal.location}. Available for opportunities: ${personal.available ? 'Yes' : 'No'}.`,
     '',
+    bioLead,
+    '',
     `- Email: ${personal.email}`,
     `- Website: ${SITE_URL}`,
     `- GitHub: ${personal.github_url}`,
     `- LinkedIn: ${personal.linkedin_url}`,
     `- X / Twitter: ${personal.twitter_url}`,
+    `- LeetCode: ${personal.socials?.leetcode || ''}`,
+    `- Codeforces: ${personal.socials?.codeforces || ''}`,
     `- Resume: ${personal.resume_url}`,
     `- Core Skills: ${skillNames}`,
     '',
     '## Machine-Readable Endpoints',
     `- [Full Markdown Context](${SITE_URL}/llms-full.txt): Complete portfolio data (bio, skills, experience, projects, services, blogs) in Markdown`,
     `- [Structured JSON Profile](${SITE_URL}/agent.json): Complete portfolio payload in JSON`,
+    `- [Well-Known Agent JSON](${SITE_URL}/.well-known/agent.json): Standard discovery endpoint`,
     `- [Agent Mode Page](${SITE_URL}/agent): Clean HTML view designed for AI agents and scrapers`,
     '',
     '## Experience Highlights',
@@ -124,12 +133,16 @@ export function buildLlmsTxt(config = portfolioConfig) {
  * Builds the complete /llms-full.txt Markdown document with all portfolio data.
  */
 export function buildLlmsFullTxt(config = portfolioConfig) {
-  const { personal, stats, skills, experience, projects, services, blogs } = config;
+  const { personal, about, skills, experience, projects, services, blogs } = config;
+  const bio = Array.isArray(about) ? about : [];
 
   const lines = [
     `# ${personal.name} — Complete Portfolio & Developer Profile`,
     '',
     `> ${personal.title}`,
+    '',
+    '## About',
+    ...bio,
     '',
     '## Personal & Contact',
     `- **Name**: ${personal.name}`,
@@ -145,9 +158,6 @@ export function buildLlmsFullTxt(config = portfolioConfig) {
     `- **LeetCode**: ${personal.socials?.leetcode || ''}`,
     `- **Codeforces**: ${personal.socials?.codeforces || ''}`,
     `- **Buy Me a Coffee**: ${personal.buy_me_a_coffee_url || ''}`,
-    '',
-    '## Quick Stats',
-    ...(stats || []).map((s) => `- **${s.value}** ${s.label}`),
     '',
     '## Skills & Technologies',
     ...(skills || []).map(

@@ -5,9 +5,9 @@ const Experience = () => {
   const { experience } = portfolioConfig;
 
   return (
-    <section id="experience" style={{ paddingBottom: '20px', paddingTop: '20px' }}>
+    <section id="experience" style={{ paddingBottom: '28px', paddingTop: '28px' }}>
       <div className="container">
-        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+        <div className="s-header-row" style={{ marginBottom: '24px' }}>
           <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
             <span className="doodle-num">03</span> Experience
           </h2>

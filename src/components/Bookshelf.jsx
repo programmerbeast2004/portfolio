@@ -464,83 +464,43 @@ if (portfolioConfig && Array.isArray(portfolioConfig.projects)) {
   });
 }
 
-// Graceful Corner Brackets & Filigree Headband for Spine Head (Top side corners)
+// Classic Hardcover Spine Head: Foil-stamped double rules, minimal publisher diamond & raised rib
 const SpineHeadOrnament = () => (
   <div className="bk-spine-head-capsule">
-    <svg className="bk-spine-corner-svg" width="36" height="30" viewBox="0 0 36 30" fill="none">
-      {/* Top outer rule framing the top-left and top-right side corners */}
-      <path
-        d="M 2 16 L 2 5 A 3 3 0 0 1 5 2 L 31 2 A 3 3 0 0 1 34 5 L 34 16"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        opacity="0.75"
-      />
-      {/* Inner fine accent rule */}
-      <line x1="5" y1="6" x2="31" y2="6" stroke="currentColor" strokeWidth="0.75" opacity="0.45" />
+    <svg className="bk-spine-corner-svg" width="34" height="32" viewBox="0 0 34 32" fill="none" aria-hidden="true">
+      {/* Top double foil-stamped headband rules */}
+      <line x1="4" y1="3" x2="30" y2="3" stroke="currentColor" strokeWidth="1.2" opacity="0.8" />
+      <line x1="4" y1="6.5" x2="30" y2="6.5" stroke="currentColor" strokeWidth="0.6" opacity="0.45" />
 
-      {/* Graceful central crown flourish: sweeping wings and focal diamond */}
-      <path
-        d="M 7 17 C 11 17 14 12 18 12 C 22 12 25 17 29 17"
-        stroke="currentColor"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <path
-        d="M 10 21 C 14 21 16 16 18 16 C 20 16 22 21 26 21"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        strokeLinecap="round"
-        opacity="0.5"
-      />
+      {/* Minimalist publisher colophon diamond */}
+      <polygon points="17,11.5 21.5,16 17,20.5 12.5,16" stroke="currentColor" strokeWidth="1" opacity="0.8" />
+      <circle cx="17" cy="16" r="1.4" fill="currentColor" opacity="0.9" />
 
-      {/* Central diamond jewel and accent beads */}
-      <polygon points="18,8.5 20.5,12 18,15.5 15.5,12" fill="currentColor" opacity="0.85" />
-      <circle cx="8" cy="17" r="1.2" fill="currentColor" opacity="0.6" />
-      <circle cx="28" cy="17" r="1.2" fill="currentColor" opacity="0.6" />
-      <line x1="4" y1="26" x2="32" y2="26" stroke="currentColor" strokeWidth="0.6" opacity="0.3" />
+      {/* Raised spine hub rib divider */}
+      <line x1="2" y1="27" x2="32" y2="27" stroke="currentColor" strokeWidth="1.1" opacity="0.55" />
+      <line x1="2" y1="28.5" x2="32" y2="28.5" stroke="currentColor" strokeWidth="0.6" opacity="0.25" />
     </svg>
   </div>
 );
 
-// Graceful Corner Brackets & Framed Cartouche for Spine Tail (Bottom side corners)
+// Classic Hardcover Spine Tail: Raised rib, framed edition plate & double tailband rules
 const SpineTailOrnament = ({ emblemNum }) => (
   <div className="bk-spine-tail-capsule">
-    <svg className="bk-spine-corner-svg" width="36" height="54" viewBox="0 0 36 54" fill="none">
-      {/* Upper delicate transition rule */}
-      <line x1="4" y1="4" x2="32" y2="4" stroke="currentColor" strokeWidth="0.6" opacity="0.3" />
+    <svg className="bk-spine-corner-svg" width="34" height="48" viewBox="0 0 34 48" fill="none" aria-hidden="true">
+      {/* Raised spine hub rib divider */}
+      <line x1="2" y1="3" x2="32" y2="3" stroke="currentColor" strokeWidth="1.1" opacity="0.55" />
+      <line x1="2" y1="4.5" x2="32" y2="4.5" stroke="currentColor" strokeWidth="0.6" opacity="0.25" />
 
-      {/* Graceful balancing flourish */}
-      <path
-        d="M 7 11 C 11 11 14 16 18 16 C 22 16 25 11 29 11"
-        stroke="currentColor"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <polygon points="18,18 20.5,15 18,12 15.5,15" fill="currentColor" opacity="0.85" />
-      <circle cx="8" cy="11" r="1.2" fill="currentColor" opacity="0.6" />
-      <circle cx="28" cy="11" r="1.2" fill="currentColor" opacity="0.6" />
+      {/* Clean framed editorial edition plate */}
+      <rect x="6" y="13" width="22" height="19" rx="2" stroke="currentColor" strokeWidth="1" opacity="0.78" />
+      <rect x="8.5" y="15.5" width="17" height="14" rx="1" stroke="currentColor" strokeWidth="0.55" opacity="0.38" />
 
-      {/* Delicate divider rule above index circle */}
-      <line x1="6" y1="22" x2="30" y2="22" stroke="currentColor" strokeWidth="0.8" opacity="0.4" />
-
-      {/* Circular framed cartouche for the volume number */}
-      <circle cx="18" cy="34" r="10.5" stroke="currentColor" strokeWidth="1.1" opacity="0.85" />
-      <circle cx="18" cy="34" r="12.5" stroke="currentColor" strokeWidth="0.6" strokeDasharray="1.5 1.5" opacity="0.45" />
-
-      {/* Bottom outer rule framing the bottom-left and bottom-right side corners */}
-      <path
-        d="M 2 38 L 2 49 A 3 3 0 0 0 5 52 L 31 52 A 3 3 0 0 0 34 49 L 34 38"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        opacity="0.75"
-      />
-      {/* Inner fine accent rule */}
-      <line x1="5" y1="48" x2="31" y2="48" stroke="currentColor" strokeWidth="0.75" opacity="0.45" />
+      {/* Bottom double foil-stamped tailband rules */}
+      <line x1="4" y1="40.5" x2="30" y2="40.5" stroke="currentColor" strokeWidth="0.6" opacity="0.45" />
+      <line x1="4" y1="44" x2="30" y2="44" stroke="currentColor" strokeWidth="1.2" opacity="0.8" />
     </svg>
 
-    {/* Volume Number centered right in the cartouche */}
+    {/* Volume Number centered inside the editorial plate */}
     <span className="bk-spine-cartouche-num">{emblemNum}</span>
   </div>
 );
@@ -1154,20 +1114,26 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
 
                   <div className="page-content-wrapper">
                     {/* Big Project Image Plate */}
-                    <div className="openbook-image-container">
-                      {(selectedProj.image_url || selectedProj.screenshot_url) ? (
-                        <img
-                          src={selectedProj.image_url || selectedProj.screenshot_url}
-                          alt={selectedProj.title}
-                          className="openbook-big-img"
-                        />
-                      ) : (
-                        <div className="openbook-no-img">
-                          <Layers size={36} opacity={0.3} />
-                          <span>Interactive Artifact</span>
-                        </div>
-                      )}
-                      <div className="openbook-img-sheen" />
+                    <div className="openbook-plate-wrap">
+                      <div className="openbook-image-container">
+                        {(selectedProj.image_url || selectedProj.screenshot_url) ? (
+                          <img
+                            src={selectedProj.image_url || selectedProj.screenshot_url}
+                            alt={selectedProj.title}
+                            className="openbook-big-img"
+                          />
+                        ) : (
+                          <div className="openbook-no-img">
+                            <Layers size={36} opacity={0.35} />
+                            <span>Interactive Artifact</span>
+                          </div>
+                        )}
+                        <div className="openbook-img-sheen" />
+                      </div>
+                      <div className="openbook-plate-caption">
+                        <span>FIG. {String(openBookIndex + 1).padStart(2, '0')}</span>
+                        <span>{getShortProjectName(selectedProj.title)}</span>
+                      </div>
                     </div>
 
                     {/* Graceful Links Section directly on Left Page */}

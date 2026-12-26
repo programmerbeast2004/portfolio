@@ -26,9 +26,9 @@ const Projects = () => {
   }, [filter, featuredProjects, nonFeaturedProjects, allProjects]);
 
   return (
-    <section id="projects" style={{ paddingBottom: '30px', paddingTop: '20px' }}>
+    <section id="projects" style={{ paddingBottom: '28px', paddingTop: '28px' }}>
       <div className="container">
-        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+        <div className="s-header-row" style={{ marginBottom: '24px' }}>
           <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
             <span className="doodle-num">04</span> Projects
           </h2>

@@ -1,30 +1,39 @@
 /**
- * Lightweight, 60/120fps Venom / Anti-Venom Symbiote Theme Transition
- * - Sweeps organically from one end of the screen to the other in a single
- *   continuous directional wave, with randomized origin/direction each click.
- * - Light -> Dark: Glossy pitch-black Venom symbiote with silver specular highlights.
- * - Dark -> Light: Crisp pearl-white Anti-Venom symbiote with subtle ink-rim shading.
- * Zero shadowBlur, single-pass quadratic curves, and viewport-adaptive detail.
+ * Reference-Accurate Venom Symbiote Theme Transition
+ * - Captures a lightweight theme-locked clone of #root so BOTH the old theme
+ *   and the new theme are visible simultaneously during the sweep (never a black wall).
+ * - Reveals the new theme outward from the toggle button via GPU-accelerated radial mask.
+ * - Renders a living, bumpy, 3D-shaded glossy black Venom symbiote vine & curling
+ *   tentacles with bright white specular highlights riding directly on the moving seam.
  */
 
-const ENGULF_MS = 680;
-const RETRACT_MS = 740;
-const TOTAL_MS = ENGULF_MS + RETRACT_MS;
+const DURATION_MS = 1450;
+const TENTACLE_STEPS = 14;
+const RING_STEPS = 96;
+
+const spineX = new Float32Array(TENTACLE_STEPS + 1);
+const spineY = new Float32Array(TENTACLE_STEPS + 1);
+const spineNx = new Float32Array(TENTACLE_STEPS + 1);
+const spineNy = new Float32Array(TENTACLE_STEPS + 1);
+const spineHw = new Float32Array(TENTACLE_STEPS + 1);
+const leftX = new Float32Array(TENTACLE_STEPS + 1);
+const leftY = new Float32Array(TENTACLE_STEPS + 1);
+const rightX = new Float32Array(TENTACLE_STEPS + 1);
+const rightY = new Float32Array(TENTACLE_STEPS + 1);
 
 function hash(n) {
   const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return s - Math.floor(s);
 }
 
-function easeInOutSine(t) {
-  return -(Math.cos(Math.PI * t) - 1) / 2;
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
 /**
- * Draws one smooth, writhing 3D-shaded symbiote tentacle using quadratic curves
- * (1 fill + 1 single specular stroke — zero shadowBlur overhead).
+ * Draws one sculpted 3D-lit glossy black Venom tentacle (matching reference).
  */
-function drawSymbioteTentacle(
+function drawVenomTentacle(
   ctx,
   rx,
   ry,
@@ -33,148 +42,176 @@ function drawSymbioteTentacle(
   baseHalfW,
   curl,
   wavePhase,
-  toDark,
-  specularAlpha
+  branchList,
+  outSpawns
 ) {
-  if (length < 6 || baseHalfW < 0.7) return null;
+  if (length < 6 || baseHalfW < 0.7) return 0;
 
-  const steps = 11;
-  const spine = [];
-  const leftPts = [];
-  const rightPts = [];
-
-  for (let i = 0; i <= steps; i++) {
-    const p = i / steps;
-    const slither = Math.sin(p * 4.4 - wavePhase) * 0.18 * p;
-    const bend = curl * p * p * 1.15 + slither;
+  for (let i = 0; i <= TENTACLE_STEPS; i++) {
+    const p = i / TENTACLE_STEPS;
+    const slither = Math.sin(p * 4.6 - wavePhase) * 0.16 * p;
+    const bend = curl * Math.pow(p, 1.38) + slither;
     const curAngle = angle + bend;
 
     const dist = length * p;
     const sx = rx + Math.cos(curAngle) * dist;
     const sy = ry + Math.sin(curAngle) * dist;
 
-    const profile =
-      p < 0.18
-        ? 1.0 + Math.sin((p / 0.18) * Math.PI) * 0.16
-        : Math.pow(Math.max(0, 1 - (p - 0.18) / 0.82), 1.35);
-    const halfW = baseHalfW * Math.max(0, profile);
+    // Muscular swell near base, smooth taper to razor-sharp tip
+    const flare = p < 0.16 ? 1.0 + Math.pow(1 - p / 0.16, 2) * 0.45 : 1.0;
+    const taper = Math.pow(Math.max(0, 1 - p), 1.3);
+    const hw = baseHalfW * flare * taper;
 
     const nx = -Math.sin(curAngle);
     const ny = Math.cos(curAngle);
 
-    spine.push({ x: sx, y: sy, nx, ny, halfW, p });
-    leftPts.push({ x: sx + nx * halfW, y: sy + ny * halfW });
-    rightPts.push({ x: sx - nx * halfW, y: sy - ny * halfW });
+    spineX[i] = sx;
+    spineY[i] = sy;
+    spineNx[i] = nx;
+    spineNy[i] = ny;
+    spineHw[i] = hw;
+
+    leftX[i] = sx + nx * hw;
+    leftY[i] = sy + ny * hw;
+    rightX[i] = sx - nx * hw;
+    rightY[i] = sy - ny * hw;
   }
 
+  // 1. Pitch-black Venom symbiote body
   ctx.beginPath();
-  ctx.moveTo(leftPts[0].x, leftPts[0].y);
-  for (let i = 1; i < leftPts.length - 1; i++) {
-    const mx = (leftPts[i].x + leftPts[i + 1].x) * 0.5;
-    const my = (leftPts[i].y + leftPts[i + 1].y) * 0.5;
-    ctx.quadraticCurveTo(leftPts[i].x, leftPts[i].y, mx, my);
+  ctx.moveTo(leftX[0], leftY[0]);
+  for (let i = 1; i < TENTACLE_STEPS; i++) {
+    ctx.quadraticCurveTo(
+      leftX[i],
+      leftY[i],
+      (leftX[i] + leftX[i + 1]) * 0.5,
+      (leftY[i] + leftY[i + 1]) * 0.5
+    );
   }
-  const tip = spine[spine.length - 1];
-  ctx.lineTo(tip.x, tip.y);
+  ctx.lineTo(spineX[TENTACLE_STEPS], spineY[TENTACLE_STEPS]);
 
-  for (let i = rightPts.length - 2; i > 0; i--) {
-    const mx = (rightPts[i].x + rightPts[i - 1].x) * 0.5;
-    const my = (rightPts[i].y + rightPts[i - 1].y) * 0.5;
-    ctx.quadraticCurveTo(rightPts[i].x, rightPts[i].y, mx, my);
+  for (let i = TENTACLE_STEPS - 1; i > 0; i--) {
+    ctx.quadraticCurveTo(
+      rightX[i],
+      rightY[i],
+      (rightX[i] + rightX[i - 1]) * 0.5,
+      (rightY[i] + rightY[i - 1]) * 0.5
+    );
   }
-  ctx.lineTo(rightPts[0].x, rightPts[0].y);
+  ctx.lineTo(rightX[0], rightY[0]);
   ctx.closePath();
 
-  ctx.fillStyle = toDark ? '#060609' : '#f5f4ef';
+  ctx.fillStyle = '#050507';
   ctx.fill();
 
-  if (!toDark) {
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(18, 20, 28, 0.28)';
-    ctx.stroke();
-  }
-
-  if (baseHalfW >= 2.2) {
+  // 2. Glossy 3D silver-white specular highlight ridge (gives wet Venom look)
+  if (baseHalfW >= 2.0) {
+    const sign = curl >= 0 ? 1 : -1;
     ctx.beginPath();
-    const startIdx = 1;
-    const endIdx = spine.length - 2;
-    const first = spine[startIdx];
-    ctx.moveTo(first.x + first.nx * first.halfW * 0.42, first.y + first.ny * first.halfW * 0.42);
-    for (let i = startIdx + 1; i < endIdx; i++) {
-      const a = spine[i];
-      const b = spine[i + 1];
-      const ax = a.x + a.nx * a.halfW * 0.42;
-      const ay = a.y + a.ny * a.halfW * 0.42;
-      const bx = b.x + b.nx * b.halfW * 0.42;
-      const by = b.y + b.ny * b.halfW * 0.42;
+    ctx.moveTo(
+      spineX[1] + spineNx[1] * spineHw[1] * 0.44 * sign,
+      spineY[1] + spineNy[1] * spineHw[1] * 0.44 * sign
+    );
+    for (let i = 2; i < TENTACLE_STEPS - 1; i++) {
+      const ax = spineX[i] + spineNx[i] * spineHw[i] * 0.44 * sign;
+      const ay = spineY[i] + spineNy[i] * spineHw[i] * 0.44 * sign;
+      const bx = spineX[i + 1] + spineNx[i + 1] * spineHw[i + 1] * 0.44 * sign;
+      const by = spineY[i + 1] + spineNy[i + 1] * spineHw[i + 1] * 0.44 * sign;
       ctx.quadraticCurveTo(ax, ay, (ax + bx) * 0.5, (ay + by) * 0.5);
     }
     ctx.lineCap = 'round';
-    ctx.lineWidth = Math.max(0.8, baseHalfW * 0.2);
-    ctx.strokeStyle = toDark
-      ? `rgba(235, 244, 255, ${specularAlpha.toFixed(2)})`
-      : 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = Math.max(0.9, baseHalfW * 0.22);
+    ctx.strokeStyle = 'rgba(245, 248, 255, 0.85)';
     ctx.stroke();
   }
 
-  return spine;
+  let spawnCount = 0;
+  if (branchList && outSpawns) {
+    for (let b = 0; b < branchList.length; b++) {
+      const idx = Math.min(TENTACLE_STEPS - 1, Math.floor(TENTACLE_STEPS * branchList[b].spawnP));
+      outSpawns[b * 2] = spineX[idx];
+      outSpawns[b * 2 + 1] = spineY[idx];
+      spawnCount++;
+    }
+  }
+  return spawnCount;
 }
 
 /**
- * Computes a smooth, randomized organic wave front across the screen
- * along direction (dx, dy) from start (sx, sy) to end (ex, ey).
+ * Creates a pixel-aligned clone of the old theme UI so both themes are visible
+ * simultaneously during the Venom transition.
  */
-function buildWaveFrontPoints(sx, sy, dx, dy, px, py, progress, span, halfPerp, amp, seed, phase) {
-  const steps = 26;
-  const pts = [];
-  const baseDist = progress * span;
+function createOldThemeOverlay(oldTheme) {
+  const rootEl = document.getElementById('root');
+  if (!rootEl) return null;
 
-  for (let i = 0; i <= steps; i++) {
-    const u = i / steps; // 0..1 across perpendicular axis
-    const offsetPerp = (u * 2 - 1) * halfPerp;
+  const scrollY = window.scrollY || window.pageYOffset || 0;
+  const overlay = document.createElement('div');
+  overlay.id = 'symbiote-old-overlay';
+  overlay.setAttribute('data-theme', oldTheme);
+  overlay.style.cssText =
+    'position:fixed;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:2147483645;background:var(--bg);color:var(--text);transform:translateZ(0);will-change:mask-image,-webkit-mask-image;';
 
-    // Multi-octave organic pseudopod surges so parts of the symbiote race ahead
-    const surge =
-      Math.sin(u * Math.PI * 3.2 + seed + phase * 0.9) * amp * 0.52 +
-      Math.cos(u * Math.PI * 6.7 - seed * 1.4 + phase * 1.3) * amp * 0.3 +
-      Math.sin(u * Math.PI * 12.3 + seed * 2.1 - phase) * amp * 0.18;
+  // Capture exact viewport coordinates of sticky .split-left and .split-right before cloning
+  const realSplitLeft = rootEl.querySelector('.split-left');
+  const realSplitRight = rootEl.querySelector('.split-right');
+  const realLeftRect = realSplitLeft ? realSplitLeft.getBoundingClientRect() : null;
+  const realRightRect = realSplitRight ? realSplitRight.getBoundingClientRect() : null;
+  const isStickyLeft =
+    realSplitLeft && window.getComputedStyle(realSplitLeft).position === 'sticky';
 
-    const d = baseDist + surge;
-    pts.push({
-      x: sx + dx * d + px * offsetPerp,
-      y: sy + dy * d + py * offsetPerp,
-      u
-    });
+  const clone = rootEl.cloneNode(true);
+  // Remove duplicate overlay IDs/elements and blank <canvas> elements from clone (keep #scrollTopBtn visible!)
+  clone.querySelectorAll('#pre, #cur, #cur-r, #toast, canvas').forEach((el) => el.remove());
+
+  // Freeze all animations/transitions inside the cloned snapshot so nothing flashes or replays
+  const freezeStyle = document.createElement('style');
+  freezeStyle.textContent =
+    '#symbiote-old-overlay, #symbiote-old-overlay * { animation: none !important; transition: none !important; }';
+  overlay.appendChild(freezeStyle);
+
+  // Keep cloned navbar opaque in its own theme so backdrop-filter doesn't blend into gray
+  const clonedNav = clone.querySelector('#main-nav');
+  if (clonedNav) {
+    clonedNav.style.setProperty('background', oldTheme === 'dark' ? '#080808' : '#f7f5f2', 'important');
+    clonedNav.style.setProperty('backdrop-filter', 'none', 'important');
+    clonedNav.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
   }
 
-  return pts;
-}
-
-/**
- * Traces a closed polygon covering either the engulfed region behind the wave
- * (fromBack = true) or the cleared region behind the receding wave.
- */
-function traceWavePolygon(ctx, frontPts, sx, sy, dx, dy, px, py, backDist, halfPerp) {
-  ctx.beginPath();
-  ctx.moveTo(frontPts[0].x, frontPts[0].y);
-  for (let i = 1; i < frontPts.length - 1; i++) {
-    const mx = (frontPts[i].x + frontPts[i + 1].x) * 0.5;
-    const my = (frontPts[i].y + frontPts[i + 1].y) * 0.5;
-    ctx.quadraticCurveTo(frontPts[i].x, frontPts[i].y, mx, my);
+  // Preserve exact scroll offset without shifting sticky .split-left up
+  if (isStickyLeft && realLeftRect) {
+    const clonedLeft = clone.querySelector('.split-left');
+    const clonedRight = clone.querySelector('.split-right');
+    if (clonedLeft) {
+      clonedLeft.style.setProperty('position', 'fixed', 'important');
+      clonedLeft.style.setProperty('top', `${realLeftRect.top}px`, 'important');
+      clonedLeft.style.setProperty('left', `${realLeftRect.left}px`, 'important');
+      clonedLeft.style.setProperty('width', `${realLeftRect.width}px`, 'important');
+      clonedLeft.style.setProperty('margin', '0', 'important');
+    }
+    if (clonedRight && realRightRect) {
+      clonedRight.style.setProperty('position', 'fixed', 'important');
+      clonedRight.style.setProperty('top', `${realRightRect.top}px`, 'important');
+      clonedRight.style.setProperty('left', `${realRightRect.left}px`, 'important');
+      clonedRight.style.setProperty('width', `${realRightRect.width}px`, 'important');
+      clonedRight.style.setProperty('margin', '0', 'important');
+    }
+  } else {
+    const clonedMain = clone.querySelector('#main-page');
+    if (clonedMain && scrollY > 0) {
+      clonedMain.style.transform = `translateY(-${scrollY}px)`;
+    }
   }
-  const last = frontPts[frontPts.length - 1];
-  ctx.lineTo(last.x, last.y);
 
-  // Close behind the start edge so the swept region is 100% covered
-  ctx.lineTo(sx + dx * backDist + px * halfPerp, sy + dy * backDist + py * halfPerp);
-  ctx.lineTo(sx + dx * backDist - px * halfPerp, sy + dy * backDist - py * halfPerp);
-  ctx.closePath();
+  overlay.appendChild(clone);
+  document.body.appendChild(overlay);
+  return overlay;
 }
 
 let activeCleanup = null;
 
 /**
- * Triggers the directional Venom / Anti-Venom symbiote theme switch transition.
+ * Triggers the reference-accurate Venom symbiote theme transition.
  */
 export function triggerSymbioteThemeTransition({ nextTheme, applyTheme }) {
   if (
@@ -192,126 +229,114 @@ export function triggerSymbioteThemeTransition({ nextTheme, applyTheme }) {
 
   const w = window.innerWidth;
   const h = window.innerHeight;
-  const minDim = Math.min(w, h);
-  const scale = Math.max(0.55, Math.min(1.15, minDim / 780));
-  const seed = Math.random() * 100;
-  const toDark = nextTheme === 'dark';
-  const baseFill = toDark ? '#060609' : '#f5f4ef';
 
-  // Pick a randomized sweep direction from one end of the viewport to the opposite end
-  const sweepAngles = [
-    Math.PI * 0.78, // top-right -> bottom-left
-    Math.PI * 0.18, // left -> right (slight diagonal)
-    -Math.PI * 0.22, // bottom-left -> top-right
-    Math.PI * 0.5, // top -> bottom
-    Math.PI * 0.0, // left -> right
-    -Math.PI * 0.82 // bottom-right -> top-left
-  ];
-  const baseSweepAngle =
-    sweepAngles[Math.floor(Math.random() * sweepAngles.length)] +
-    (Math.random() - 0.5) * 0.22;
-
-  const dx = Math.cos(baseSweepAngle);
-  const dy = Math.sin(baseSweepAngle);
-  const px = -dy;
-  const py = dx;
-
-  // Project all 4 viewport corners onto (dx, dy) & (px, py) to guarantee full coverage
-  const corners = [
+  // Randomized origin from one end/edge/corner of the site so it sweeps across the whole viewport
+  const origins = [
     [0, 0],
     [w, 0],
     [0, h],
-    [w, h]
+    [w, h],
+    [w * 0.5, 0],
+    [w * 0.5, h],
+    [0, h * 0.5],
+    [w, h * 0.5]
   ];
-  let minProj = Infinity;
-  let maxProj = -Infinity;
-  let maxPerp = 0;
-  const cx = w * 0.5;
-  const cy = h * 0.5;
+  const [baseX, baseY] = origins[Math.floor(Math.random() * origins.length)];
+  const cx = Math.max(0, Math.min(w, baseX + (Math.random() - 0.5) * w * 0.18));
+  const cy = Math.max(0, Math.min(h, baseY + (Math.random() - 0.5) * h * 0.18));
+  const minDim = Math.min(w, h);
+  const scale = Math.max(0.6, Math.min(1.15, minDim / 780));
+  const endRadius = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)) + 60;
+  const seed = Math.random() * 100;
+  const oldTheme = nextTheme === 'dark' ? 'light' : 'dark';
 
-  for (const [x, y] of corners) {
-    const rx = x - cx;
-    const ry = y - cy;
-    const proj = rx * dx + ry * dy;
-    const perp = Math.abs(rx * px + ry * py);
-    if (proj < minProj) minProj = proj;
-    if (proj > maxProj) maxProj = proj;
-    if (perp > maxPerp) maxPerp = perp;
-  }
+  // 1. Snapshot old theme into fixed overlay BEFORE flipping real DOM theme
+  const oldOverlay = createOldThemeOverlay(oldTheme);
 
-  const margin = 120 * scale;
-  const sx = cx + dx * (minProj - margin);
-  const sy = cy + dy * (minProj - margin);
-  const span = (maxProj - minProj) + margin * 2;
-  const halfPerp = maxPerp + margin;
-  const waveAmp = Math.min(135, Math.max(55, minDim * 0.14));
+  // 2. Flip real theme underneath instantly (keep theme-transitioning until sweep ends so nothing turns gray)
+  document.documentElement.classList.add('theme-transitioning');
+  applyTheme(nextTheme);
 
   const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) {
-    applyTheme(nextTheme);
+  const ctx =
+    canvas.getContext('2d', { alpha: true, desynchronized: true }) ||
+    canvas.getContext('2d', { alpha: true });
+
+  if (!ctx || !oldOverlay) {
+    if (oldOverlay && oldOverlay.parentNode) oldOverlay.parentNode.removeChild(oldOverlay);
     return;
   }
 
-  const maxDpr = w < 768 ? 1.25 : 1.5;
+  const lowCores =
+    typeof navigator !== 'undefined' &&
+    navigator.hardwareConcurrency &&
+    navigator.hardwareConcurrency <= 4;
+  const maxDpr = w < 768 || lowCores ? 1.25 : 1.5;
   const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
   canvas.width = Math.floor(w * dpr);
   canvas.height = Math.floor(h * dpr);
   canvas.style.cssText =
-    'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483647;will-change:transform;';
+    'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483647;transform:translateZ(0);will-change:transform;';
   document.body.appendChild(canvas);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  // Randomized multi-tier tendrils distributed across the wave front
-  const count = w < 640 ? 26 : w < 1024 ? 34 : 44;
+  // Build organic ring of Venom tentacles (shooting both outward & curling along seam)
+  const count = w < 640 ? 28 : w < 1024 ? 36 : lowCores ? 38 : 46;
   const tendrils = Array.from({ length: count }, (_, i) => {
-    const u = Math.min(0.98, Math.max(0.02, (i + 0.25 + hash(seed + i * 1.3) * 0.5) / count));
-    const tier = i % 3; // 0: long reaching whip, 1: thick sculpted blade, 2: fine vein
+    const angle = (i / count) * Math.PI * 2 + (hash(seed + i * 1.9) - 0.5) * 0.14;
+    const isHero = i % 3 === 0;
+    const isMed = i % 3 === 1;
 
     const maxLen =
-      (tier === 0
-        ? 165 + hash(seed + i * 3.1) * 130
-        : tier === 1
-        ? 80 + hash(seed + i * 4.7) * 65
-        : 38 + hash(seed + i * 6.3) * 40) * scale;
+      (isHero
+        ? 185 + hash(seed + i * 3.1) * 145
+        : isMed
+        ? 100 + hash(seed + i * 4.7) * 70
+        : 48 + hash(seed + i * 6.3) * 42) * scale;
 
     const baseHalfW =
-      (tier === 0
-        ? 8.5 + hash(seed + i * 5.3) * 6
-        : tier === 1
-        ? 13 + hash(seed + i * 7.1) * 8
-        : 4.5 + hash(seed + i * 8.9) * 3.5) * scale;
+      (isHero
+        ? 13 + hash(seed + i * 5.3) * 8
+        : isMed
+        ? 9 + hash(seed + i * 7.1) * 5.5
+        : 5 + hash(seed + i * 8.9) * 3.5) * scale;
 
-    const angleSpread = (hash(seed + i * 4.1) - 0.5) * 0.85;
-    const curl = (hash(seed + i * 9.7) - 0.5) * (tier === 0 ? 1.85 : 1.35);
-    const speedJitter = 0.82 + hash(seed + i * 11.1) * 0.38;
+    // Some tendrils shoot outward, some curl tangentially along the vine
+    const tangentBias = (i % 4 === 0 ? 0.55 : i % 4 === 2 ? -0.55 : 0) + (hash(seed + i * 4.1) - 0.5) * 0.45;
+    const curlDir = hash(seed + i * 9.7) > 0.5 ? 1 : -1;
+    const curl = curlDir * (isHero ? 1.25 + hash(seed + i * 10.3) * 1.1 : 0.85 + hash(seed + i * 10.3) * 0.8);
+    const speedJitter = 0.84 + hash(seed + i * 11.1) * 0.34;
+    const pointInward = i % 5 === 0;
 
     const branches = [];
-    if (tier === 0 || tier === 1) {
-      const numBranches = tier === 0 ? 2 : 1;
+    if (isHero || isMed) {
+      const numBranches = isHero ? 2 : 1;
       for (let b = 0; b < numBranches; b++) {
         branches.push({
-          spawnP: 0.26 + b * 0.28 + hash(seed + i * 13 + b) * 0.1,
-          angleOffset: (b % 2 === 0 ? 1 : -1) * (0.4 + hash(seed + i * 17 + b) * 0.5),
-          lenRatio: 0.4 + hash(seed + i * 19 + b) * 0.22,
+          spawnP: 0.24 + b * 0.28 + hash(seed + i * 13 + b) * 0.1,
+          angleOffset: (b % 2 === 0 ? 1 : -1) * (0.45 + hash(seed + i * 17 + b) * 0.5),
+          lenRatio: 0.42 + hash(seed + i * 19 + b) * 0.22,
           wRatio: 0.44
         });
       }
     }
 
-    return { u, tier, maxLen, baseHalfW, angleSpread, curl, speedJitter, branches };
+    return { angle, tangentBias, maxLen, baseHalfW, curl, speedJitter, pointInward, branches };
   });
 
-  let themeApplied = false;
+  const branchSpawns = new Float32Array(6);
+
   let rafId = null;
   let removed = false;
   const startTime = performance.now();
 
   const cleanup = () => {
     if (rafId) cancelAnimationFrame(rafId);
-    if (!removed && canvas.parentNode) {
+    document.documentElement.classList.remove('theme-transitioning');
+    if (!removed) {
       removed = true;
-      canvas.parentNode.removeChild(canvas);
+      if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      if (oldOverlay.parentNode) oldOverlay.parentNode.removeChild(oldOverlay);
     }
     if (activeCleanup === cleanup) {
       activeCleanup = null;
@@ -319,139 +344,96 @@ export function triggerSymbioteThemeTransition({ nextTheme, applyTheme }) {
   };
   activeCleanup = cleanup;
 
-  const drawWaveTendrils = (frontPts, envelope, phase, pointBackward) => {
-    const pad = 260 * scale;
-    const baseDir = pointBackward ? baseSweepAngle + Math.PI : baseSweepAngle;
-
-    for (let i = 0; i < tendrils.length; i++) {
-      const tr = tendrils[i];
-      const fIdx = tr.u * (frontPts.length - 1);
-      const i0 = Math.floor(fIdx);
-      const i1 = Math.min(frontPts.length - 1, i0 + 1);
-      const frac = fIdx - i0;
-
-      const rx = frontPts[i0].x + (frontPts[i1].x - frontPts[i0].x) * frac;
-      const ry = frontPts[i0].y + (frontPts[i1].y - frontPts[i0].y) * frac;
-
-      if (rx < -pad || rx > w + pad || ry < -pad || ry > h + pad) continue;
-
-      const len = tr.maxLen * envelope * tr.speedJitter;
-      const hw = tr.baseHalfW * (0.45 + 0.6 * envelope);
-      const tAngle = baseDir + tr.angleSpread;
-
-      const spine = drawSymbioteTentacle(
-        ctx,
-        rx,
-        ry,
-        tAngle,
-        len,
-        hw,
-        tr.curl * (0.7 + 0.45 * envelope),
-        phase + i,
-        toDark,
-        (tr.tier === 1 ? 0.58 : 0.46) * envelope
-      );
-
-      if (spine && len > 28) {
-        for (let b = 0; b < tr.branches.length; b++) {
-          const br = tr.branches[b];
-          const idx = Math.min(spine.length - 1, Math.floor(spine.length * br.spawnP));
-          const origin = spine[idx];
-          drawSymbioteTentacle(
-            ctx,
-            origin.x,
-            origin.y,
-            tAngle + br.angleOffset,
-            len * br.lenRatio,
-            hw * br.wRatio,
-            -tr.curl * 1.15,
-            phase * 1.15 + i + b,
-            toDark,
-            0.42 * envelope
-          );
-        }
-      }
-    }
-  };
-
   const tick = (now) => {
     const elapsed = now - startTime;
-    if (elapsed >= TOTAL_MS) {
-      if (!themeApplied) {
-        themeApplied = true;
-        applyTheme(nextTheme);
-      }
+    if (elapsed >= DURATION_MS) {
       cleanup();
       return;
     }
 
+    const rawT = Math.max(0, Math.min(1, elapsed / DURATION_MS));
+    const eased = easeInOutCubic(rawT);
+    const radius = eased * endRadius;
+    const envelope = Math.sin(Math.pow(rawT, 0.72) * Math.PI);
+
+    // 1. Cut expanding circular opening in oldOverlay to reveal live new theme inside
+    const mask = `radial-gradient(circle at ${cx}px ${cy}px, transparent ${radius.toFixed(1)}px, black ${(radius + 1.5).toFixed(1)}px)`;
+    oldOverlay.style.webkitMaskImage = mask;
+    oldOverlay.style.maskImage = mask;
+
+    // 2. Draw thick organic black Venom symbiote vine + 3D glossy tentacles over the seam
     ctx.clearRect(0, 0, w, h);
 
-    if (elapsed < ENGULF_MS) {
-      // ── PHASE 1: Symbiote wave sweeps from End A -> End B, engulfing screen ──
-      const t = Math.max(0, Math.min(1, elapsed / ENGULF_MS));
-      const progress = easeInOutSine(t);
-      const envelope = Math.sin(Math.pow(t, 0.72) * Math.PI * 0.88 + 0.12);
+    if (radius > 2 && envelope > 0.01) {
+      const collarW = (18 * envelope + 6) * scale;
 
-      const frontPts = buildWaveFrontPoints(
-        sx,
-        sy,
-        dx,
-        dy,
-        px,
-        py,
-        progress,
-        span,
-        halfPerp,
-        waveAmp * envelope,
-        seed,
-        t * 4.2
-      );
-
-      ctx.save();
-      traceWavePolygon(ctx, frontPts, sx, sy, dx, dy, px, py, -margin * 2, halfPerp);
-      ctx.fillStyle = baseFill;
-      ctx.fill();
-      ctx.restore();
-
-      drawWaveTendrils(frontPts, envelope, t * 4.8, false);
-    } else {
-      if (!themeApplied) {
-        themeApplied = true;
-        applyTheme(nextTheme);
+      // Bumpy living black symbiote collar hiding the circular mask edge
+      ctx.beginPath();
+      for (let s = 0; s <= RING_STEPS; s++) {
+        const a = (s / RING_STEPS) * Math.PI * 2;
+        const bump =
+          Math.sin(a * 11 + seed + rawT * 4.5) * (collarW * 0.42) +
+          Math.cos(a * 21 - seed * 1.3 + rawT * 6) * (collarW * 0.24);
+        const rr = Math.max(0, radius + bump);
+        const px = cx + Math.cos(a) * rr;
+        const py = cy + Math.sin(a) * rr;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
+      ctx.closePath();
+      ctx.lineWidth = collarW;
+      ctx.strokeStyle = '#050507';
+      ctx.stroke();
 
-      // ── PHASE 2: Symbiote continues sweeping from End A -> End B, peeling away ──
-      const t = Math.max(0, Math.min(1, (elapsed - ENGULF_MS) / RETRACT_MS));
-      const progress = easeInOutSine(t);
-      const envelope = Math.sin(Math.pow(t, 0.75) * Math.PI);
+      // Glossy specular ridge along the symbiote vine
+      ctx.lineWidth = Math.max(1.2, collarW * 0.16);
+      ctx.strokeStyle = `rgba(240, 246, 255, ${(0.55 * envelope).toFixed(3)})`;
+      ctx.stroke();
 
-      const frontPts = buildWaveFrontPoints(
-        sx,
-        sy,
-        dx,
-        dy,
-        px,
-        py,
-        progress,
-        span,
-        halfPerp,
-        waveAmp * envelope,
-        seed + 19,
-        t * 4.5
-      );
+      // Sculpted 3D glossy black Venom tentacles bursting along the rim
+      const pad = 360 * scale;
+      const phase = rawT * 4.8;
+      for (let i = 0; i < tendrils.length; i++) {
+        const tr = tendrils[i];
+        const rx = cx + Math.cos(tr.angle) * radius;
+        const ry = cy + Math.sin(tr.angle) * radius;
 
-      ctx.save();
-      ctx.fillStyle = baseFill;
-      ctx.fillRect(0, 0, w, h);
+        if (rx < -pad || rx > w + pad || ry < -pad || ry > h + pad) continue;
 
-      ctx.globalCompositeOperation = 'destination-out';
-      traceWavePolygon(ctx, frontPts, sx, sy, dx, dy, px, py, -margin * 2, halfPerp);
-      ctx.fill();
-      ctx.restore();
+        const len = tr.maxLen * envelope * tr.speedJitter;
+        const hw = tr.baseHalfW * (0.45 + 0.65 * envelope);
+        const baseAngle = tr.angle + tr.tangentBias + (tr.pointInward ? Math.PI : 0);
 
-      if (envelope > 0.02) {
-        drawWaveTendrils(frontPts, envelope, t * 5.2, true);
+        const spawnCount = drawVenomTentacle(
+          ctx,
+          rx,
+          ry,
+          baseAngle,
+          len,
+          hw,
+          tr.curl * (0.65 + 0.5 * envelope),
+          phase + i,
+          tr.branches,
+          branchSpawns
+        );
+
+        if (spawnCount > 0 && len > 28) {
+          for (let b = 0; b < spawnCount; b++) {
+            const br = tr.branches[b];
+            drawVenomTentacle(
+              ctx,
+              branchSpawns[b * 2],
+              branchSpawns[b * 2 + 1],
+              baseAngle + br.angleOffset,
+              len * br.lenRatio,
+              hw * br.wRatio,
+              -tr.curl * 1.15,
+              phase * 1.15 + i + b,
+              null,
+              null
+            );
+          }
+        }
       }
     }
 

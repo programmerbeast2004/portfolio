@@ -24,7 +24,6 @@ const INTERACTIVE_SELECTOR = [
   'input[type="reset"]',
   'input[type="checkbox"]',
   'label[for]',
-  '.shelf-book-slot',
   '.doodle-link',
   '.doodle-btn',
   '.doodle-filter-btn',
@@ -220,6 +219,10 @@ export function attachGlobalClickSound() {
     }
     // Theme toggle plays its own dedicated symbiote toggle sound
     if (target.closest('[aria-label="Toggle theme"]')) {
+      return;
+    }
+    // Clicking on bookshelf books should stay silent
+    if (e.target?.closest?.('.shelf-book-slot')) {
       return;
     }
     playClickSound();

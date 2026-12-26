@@ -394,20 +394,24 @@ body.dark .h-bg-word {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-20px) scale(0.98);
+  transform: translateY(-12px) scale(0.985);
   position: fixed;
-  top: 56px;
-  left: 0;
-  right: 0;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  top: 64px;
+  left: 12px;
+  right: 12px;
+  padding: 12px;
+  gap: 10px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border-h, var(--border));
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
   z-index: 499;
   flex-direction: column;
-  max-height: 80vh;
+  max-height: calc(100dvh - 80px);
   overflow-y: auto;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
   transform-origin: top center;
 }
 
@@ -418,38 +422,79 @@ body.dark .h-bg-word {
   transform: translateY(0) scale(1);
 }
 
-#nav-burger-menu a,
-#nav-burger-menu button {
-  padding: 16px 20px;
-  border: none;
+#nav-burger-menu .burger-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#nav-burger-menu a.burger-link {
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: transparent;
   color: var(--text);
   text-align: left;
   font-size: 13px;
-  letter-spacing: 2px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-  border-bottom: 1px solid var(--border);
   cursor: pointer;
   text-decoration: none;
   font-family: 'DM Mono', monospace;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-#nav-burger-menu a:hover,
-#nav-burger-menu button:hover {
+#nav-burger-menu a.burger-link:hover,
+#nav-burger-menu a.burger-link:focus-visible,
+#nav-burger-menu a.burger-link.is-active-route {
   background: var(--bg2);
+  border-color: var(--border);
   color: var(--text);
+  transform: translateX(2px);
+  outline: none;
 }
 
-/* Special "Hire Me" item in burger menu */
-#nav-burger-menu .burger-hire {
-  font-weight: 700;
-  color: var(--text);
-  border-top: 1px solid var(--border-h, rgba(255, 255, 255, 0.2));
-  margin-top: 4px;
+#nav-burger-menu a.burger-link:active {
+  transform: scale(0.99);
+}
+
+#nav-burger-menu .burger-link-index {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text3);
+  opacity: 0.75;
+}
+
+#nav-burger-menu .burger-link-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-h, var(--border));
+  background: var(--bg2);
+  color: var(--text2);
+}
+
+#nav-burger-menu .burger-footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+}
+
+#nav-burger-menu .burger-hire-btn {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 /* ──────────────────────────────────────────────────────── */

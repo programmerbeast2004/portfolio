@@ -38,7 +38,7 @@ const Services = () => {
   if (!services || services.length === 0) return null;
 
   return (
-    <section id="services" className="services-section" style={{ paddingTop: 'clamp(30px, 5vh, 60px)', paddingBottom: 'clamp(30px, 5vh, 60px)' }}>
+    <section id="services" className="services-section" style={{ paddingTop: 'clamp(28px, 4vh, 44px)', paddingBottom: 'clamp(28px, 4vh, 44px)' }}>
       <style>{`
         .service-card {
           position: relative;
@@ -159,7 +159,7 @@ const Services = () => {
       `}</style>
 
       <div className="container">
-        <div className="s-header-row" style={{ marginBottom: '36px' }}>
+        <div className="s-header-row" style={{ marginBottom: '24px' }}>
           <h2 className="doodle-title fi" style={{ marginBottom: 0 }}>
             <span className="doodle-num">05</span> Services
           </h2>

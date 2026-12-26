@@ -5,7 +5,6 @@ import Skills from './Skills';
 import Experience from './Experience';
 import Projects from './Projects';
 import Services from './Services';
-import BlogSection from './BlogSection';
 import Contact from './Contact';
 import Footer from './Footer';
 
@@ -18,7 +17,7 @@ const Home = () => {
         </div>
         <div className="split-right">
           <HeroContent />
-          <div className="sep" style={{marginTop: '40px'}}></div>
+          <div className="sep" style={{marginTop: '16px'}}></div>
           <About />
           <div className="sep"></div>
           <Skills />
@@ -28,8 +27,6 @@ const Home = () => {
           <Projects />
           <div className="sep"></div>
           <Services />
-          <div className="sep"></div>
-          <BlogSection />
           <div className="sep"></div>
           <Contact />
         </div>

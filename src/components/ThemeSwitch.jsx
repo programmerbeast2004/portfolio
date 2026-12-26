@@ -33,10 +33,12 @@ const SwitchWrapper = styled.button`
   display: flex;
   align-items: center;
   padding: 0 4px;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   margin: 0;
   outline: none;
   flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   
   &:hover {
     border-color: var(--text2);
@@ -58,7 +60,7 @@ const IconWrapper = styled.div`
   align-items: center;
   justify-content: center;
   transform: ${props => props.$isDark ? 'translateX(22px)' : 'translateX(0)'};
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, color 0.3s;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 `;
 

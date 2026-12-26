@@ -61,8 +61,15 @@ export const portfolioConfig = {
   },
 
   // --------------------------------------------------------------------------
-  // 2. QUICK STATS (Displayed in the About Section)
+  // 2. ABOUT BIO (Shared by About UI & Agent Exports)
   // --------------------------------------------------------------------------
+  about: [
+    "I'm Apoorv Mehrotra, a developer exploring the delicate balance between human intuition and machine intelligence. I believe in transparent, honest engineering where complex systems serve a clear, human purpose.",
+    "My foundation is rooted in core Computer Science principles—mastering algorithms, robust data structures, and scalable systems architecture—powered by the versatility of the MERN ecosystem and Python.",
+    "I approach problems by prioritizing clarity and resilience over hype. I strive to seamlessly integrate traditional architectural patterns with modern, agentic AI workflows to build applications that don't just function, but adapt and evolve intelligently."
+  ],
+
+  // Quick stats (legacy config reference; not rendered in UI)
   stats: [
     { id: "s1", value: "15+", label: "Projects Shipped", sort_order: 1 },
     { id: "s2", value: "3+", label: "Years Coding", sort_order: 2 },
