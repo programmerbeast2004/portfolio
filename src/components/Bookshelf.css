@@ -821,6 +821,24 @@
   padding: 20px;
   animation: bookFadeIn 0.28s ease-out;
   overflow-y: auto;
+  cursor: auto !important;
+}
+
+.openbook-overlay * {
+  cursor: auto !important;
+}
+
+.openbook-overlay a,
+.openbook-overlay button,
+.openbook-overlay a *,
+.openbook-overlay button * {
+  cursor: pointer !important;
+}
+
+.openbook-overlay .openbook-title,
+.openbook-overlay .openbook-desc-body,
+.openbook-overlay .openbook-para {
+  cursor: text !important;
 }
 
 @keyframes bookFadeIn {
@@ -832,25 +850,59 @@
   }
 }
 
-/* Floating Book Frame */
+/* Floating Book Frame — sleek, exact 2-page proportion of the 235x350 closed book */
 .openbook-frame {
   position: relative;
   width: 100%;
-  max-width: 1020px;
+  max-width: 720px;
   display: flex;
   flex-direction: column;
-  animation: bookModalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: bookModalPop 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  perspective: 1800px;
   margin: auto;
 }
 
 @keyframes bookModalPop {
-  from {
-    transform: perspective(1400px) translateY(24px) scale(0.94);
+  0% {
+    transform: perspective(1600px) translateY(30px) rotateX(8deg) scale(0.9);
     opacity: 0;
   }
-  to {
-    transform: perspective(1400px) translateY(0) scale(1);
+  100% {
+    transform: perspective(1600px) translateY(0) rotateX(0deg) scale(1);
     opacity: 1;
+  }
+}
+
+@keyframes bookUnfoldLeft {
+  0% {
+    transform: rotateY(58deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bookUnfoldRight {
+  0% {
+    transform: rotateY(-58deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ribbonDrop {
+  0% {
+    transform: translateX(-50%) scaleY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 0.92;
   }
 }
 
@@ -945,8 +997,8 @@
   position: relative;
   width: 100%;
   background: var(--book-cover-bg, #1e1e1e);
-  border-radius: 10px;
-  padding: 14px 16px 18px 16px;
+  border-radius: 9px;
+  padding: 10px 12px 13px 12px;
   box-shadow:
     0 42px 90px -15px rgba(0, 0, 0, 0.92),
     0 18px 40px -10px rgba(0, 0, 0, 0.72),
@@ -969,11 +1021,13 @@
   top: 2px;
   left: 50%;
   transform: translateX(-50%);
+  transform-origin: top center;
   width: 16px;
   height: 95%;
   z-index: 35;
   pointer-events: none;
   opacity: 0.92;
+  animation: ribbonDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   box-shadow:
     inset 2px 0 3px rgba(255, 255, 255, 0.25),
     inset -2px 0 3px rgba(0, 0, 0, 0.3),
@@ -1005,12 +1059,13 @@
   pointer-events: none;
 }
 
-/* Two-Page Paper Spread with Visible Stacked Page Edges */
+/* Two-Page Paper Spread matching exact 235:350 per-page portrait book ratio (470:350 spread) */
 .openbook-spread {
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 540px;
+  aspect-ratio: 470 / 350;
+  min-height: 490px;
   border-radius: 4px;
   background: #f6f1e6;
   box-shadow:
@@ -1030,7 +1085,7 @@
 .openbook-page {
   flex: 1;
   position: relative;
-  padding: 32px 38px 26px 38px;
+  padding: 26px 26px 20px 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1040,9 +1095,11 @@
   color: #181614;
 }
 
-/* Left Page (Natural Page Curl + Subtle Paper Grain) */
+/* Left Page (Natural Page Curl + Subtle Paper Grain + 3D Unfold) */
 .left-page {
   border-radius: 4px 0 0 4px;
+  transform-origin: right center;
+  animation: bookUnfoldLeft 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
   background:
     repeating-linear-gradient(
       0deg,
@@ -1058,9 +1115,11 @@
     inset -22px 0 28px -12px rgba(0, 0, 0, 0.24);
 }
 
-/* Right Page (Natural Page Curl + Subtle Paper Grain) */
+/* Right Page (Natural Page Curl + Subtle Paper Grain + 3D Unfold) */
 .right-page {
   border-radius: 0 4px 4px 0;
+  transform-origin: left center;
+  animation: bookUnfoldRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
   background:
     repeating-linear-gradient(
       0deg,
@@ -1162,12 +1221,12 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  max-height: 270px;
+  max-height: 205px;
   border-radius: 6px;
   overflow: hidden;
   background: #ebe5d8;
   border: 2px solid #181614;
-  box-shadow: 4px 5px 0px #181614;
+  box-shadow: 3px 4px 0px #181614;
 }
 
 .openbook-plate-caption {
@@ -1181,6 +1240,54 @@
   text-transform: uppercase;
   color: #6b6356;
   padding: 2px 2px 0;
+}
+
+/* Archival Edition Spec Ledger on Page 1 */
+.openbook-spec-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+  border-top: 1px dashed rgba(24, 22, 20, 0.22);
+  border-bottom: 1px dashed rgba(24, 22, 20, 0.22);
+  background: rgba(24, 22, 20, 0.03);
+}
+
+.openbook-spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.spec-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.9px;
+  color: #7c7365;
+}
+
+.spec-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #181614;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.openbook-subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #6f6659;
+  margin-top: -4px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(24, 22, 20, 0.16);
 }
 
 .openbook-big-img {
@@ -1286,18 +1393,18 @@
 
 .openbook-title {
   font-family: 'DM Serif Display', Georgia, serif;
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-size: clamp(21px, 2.2vw, 27px);
   font-weight: 400;
   line-height: 1.16;
   color: #181614;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   letter-spacing: -0.4px;
 }
 
 .openbook-desc-body {
   font-family: 'Inter', -apple-system, sans-serif;
-  font-size: 13.5px;
-  line-height: 1.68;
+  font-size: 13px;
+  line-height: 1.62;
   color: #38342e;
 }
 
@@ -1449,6 +1556,7 @@
 
   .openbook-spread {
     flex-direction: column;
+    aspect-ratio: auto;
     min-height: auto;
   }
 

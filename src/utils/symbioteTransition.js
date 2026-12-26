@@ -162,7 +162,7 @@ function createOldThemeOverlay(oldTheme) {
 
   const clone = rootEl.cloneNode(true);
   // Remove duplicate overlay IDs/elements and blank <canvas> elements from clone (keep #scrollTopBtn visible!)
-  clone.querySelectorAll('#pre, #cur, #cur-r, #toast, canvas').forEach((el) => el.remove());
+  clone.querySelectorAll('#pre, #cur, #cur-r, #toast, canvas, .oneko-cat').forEach((el) => el.remove());
 
   // Freeze all animations/transitions inside the cloned snapshot so nothing flashes or replays
   const freezeStyle = document.createElement('style');

@@ -4,6 +4,7 @@ import { ArrowUp } from 'lucide-react';
 import Navbar from './components/Navbar';
 import TalkModal from './components/TalkModal';
 import Terminal from './components/Terminal';
+import OnekoCat from './components/OnekoCat';
 import AppRoutes from './AppRoutes';
 import { portfolioConfig } from './data/config';
 import { attachGlobalClickSound, playIntroSound } from './utils/clickSound';
@@ -224,6 +225,7 @@ function App() {
       <Navbar onOpenTalk={() => setTalkOpen(true)} />
       <TalkModal isOpen={talkOpen} onClose={() => setTalkOpen(false)} />
       <Terminal />
+      <OnekoCat hidden={preloaderOpen} />
 
       <svg style={{visibility: 'hidden', position: 'absolute'}} width={0} height={0} xmlns="http://www.w3.org/2000/svg" version="1.1">
         <defs>

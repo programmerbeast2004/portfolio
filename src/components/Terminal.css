@@ -1,0 +1,271 @@
+/* ============================================================
+   HACKER-STYLE PORTFOLIO TERMINAL + BRAND INK FRAME
+   Classic monospace console with CRT phosphor vibes & ink shadow
+   ============================================================ */
+
+#cli-overlay {
+  cursor: auto !important;
+}
+
+#cli-overlay * {
+  cursor: auto !important;
+}
+
+#cli-overlay a,
+#cli-overlay button,
+#cli-overlay .term-dot.r,
+#cli-overlay a *,
+#cli-overlay button * {
+  cursor: pointer !important;
+}
+
+#cli-overlay input {
+  cursor: text !important;
+}
+
+#terminal.term-hacker {
+  position: relative;
+  width: min(860px, 94vw);
+  height: min(560px, 84dvh);
+  background: #080b10;
+  color: #d7e2ee;
+  border: 2.5px solid var(--text);
+  border-radius: 10px 14px 12px 12px / 12px 12px 14px 10px;
+  box-shadow: 6px 7px 0px var(--text), 0 32px 90px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle CRT scanline sheen */
+#terminal.term-hacker::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.term-hacker .term-bar {
+  height: 40px;
+  background: #0f141c;
+  border-bottom: 1px solid #222b36;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.term-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.term-hacker .term-title {
+  flex: 1;
+  text-align: center;
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7d8590;
+  letter-spacing: 0.6px;
+}
+
+.term-hacker .term-close-btn {
+  background: transparent;
+  border: none;
+  color: #7d8590;
+  font-size: 20px;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.term-hacker .term-close-btn:hover {
+  color: #f0f6fc;
+}
+
+.term-hacker .term-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  background: #080b10;
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.62;
+  color: #d7e2ee;
+}
+
+.term-hacker .term-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.term-hacker .term-body::-webkit-scrollbar-thumb {
+  background: #222b36;
+  border-radius: 3px;
+}
+
+.t-blank {
+  height: 8px;
+}
+
+.t-ascii {
+  margin: 0 0 8px;
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: clamp(9px, 1.4vw, 12px);
+  line-height: 1.15;
+  color: #3fb950;
+  text-shadow: 0 0 10px rgba(63, 185, 80, 0.3);
+  overflow-x: auto;
+}
+
+.t-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.t-wrap {
+  white-space: normal;
+}
+
+.t-indent {
+  padding-left: 22px;
+}
+
+.t-bold {
+  font-weight: 700;
+}
+
+.t-green {
+  color: #3fb950;
+}
+
+.t-amber {
+  color: #e3b341;
+}
+
+.t-cyan {
+  color: #58a6ff;
+}
+
+.t-red {
+  color: #f85149;
+}
+
+.t-dim {
+  color: #8b949e;
+}
+
+.t-white {
+  color: #e6edf3;
+}
+
+.t-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 4px;
+  font-weight: 700;
+}
+
+.t-rule {
+  flex: 1;
+  height: 1px;
+  background: #222b36;
+}
+
+.t-row {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 8px 12px;
+}
+
+.t-row-k {
+  font-weight: 600;
+}
+
+.t-row-v {
+  overflow-wrap: anywhere;
+}
+
+.t-proj {
+  margin-bottom: 5px;
+}
+
+.t-link,
+.t-link-btn {
+  color: #58a6ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+
+.t-link:hover,
+.t-link-btn:hover {
+  color: #3fb950;
+}
+
+/* ── Prompt Input ──────────────────────────────────────────── */
+.term-hacker .term-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: #0b1017;
+  border-top: 1px solid #222b36;
+  flex-shrink: 0;
+}
+
+.term-hacker .term-prompt {
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8b949e;
+  white-space: nowrap;
+}
+
+.term-hacker #term-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f0f6fc;
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .term-hacker .term-body {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .t-row {
+    grid-template-columns: 1fr;
+    gap: 1px;
+    margin-bottom: 4px;
+  }
+
+  .term-hacker .term-input-row {
+    padding: 10px 14px;
+  }
+
+  .term-hacker .term-prompt {
+    font-size: 11.5px;
+  }
+}

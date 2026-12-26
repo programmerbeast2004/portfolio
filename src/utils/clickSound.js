@@ -221,8 +221,8 @@ export function attachGlobalClickSound() {
     if (target.closest('[aria-label="Toggle theme"]')) {
       return;
     }
-    // Clicking on bookshelf books should stay silent
-    if (e.target?.closest?.('.shelf-book-slot')) {
+    // Clicking on bookshelf books or the oneko cat mascot should not play generic button click
+    if (e.target?.closest?.('.shelf-book-slot, .oneko-cat, .oneko-action-btn')) {
       return;
     }
     playClickSound();

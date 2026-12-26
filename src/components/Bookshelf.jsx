@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ChevronLeft,
   ChevronRight,
@@ -1053,13 +1054,14 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
           Right Page: Formatted Description (Top) + Tech Stack (Bottom)
           Corners & Accents: Matched to Book's Outside Theme Color
           ======================================================== */}
-      {selectedProj && selectedTheme && (
+      {selectedProj && selectedTheme && createPortal(
         <div
           className="openbook-overlay"
           onClick={() => setOpenBookIndex(null)}
         >
           {/* Main Book Object (Realistic Hardcover Spread) */}
           <div
+            key={openBookIndex}
             className="openbook-frame"
             style={{
               '--book-accent': selectedTheme.accentColor || '#e63946',
@@ -1136,6 +1138,22 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
                       </div>
                     </div>
 
+                    {/* Archival Edition Spec Ledger */}
+                    <div className="openbook-spec-ledger">
+                      <div className="openbook-spec-cell">
+                        <span className="spec-lbl">EDITION</span>
+                        <span className="spec-val">{selectedTheme.tag || `VOL. ${String(openBookIndex + 1).padStart(2, '0')}`}</span>
+                      </div>
+                      <div className="openbook-spec-cell">
+                        <span className="spec-lbl">STATUS</span>
+                        <span className="spec-val">{selectedProj.live_url ? 'LIVE · DEPLOYED' : 'OPEN SOURCE'}</span>
+                      </div>
+                      <div className="openbook-spec-cell">
+                        <span className="spec-lbl">STACK</span>
+                        <span className="spec-val">{(selectedProj.tech || []).length} MODULES</span>
+                      </div>
+                    </div>
+
                     {/* Graceful Links Section directly on Left Page */}
                     <div className="openbook-graceful-links">
                       {selectedProj.live_url && (
@@ -1191,9 +1209,12 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
                     {/* Top: Well-formatted Project Description */}
                     <div className="openbook-desc-section">
                       <h2 className="openbook-title">{selectedProj.title}</h2>
+                      {selectedTheme.subtitle && (
+                        <div className="openbook-subtitle">{selectedTheme.subtitle}</div>
+                      )}
                       
                       <div className="openbook-desc-body">
-                        {formatProjectDescription(selectedProj.description || selectedProj.long_description)}
+                        {formatProjectDescription(selectedProj.long_description || selectedProj.description)}
                       </div>
                     </div>
 
@@ -1228,7 +1249,8 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
