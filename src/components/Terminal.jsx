@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { portfolioConfig } from '../data/config';
+import { portfolioConfig, sortExperience } from '../data/config';
 import { triggerSymbioteThemeTransition } from '../utils/symbioteTransition';
 import './Terminal.css';
 
@@ -185,7 +185,7 @@ const Terminal = () => {
       case 'exp':
       case 'experience':
         out.push({ id: nextId(), type: 'section', title: 'WORK EXPERIENCE' });
-        (portfolioConfig.experience || []).forEach((e, i) => {
+        sortExperience(portfolioConfig.experience || []).forEach((e, i) => {
           out.push({
             id: nextId(),
             type: 'itemHead',

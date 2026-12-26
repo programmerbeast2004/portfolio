@@ -120,7 +120,7 @@ export const portfolioConfig = {
   // 4. WORK EXPERIENCE
   // --------------------------------------------------------------------------
   experience: [
-    { id: "e1", company: "Sanixor AI", role: "GEN AI & Full Stack Developer", duration: "Jun 2026 – Present", description: "Building generative AI solutions and developing full-stack applications integrating modern AI workflows.", sort_order: 1 },
+    { id: "e1", company: "Sanixor AI", role: "GEN AI & Full Stack Developer Intern", duration: "Jun 2026 – Aug 2026", description: "Built generative AI solutions and developed full-stack applications integrating modern AI workflows.", sort_order: 1 },
     { id: "e2", company: "Builder Base", role: "Mentor", duration: "Jul 2025 – Present", description: "Mentor and community builder at Builder Base, helping students learn, build, and grow in Web3. I actively guide developers and contribute to a collaborative builder-first environment.", sort_order: 2 },
     { id: "e3", company: "Open Source", role: "Open Source Contributor", duration: "2022 – Present", description: "Actively contributed in various open source projects.", sort_order: 3 },
     { id: "e4", company: "VAP'D DashSteam Pvt. Ltd", role: "Content Writer", duration: "Jun 2025 – Jul 2025", description: "Contributed as a content writer and wrote fabulous scripts for their ad campaign.", sort_order: 4 },
@@ -357,3 +357,61 @@ export const portfolioConfig = {
     { id: "c8", source_id: "cs4", title: "Responsive Web Design", instructor: "freeCodeCamp", issued_date: "Jul 2022", credential_id: "FCC-vwx234", credential_url: "https://freecodecamp.org/certification/FCC-vwx234", skills: ["HTML", "CSS", "Flexbox", "Grid"], hours: "300", image_url: "", sort_order: 8 },
   ],
 };
+
+const MONTH_INDEX = {
+  jan: 0, january: 0,
+  feb: 1, february: 1,
+  mar: 2, march: 2,
+  apr: 3, april: 3,
+  may: 4,
+  jun: 5, june: 5,
+  jul: 6, july: 6,
+  aug: 7, august: 7,
+  sep: 8, sept: 8, september: 8,
+  oct: 9, october: 9,
+  nov: 10, november: 10,
+  dec: 11, december: 11,
+};
+
+function parseDurationScore(part = '') {
+  const text = String(part).trim().toLowerCase();
+  const yearMatch = text.match(/(19|20)\d{2}/);
+  if (!yearMatch) return 0;
+  const year = parseInt(yearMatch[0], 10);
+  const monthToken = text.match(/[a-z]+/);
+  const month = monthToken && monthToken[0] in MONTH_INDEX ? MONTH_INDEX[monthToken[0]] : 0;
+  return year * 12 + month;
+}
+
+/**
+ * Dynamically sorts experience entries so ongoing ("Present") roles always
+ * appear at the top (newest start date first), followed by completed roles
+ * ordered by most recent end date (then start date) descending.
+ */
+export function sortExperience(list = []) {
+  return [...list].sort((a, b) => {
+    const aDur = String(a?.duration || '');
+    const bDur = String(b?.duration || '');
+    const aPresent = /\b(present|current|ongoing|now)\b/i.test(aDur);
+    const bPresent = /\b(present|current|ongoing|now)\b/i.test(bDur);
+
+    if (aPresent !== bPresent) return aPresent ? -1 : 1;
+
+    const [aStartRaw = '', aEndRaw = aStartRaw] = aDur.split(/\s*[–—-]\s*|\s+to\s+/i);
+    const [bStartRaw = '', bEndRaw = bStartRaw] = bDur.split(/\s*[–—-]\s*|\s+to\s+/i);
+
+    const aStart = parseDurationScore(aStartRaw);
+    const bStart = parseDurationScore(bStartRaw);
+
+    if (aPresent && bPresent) {
+      if (bStart !== aStart) return bStart - aStart;
+    } else {
+      const aEnd = parseDurationScore(aEndRaw);
+      const bEnd = parseDurationScore(bEndRaw);
+      if (bEnd !== aEnd) return bEnd - aEnd;
+      if (bStart !== aStart) return bStart - aStart;
+    }
+
+    return (a?.sort_order ?? 999) - (b?.sort_order ?? 999);
+  });
+}

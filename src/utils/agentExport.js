@@ -1,4 +1,4 @@
-import { portfolioConfig } from '../data/config.js';
+import { portfolioConfig, sortExperience } from '../data/config.js';
 
 const SITE_URL = 'https://its-apoorv.me';
 
@@ -48,7 +48,7 @@ export function buildAgentJson(config = portfolioConfig) {
       category: group.category,
       items: (group.items || []).map((i) => i.item)
     })),
-    experience: (experience || []).map(({ company, role, duration, description }) => ({
+    experience: sortExperience(experience || []).map(({ company, role, duration, description }) => ({
       company,
       role,
       duration,
@@ -116,7 +116,7 @@ export function buildLlmsTxt(config = portfolioConfig) {
     `- [Agent Mode Page](${SITE_URL}/agent): Clean HTML view designed for AI agents and scrapers`,
     '',
     '## Experience Highlights',
-    ...(experience || []).map((e) => `- **${e.role}** at ${e.company} (${e.duration}): ${e.description}`),
+    ...sortExperience(experience || []).map((e) => `- **${e.role}** at ${e.company} (${e.duration}): ${e.description}`),
     '',
     '## Featured Projects',
     ...(projects || [])
@@ -165,7 +165,7 @@ export function buildLlmsFullTxt(config = portfolioConfig) {
     ),
     '',
     '## Work Experience',
-    ...(experience || []).flatMap((e) => [
+    ...sortExperience(experience || []).flatMap((e) => [
       `### ${e.role} — ${e.company} (${e.duration})`,
       e.description,
       ''

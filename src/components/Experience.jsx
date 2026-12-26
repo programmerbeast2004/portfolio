@@ -1,9 +1,9 @@
 import React from 'react';
-import { portfolioConfig } from '../data/config';
+import { portfolioConfig, sortExperience } from '../data/config';
 import './Experience.css';
 
 const Experience = () => {
-  const { experience = [] } = portfolioConfig;
+  const experience = sortExperience(portfolioConfig.experience || []);
 
   if (!experience.length) return null;
 
