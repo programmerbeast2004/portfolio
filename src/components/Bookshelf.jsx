@@ -1,5 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -9,6 +10,7 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { portfolioConfig } from '../data/config';
+import { BeuiBookshelf } from './BeuiBookshelf';
 import './Bookshelf.css';
 
 // 30 Curated Luxury Monograph Themes with rich bespoke palettes matching the reference books
@@ -736,120 +738,72 @@ const formatBigTitle = (title) => {
 };
 
 const Bookshelf = ({ projects = [], filterKey = '' }) => {
-  const scrollRef = useRef(null);
-  const isNavigatingRef = useRef(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeftState, setScrollLeftState] = useState(0);
+  // Id of the book currently pulled out on the 3D shelf
+  const [activeBookId, setActiveBookId] = useState(null);
 
-  // Active book index showing its 3D front cover on the shelf
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  // Open book modal index (when clicked to open the 2-page spread)
+  // Open book modal index (when clicked a second time to open the 2-page spread)
   const [openBookIndex, setOpenBookIndex] = useState(null);
+  // Active page on mobile single-page book view (0 = Plate & Links, 1 = Notes & Stack)
+  const [mobilePage, setMobilePage] = useState(0);
+  const [isMobileBook, setIsMobileBook] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 679px)').matches : false
+  );
+  const swipeStartRef = useRef(null);
 
-  // Reset active book and close spread when projects list changes
   useEffect(() => {
-    setActiveIdx(0);
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 679px)');
+    const update = () => setIsMobileBook(mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
+
+  // Reset shelf & modal when projects list or filter changes
+  useEffect(() => {
+    setActiveBookId(null);
     setOpenBookIndex(null);
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
-    }
-  }, [projects]);
+    setMobilePage(0);
+  }, [projects, filterKey]);
 
-  // Keyboard navigation for open book modal (ESC closes)
+  // Reset to page 1 whenever a different book is opened
   useEffect(() => {
+    setMobilePage(0);
+  }, [openBookIndex]);
+
+  // Escape closes the open 2-page spread modal
+  useEffect(() => {
+    if (openBookIndex === null) return;
     const handleKeyDown = (e) => {
-      if (openBookIndex !== null) {
-        if (e.key === 'Escape') {
-          setOpenBookIndex(null);
-        }
-      } else {
-        if (e.key === 'ArrowLeft') {
-          handlePrevBook();
-        } else if (e.key === 'ArrowRight') {
-          handleNextBook();
-        }
+      if (e.key === 'Escape') {
+        setOpenBookIndex(null);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [openBookIndex, projects.length]);
+  }, [openBookIndex]);
 
-  // Mobile / desktop smooth arrow navigation (Infinite Cycling)
-  const handlePrevBook = (e) => {
-    e?.stopPropagation();
-    isNavigatingRef.current = true;
-    setActiveIdx((prev) => (prev > 0 ? prev - 1 : projects.length - 1));
-    setTimeout(() => {
-      isNavigatingRef.current = false;
-    }, 450);
-  };
-
-  const handleNextBook = (e) => {
-    e?.stopPropagation();
-    isNavigatingRef.current = true;
-    setActiveIdx((prev) => (prev < projects.length - 1 ? prev + 1 : 0));
-    setTimeout(() => {
-      isNavigatingRef.current = false;
-    }, 450);
-  };
-
-  // Smoothly center active single book across devices
-  useEffect(() => {
-    if (!scrollRef.current) return;
-    const container = scrollRef.current;
-
-    if (window.innerWidth < 768) {
-      // Mobile: Deterministic pitch (44px slot + 12px gap = 56px)
-      const targetScroll = activeIdx * 56;
-      container.scrollTo({
-        left: targetScroll,
-        behavior: 'smooth'
-      });
-    } else {
-      // Tablet & Desktop: Gracefully center active book in view
-      const activeElem = container.querySelector('.shelf-book-slot.is-active');
-      if (activeElem) {
-        const containerLeft = container.scrollLeft;
-        const containerWidth = container.offsetWidth;
-        const elemLeft = activeElem.offsetLeft;
-        const elemWidth = activeElem.offsetWidth;
-        const targetScroll = elemLeft - (containerWidth / 2) + (elemWidth / 2);
-        container.scrollTo({
-          left: Math.max(0, targetScroll),
-          behavior: 'smooth'
-        });
-      }
-    }
-  }, [activeIdx]);
-
-  // Keep center alignment on window resize
-  useEffect(() => {
-    const handleResize = () => {
-      if (!scrollRef.current) return;
-      if (window.innerWidth < 768) {
-        scrollRef.current.scrollTo({
-          left: activeIdx * 56,
-          behavior: 'auto'
-        });
-      } else {
-        const container = scrollRef.current;
-        const activeElem = container.querySelector('.shelf-book-slot.is-active');
-        if (activeElem) {
-          const containerWidth = container.offsetWidth;
-          const targetScroll = activeElem.offsetLeft - (containerWidth / 2) + (activeElem.offsetWidth / 2);
-          container.scrollTo({
-            left: Math.max(0, targetScroll),
-            behavior: 'auto'
-          });
-        }
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [activeIdx]);
+  const shelfBooks = useMemo(
+    () =>
+      (projects || []).map((proj, idx) => {
+        const theme = getProjectTheme(proj);
+        const shortTitle = getShortProjectName(proj.title);
+        const id = proj.id || `book-${idx}`;
+        // Slight organic thickness variation per book like real monographs
+        const thickness = 40 + ((idx * 7) % 14);
+        return {
+          id,
+          title: shortTitle,
+          author: `EDITION ${String(idx + 1).padStart(2, '0')}`,
+          color: theme.coverBg,
+          textColor: theme.coverText || theme.textColor,
+          tag: theme.tag,
+          subtitle: theme.subtitle,
+          thickness,
+        };
+      }),
+    [projects]
+  );
 
   if (!projects || projects.length === 0) {
     return null;
@@ -858,188 +812,29 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
   const selectedProj = openBookIndex !== null && projects[openBookIndex] ? projects[openBookIndex] : null;
   const selectedTheme = selectedProj ? getProjectTheme(selectedProj) : null;
 
-  // Trim description for Page 2 of open book
-  const getTrimmedDesc = (desc) => {
-    if (!desc) return '';
-    const firstPara = desc.split('\n\n')[0] || desc;
-    if (firstPara.length > 280) {
-      return firstPara.slice(0, 275) + '...';
-    }
-    return firstPara;
-  };
-
-  const handleBookClick = (idx) => {
-    if (activeIdx !== idx) {
-      setActiveIdx(idx);
-    } else {
+  const handleOpenSpread = (bookId) => {
+    const idx = shelfBooks.findIndex((b) => b.id === bookId);
+    if (idx >= 0) {
       setOpenBookIndex(idx);
     }
   };
 
-  // Drag-to-scroll support for desktop and mobile touch
-  const touchStartXRef = useRef(0);
-  const touchStartYRef = useRef(0);
-
-  const handleTouchStart = (e) => {
-    if (!e.touches || e.touches.length === 0) return;
-    touchStartXRef.current = e.touches[0].clientX;
-    touchStartYRef.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e) => {
-    if (!e.changedTouches || e.changedTouches.length === 0) return;
-    const diffX = e.changedTouches[0].clientX - touchStartXRef.current;
-    const diffY = e.changedTouches[0].clientY - touchStartYRef.current;
-    if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
-      if (diffX < 0) {
-        handleNextBook();
-      } else {
-        handlePrevBook();
-      }
-    }
-  };
-
-  const handleMouseDown = (e) => {
-    if (!scrollRef.current) return;
-    setIsDragging(true);
-    setStartX(e.pageX - scrollRef.current.offsetLeft);
-    setScrollLeftState(scrollRef.current.scrollLeft);
-  };
-
-  const handleMouseMove = (e) => {
-    if (!isDragging || !scrollRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - scrollRef.current.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    scrollRef.current.scrollLeft = scrollLeftState - walk;
-  };
-
-  const handleMouseUp = () => setIsDragging(false);
-  const handleMouseLeave = () => setIsDragging(false);
-
   return (
     <div className="bookshelf-wrapper">
-      {/* ── The Shelf Aisle ───────────────────────────────────── */}
+      {/* ── The Shelf Aisle (New 3D Motion Bookshelf) ───────────── */}
       <div className="bookshelf-aisle">
-        {/* Navigation Arrows for effortless scrolling across devices */}
-        {/* Hand-Drawn Navigation Arrows for effortless scrolling across all devices */}
-        <button
-          type="button"
-          className="shelf-nav-arrow shelf-nav-left"
-          onClick={handlePrevBook}
-          aria-label="Previous book"
-          title="Previous Book (Left Arrow)"
-        >
-          <ChevronLeft size={24} strokeWidth={2.8} />
-        </button>
-
-        <button
-          type="button"
-          className="shelf-nav-arrow shelf-nav-right"
-          onClick={handleNextBook}
-          aria-label="Next book"
-          title="Next Book (Right Arrow)"
-        >
-          <ChevronRight size={24} strokeWidth={2.8} />
-        </button>
-
-        <div
-          className={`bookshelf-scroll-container ${isDragging ? 'is-dragging' : ''}`}
-          ref={scrollRef}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div className="bookshelf-track" key={filterKey || projects.map((p) => p.id || p.title).join('-')}>
-            {projects.map((proj, idx) => {
-              const theme = getProjectTheme(proj);
-              const isActive = activeIdx === idx;
-              const emblemNum = String(idx + 1).padStart(2, '0');
-              const shortTitle = getShortProjectName(proj.title);
-
-              return (
-                <div
-                  key={proj.id || idx}
-                  className={`shelf-book-slot book-drop-in ${isActive ? 'is-active' : ''}`}
-                  style={{ animationDelay: `${idx * 40}ms` }}
-                  onClick={() => handleBookClick(idx)}
-                  title={`Click to open "${shortTitle}"`}
-                >
-                  {/* 3D Physical Rotating Book Box */}
-                  <div className="shelf-book-3d">
-                    {/* 1. FRONT COVER FACE (Minimalist Luxury Bauhaus Monograph) */}
-                    <div
-                      className="bk-face-cover"
-                      style={{
-                        background: theme.coverBg,
-                        color: theme.coverText || theme.textColor,
-                      }}
-                    >
-                      <div className="bk-cover-hinge" />
-
-                      {/* Stretched Precision Corner Brackets */}
-                      <div className="bk-cover-corner-brackets">
-                        <span className="corner-bracket corner-tl" />
-                        <span className="corner-bracket corner-tr" />
-                        <span className="corner-bracket corner-bl" />
-                        <span className="corner-bracket corner-br" />
-                      </div>
-
-                      {/* Main Huge Bold Typography Title at the Top */}
-                      <div className="bk-cover-hero-title">
-                        {formatBigTitle(shortTitle)}
-                      </div>
-
-                      {/* Retro Technical Accent Lines */}
-                      <div className="bk-cover-retro-lines">
-                        <span className="retro-line-main" />
-                        <span className="retro-line-sub" />
-                      </div>
-
-                      {/* Professional Bauhaus Geometric Artwork (Circles, Squares & Grid Lines) */}
-                      <div className="bk-cover-geometric-art">
-                        <GeometricArtwork idx={idx} />
-                      </div>
-
-                      {/* Footer Author Line */}
-                      <div className="bk-cover-footer">
-                        <div className="bk-cover-author" style={{ color: theme.accentColor || '#e63946' }}>
-                          APOORV MEHROTRA
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* 2. SPINE FACE (Right-Facing Vertical Title with Graceful Head & Tail Corners) */}
-                    <div
-                      className="bk-face-spine"
-                      style={{
-                        background: theme.spineBg,
-                        color: theme.spineText || theme.textColor,
-                      }}
-                    >
-                      {/* Top Side Corners: Graceful Headband & Corner Brackets */}
-                      <SpineHeadOrnament />
-
-                      {/* Right-Facing Vertical Project Name */}
-                      <div className="bk-spine-title-vertical">
-                        {shortTitle}
-                      </div>
-
-                      {/* Bottom Side Corners: Graceful Cartouche & Corner Brackets */}
-                      <SpineTailOrnament emblemNum={emblemNum} />
-                    </div>
-                  </div>
-
-                  {/* Contact drop shadow onto shelf ledge */}
-                  <div className="bk-shelf-shadow" />
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <BeuiBookshelf
+          books={shelfBooks}
+          value={activeBookId}
+          onValueChange={setActiveBookId}
+          onOpenSpread={handleOpenSpread}
+          height={300}
+          coverRatio={0.68}
+          gap={4}
+          openGap={16}
+          tilt
+          sound
+        />
 
         {/* ── Shelf Ledge Beneath ─────────────────────────────── */}
         <div className="bookshelf-ledge">
@@ -1097,8 +892,207 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
               {/* Center Gutter Crease Shader */}
               <div className="openbook-gutter" />
 
-              {/* The Two-Page Paper Spread */}
-              <div className="openbook-spread">
+              {/* The Two-Page Paper Spread (or Smooth 3D Flipping Single-Page Book on mobile) */}
+              <div
+                className="openbook-spread"
+                data-mobile-page={mobilePage}
+                onTouchStart={(e) => {
+                  if (e.touches?.[0]) {
+                    swipeStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                  }
+                }}
+                onTouchEnd={(e) => {
+                  const start = swipeStartRef.current;
+                  swipeStartRef.current = null;
+                  if (!start || !e.changedTouches?.[0]) return;
+                  const dx = e.changedTouches[0].clientX - start.x;
+                  const dy = e.changedTouches[0].clientY - start.y;
+                  if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) setMobilePage(1);
+                    else setMobilePage(0);
+                  }
+                }}
+              >
+                {isMobileBook ? (
+                  <AnimatePresence mode="wait" initial={false}>
+                    {mobilePage === 0 ? (
+                      <motion.div
+                        key="mobile-page-0"
+                        className="openbook-page left-page is-mobile-single"
+                        style={{ transformOrigin: 'left center' }}
+                        initial={{ rotateY: -22, opacity: 0, x: -14 }}
+                        animate={{ rotateY: 0, opacity: 1, x: 0 }}
+                        exit={{ rotateY: -28, opacity: 0, x: -16 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <div className="page-corner-bracket corner-tl" style={{ borderColor: 'var(--book-accent)' }} />
+                        <div className="page-corner-bracket corner-bl" style={{ borderColor: 'var(--book-accent)' }} />
+
+                        <div className="openbook-folio">
+                          <span className="folio-chapter">PLATE 0{openBookIndex + 1} // VISUAL ARTIFACT</span>
+                          <span className="folio-tag" style={{ color: 'var(--book-accent)', borderColor: 'var(--book-accent)' }}>
+                            {selectedProj.featured ? '★ FEATURED' : 'VOLUME'}
+                          </span>
+                        </div>
+
+                        <div className="page-content-wrapper">
+                          <div className="openbook-plate-wrap">
+                            <div className="openbook-image-container">
+                              {selectedProj.screenshot_url ? (
+                                <img
+                                  src={selectedProj.screenshot_url}
+                                  alt={`${selectedProj.title} preview`}
+                                  className="openbook-big-img"
+                                />
+                              ) : (
+                                <div className="openbook-no-img">
+                                  <BookOpen size={36} strokeWidth={1.2} />
+                                  <span>Preview Unavailable</span>
+                                </div>
+                              )}
+                              <div className="openbook-img-sheen" />
+                            </div>
+                            <div className="openbook-plate-caption">
+                              <span>FIG. {String(openBookIndex + 1).padStart(2, '0')}</span>
+                              <span>{getShortProjectName(selectedProj.title).toUpperCase()}</span>
+                            </div>
+                          </div>
+
+                          <div className="openbook-spec-ledger">
+                            <div className="openbook-spec-cell">
+                              <span className="spec-lbl">EDITION</span>
+                              <span className="spec-val">{selectedTheme.tag || `VOL. ${String(openBookIndex + 1).padStart(2, '0')}`}</span>
+                            </div>
+                            <div className="openbook-spec-cell">
+                              <span className="spec-lbl">STATUS</span>
+                              <span className="spec-val">{selectedProj.live_url ? 'LIVE · DEPLOYED' : 'ARCHIVED'}</span>
+                            </div>
+                            <div className="openbook-spec-cell">
+                              <span className="spec-lbl">STACK</span>
+                              <span className="spec-val">{(selectedProj.tech || []).length} MODULES</span>
+                            </div>
+                          </div>
+
+                          <div className="openbook-graceful-links">
+                            {selectedProj.live_url && (
+                              <a
+                                href={selectedProj.live_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="openbook-graceful-btn btn-live"
+                                style={{ '--btn-accent': selectedTheme.accentColor || '#e63946' }}
+                              >
+                                <span>LIVE PROJECT</span>
+                                <ArrowUpRight size={14} strokeWidth={2.5} />
+                              </a>
+                            )}
+                            {selectedProj.github_url && (
+                              <a
+                                href={selectedProj.github_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="openbook-graceful-btn btn-repo"
+                              >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                  <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                                </svg>
+                                <span>REPOSITORY</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="openbook-page-footer-row">
+                          <div className="openbook-page-num num-left" style={{ color: 'var(--book-accent)' }}>
+                            {openBookIndex * 2 + 1}
+                          </div>
+                          <button
+                            type="button"
+                            className="openbook-page-flip-cue"
+                            onClick={() => setMobilePage(1)}
+                            aria-label="Flip to next page"
+                          >
+                            <span>Turn Page</span>
+                            <ChevronRight size={13} />
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          className="openbook-dogear"
+                          onClick={() => setMobilePage(1)}
+                          aria-label="Flip to next page"
+                          title="Tap to flip page"
+                        />
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="mobile-page-1"
+                        className="openbook-page right-page is-mobile-single"
+                        style={{ transformOrigin: 'left center' }}
+                        initial={{ rotateY: 22, opacity: 0, x: 14 }}
+                        animate={{ rotateY: 0, opacity: 1, x: 0 }}
+                        exit={{ rotateY: 28, opacity: 0, x: 16 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <div className="page-corner-bracket corner-tr" style={{ borderColor: 'var(--book-accent)' }} />
+                        <div className="page-corner-bracket corner-br" style={{ borderColor: 'var(--book-accent)' }} />
+
+                        <div className="openbook-folio">
+                          <span className="folio-chapter">DOCUMENTATION &amp; ARCHITECTURE</span>
+                          <span className="folio-tag">{selectedProj.type?.toUpperCase() || 'SYSTEM'}</span>
+                        </div>
+
+                        <div className="page-content-wrapper right-wrapper">
+                          <div className="openbook-desc-section">
+                            <h2 className="openbook-title">{selectedProj.title}</h2>
+                            {selectedTheme.subtitle && (
+                              <div className="openbook-subtitle">{selectedTheme.subtitle}</div>
+                            )}
+                            <div className="openbook-desc-body">
+                              {formatProjectDescription(selectedProj.long_description || selectedProj.description)}
+                            </div>
+                          </div>
+
+                          <div className="openbook-tech-section">
+                            <div className="openbook-tech-heading">
+                              <Layers size={13} />
+                              <span>ARCHITECTURAL STACK</span>
+                            </div>
+                            <div className="openbook-tech-tags">
+                              {(selectedProj.tech || []).map((t, tIdx) => (
+                                <span
+                                  key={tIdx}
+                                  className="openbook-tech-pill"
+                                  style={{
+                                    '--pill-accent': selectedTheme.accentColor || '#e63946',
+                                  }}
+                                >
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="openbook-page-footer-row">
+                          <button
+                            type="button"
+                            className="openbook-page-flip-cue"
+                            onClick={() => setMobilePage(0)}
+                            aria-label="Flip back to previous page"
+                          >
+                            <ChevronLeft size={13} />
+                            <span>Prev Page</span>
+                          </button>
+                          <div className="openbook-page-num num-right" style={{ color: 'var(--book-accent)' }}>
+                            {openBookIndex * 2 + 2}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                ) : (
+                  <>
                 
                 {/* ── PAGE 1 (LEFT PAGE): BIG IMAGE + GRACEFUL LINKS ──── */}
                 <div className="openbook-page left-page">
@@ -1245,7 +1239,36 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
                     {openBookIndex * 2 + 2}
                   </div>
                 </div>
+                  </>
+                )}
 
+              </div>
+
+              {/* Mobile Page Flipper Bar (< 680px only) */}
+              <div className="openbook-mobile-pager" role="tablist" aria-label="Book pages">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobilePage === 0}
+                  className={`openbook-mobile-tab ${mobilePage === 0 ? 'is-active' : ''}`}
+                  onClick={() => setMobilePage(0)}
+                >
+                  <ChevronLeft size={14} />
+                  <span>Plate &amp; Links</span>
+                </button>
+                <span className="openbook-mobile-indicator">
+                  {mobilePage + 1} / 2
+                </span>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobilePage === 1}
+                  className={`openbook-mobile-tab ${mobilePage === 1 ? 'is-active' : ''}`}
+                  onClick={() => setMobilePage(1)}
+                >
+                  <span>Notes &amp; Stack</span>
+                  <ChevronRight size={14} />
+                </button>
               </div>
             </div>
           </div>
