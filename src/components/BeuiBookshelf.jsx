@@ -601,9 +601,19 @@ function BeuiSpine({ book, text, thickness, height, hidden, shade }) {
     >
       <span className="beui-spine-cloth" />
       <span className="beui-spine-band beui-spine-band-top" />
+      <span className="beui-spine-band beui-spine-band-top-inner" />
       <span className="beui-spine-band beui-spine-band-bottom" />
-      {book.author ? <span className="beui-spine-author">{book.author}</span> : null}
-      <span className="beui-spine-title">{book.title}</span>
+      <span className="beui-spine-band beui-spine-band-bottom-inner" />
+      <span className="beui-spine-corners" aria-hidden="true">
+        <span className="sc tl" />
+        <span className="sc tr" />
+        <span className="sc bl" />
+        <span className="sc br" />
+      </span>
+      <span className="beui-spine-title-wrap">
+        <span className="beui-spine-title">{book.title}</span>
+      </span>
+      {book.number ? <span className="beui-spine-num">{book.number}</span> : null}
       <BeuiShade opacity={shade} />
     </motion.span>
   );
@@ -630,13 +640,19 @@ function BeuiCover({ book, text, thickness, width, height, reduce, open, shade }
         <img src={book.coverImage} alt="" draggable={false} className="beui-cover-img" />
       ) : (
         <>
+          <span className="beui-cover-border" aria-hidden="true">
+            <span className="beui-cover-corner tl" />
+            <span className="beui-cover-corner tr" />
+            <span className="beui-cover-corner bl" />
+            <span className="beui-cover-corner br" />
+          </span>
           <div className="beui-cover-top">
-            {book.tag ? <span className="beui-cover-tag">{book.tag}</span> : null}
+            {book.number ? <span className="beui-cover-num">{book.number}</span> : null}
             <span className="beui-cover-title">{book.title}</span>
           </div>
           <div className="beui-cover-bottom">
+            <span className="beui-cover-rule" aria-hidden="true" />
             {book.subtitle ? <span className="beui-cover-subtitle">{book.subtitle}</span> : null}
-            {book.author ? <span className="beui-cover-author">{book.author}</span> : null}
           </div>
         </>
       )}

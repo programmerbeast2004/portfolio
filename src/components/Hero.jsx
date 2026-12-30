@@ -5,9 +5,17 @@ import ProfileCard from './ProfileCard';
 
 export const HeroProfile = () => {
   const { personal, social } = portfolioConfig;
-  const [theme, setTheme] = useState(
-    () => (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme')) || 'dark'
-  );
+  const [theme, setTheme] = useState(() => {
+    if (typeof document !== 'undefined') {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'light' || attr === 'dark') return attr;
+    }
+    try {
+      const saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {}
+    return 'dark';
+  });
 
   useEffect(() => {
     const observer = new MutationObserver(() => {
@@ -31,8 +39,8 @@ export const HeroProfile = () => {
     <section id="hero-profile">
       <div className="h-inner-profile">
         <ProfileCard
-          avatarUrl={personal.photo_url || '/profile.jpg'}
-          miniAvatarUrl={personal.photo_url || '/profile.jpg'}
+          avatarUrl={personal.photo_url || '/profile-doodle.png'}
+          miniAvatarUrl={personal.photo_url || '/profile-doodle.png'}
           name=""
           title=""
           handle="programmerbeast2004"
@@ -40,6 +48,7 @@ export const HeroProfile = () => {
           statusColor={personal.available ? '#22c55e' : '#ef4444'}
           contactText="Contact"
           onContactClick={handleContactClick}
+          backdrop="radial-gradient(circle at 50% 38%, #fcfaf4 0%, #e9e0cf 100%)"
           holo={0.8}
           glare={0.5}
           tiltStrength={12}
@@ -49,7 +58,7 @@ export const HeroProfile = () => {
           intro={true}
           showUserInfo={false}
           enableMobileTilt={false}
-          theme={theme === 'light' ? 'light' : 'dark'}
+          theme="light"
           className="mx-auto"
         />
         {/* Curved Cursive Human Signature centered directly under Portrait Card */}

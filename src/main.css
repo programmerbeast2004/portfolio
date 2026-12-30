@@ -3287,7 +3287,7 @@ html.theme-transitioning * {
   transition: none !important;
 }
 
-html.theme-transitioning #main-nav {
+html.theme-transitioning #main-nav:not(.has-dino-nav) {
   background: var(--bg) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

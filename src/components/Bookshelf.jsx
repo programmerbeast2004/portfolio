@@ -737,6 +737,34 @@ const formatBigTitle = (title) => {
   );
 };
 
+const PROJECT_ONE_LINERS = [
+  ['shotzi', 'Social web app for image sharing & real-time chat'],
+  ['text to image', 'Converts custom text into styled downloadable images'],
+  ['asciify', 'Animated ASCII data cards for GitHub READMEs'],
+  ['pico', '2D comic-styled photobooth & strip studio'],
+  ['cis-7', 'Planet survival ML pipeline with 3D Three.js galaxy'],
+  ['snake', 'Server-rendered SVG snake game for GitHub profiles'],
+  ['mel clock', 'Elevator-style digital clock with sliding digits'],
+  ['e-commerce', 'Responsive storefront with live search & cart'],
+  ['space', 'Interactive 3D cosmic particle field with audio'],
+];
+
+// Returns a crisp, complete 1-line summary with no trailing ellipsis
+const getProjectOneLiner = (proj) => {
+  const titleLower = String(proj?.title || '').toLowerCase();
+  const matched = PROJECT_ONE_LINERS.find(([key]) => titleLower.includes(key));
+  if (matched) return matched[1];
+
+  const raw = String(proj?.description || '').trim();
+  if (!raw) return '';
+  const cleaned = raw.replace(/^[^—–:\n]{2,32}\s*[—–:]\s+/, '');
+  const firstClause = cleaned.split(/[.;]\s+/)[0].replace(/\.$/, '');
+  if (firstClause.length <= 54) return firstClause;
+  const cut = firstClause.slice(0, 54);
+  const lastSpace = cut.lastIndexOf(' ');
+  return lastSpace > 20 ? cut.slice(0, lastSpace) : cut;
+};
+
 const Bookshelf = ({ projects = [], filterKey = '' }) => {
   // Id of the book currently pulled out on the 3D shelf
   const [activeBookId, setActiveBookId] = useState(null);
@@ -789,16 +817,16 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
         const theme = getProjectTheme(proj);
         const shortTitle = getShortProjectName(proj.title);
         const id = proj.id || `book-${idx}`;
+        const numLabel = String(idx + 1);
         // Slight organic thickness variation per book like real monographs
         const thickness = 40 + ((idx * 7) % 14);
         return {
           id,
           title: shortTitle,
-          author: `EDITION ${String(idx + 1).padStart(2, '0')}`,
+          number: numLabel,
           color: theme.coverBg,
           textColor: theme.coverText || theme.textColor,
-          tag: theme.tag,
-          subtitle: theme.subtitle,
+          subtitle: getProjectOneLiner(proj),
           thickness,
         };
       }),
@@ -960,8 +988,8 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
 
                           <div className="openbook-spec-ledger">
                             <div className="openbook-spec-cell">
-                              <span className="spec-lbl">EDITION</span>
-                              <span className="spec-val">{selectedTheme.tag || `VOL. ${String(openBookIndex + 1).padStart(2, '0')}`}</span>
+                              <span className="spec-lbl">INDEX</span>
+                              <span className="spec-val">#{openBookIndex + 1}</span>
                             </div>
                             <div className="openbook-spec-cell">
                               <span className="spec-lbl">STATUS</span>
@@ -1045,8 +1073,8 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
                         <div className="page-content-wrapper right-wrapper">
                           <div className="openbook-desc-section">
                             <h2 className="openbook-title">{selectedProj.title}</h2>
-                            {selectedTheme.subtitle && (
-                              <div className="openbook-subtitle">{selectedTheme.subtitle}</div>
+                            {getProjectOneLiner(selectedProj) && (
+                              <div className="openbook-subtitle">{getProjectOneLiner(selectedProj)}</div>
                             )}
                             <div className="openbook-desc-body">
                               {formatProjectDescription(selectedProj.long_description || selectedProj.description)}
@@ -1135,8 +1163,8 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
                     {/* Archival Edition Spec Ledger */}
                     <div className="openbook-spec-ledger">
                       <div className="openbook-spec-cell">
-                        <span className="spec-lbl">EDITION</span>
-                        <span className="spec-val">{selectedTheme.tag || `VOL. ${String(openBookIndex + 1).padStart(2, '0')}`}</span>
+                        <span className="spec-lbl">INDEX</span>
+                        <span className="spec-val">#{openBookIndex + 1}</span>
                       </div>
                       <div className="openbook-spec-cell">
                         <span className="spec-lbl">STATUS</span>
@@ -1203,8 +1231,8 @@ const Bookshelf = ({ projects = [], filterKey = '' }) => {
                     {/* Top: Well-formatted Project Description */}
                     <div className="openbook-desc-section">
                       <h2 className="openbook-title">{selectedProj.title}</h2>
-                      {selectedTheme.subtitle && (
-                        <div className="openbook-subtitle">{selectedTheme.subtitle}</div>
+                      {getProjectOneLiner(selectedProj) && (
+                        <div className="openbook-subtitle">{getProjectOneLiner(selectedProj)}</div>
                       )}
                       
                       <div className="openbook-desc-body">

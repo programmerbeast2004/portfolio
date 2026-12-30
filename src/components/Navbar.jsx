@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import ThemeSwitch from './ThemeSwitch';
+import DinoHeader from './DinoHeader';
 import { triggerSymbioteThemeTransition } from '../utils/symbioteTransition';
 import { playToggleSound } from '../utils/clickSound';
 
@@ -69,7 +70,8 @@ const Navbar = ({ onOpenTalk }) => {
 
   return (
     <>
-      <nav id="main-nav">
+      <nav id="main-nav" className="has-dino-nav">
+        <DinoHeader mode="navbar" />
         <Link className="nav-logo" to="/" onClick={() => setBurgerOpen(false)} style={{display:'flex', alignItems:'center'}}>
           <img src="/favicon.svg" style={{width:'28px', height:'28px'}} alt="AV" />
         </Link>

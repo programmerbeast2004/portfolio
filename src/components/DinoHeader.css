@@ -1,0 +1,538 @@
+/* ============================================================
+   DINO HEADER BANNER (Premium Architectural Pixel T-Rex Stage)
+   Sleek landscape header strip with integrated telemetry bar,
+   corner registration ticks, and instant Dark <-> Light theme sync.
+   ============================================================ */
+
+.dino-header-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 102px 40px 0;
+  outline: none;
+}
+
+.dino-header-box {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid #2e323c;
+  background: #090a0e;
+  box-shadow:
+    5px 5px 0px #181a20,
+    0 14px 32px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.dino-header-wrap:focus-visible .dino-header-box,
+.dino-header-box:hover {
+  border-color: #525866;
+  box-shadow:
+    6px 6px 0px #272b35,
+    0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] .dino-header-box {
+  border: 2px solid #181614;
+  background: #f7f4ec;
+  box-shadow: 5px 5px 0px #181614;
+}
+
+[data-theme="light"] .dino-header-wrap:focus-visible .dino-header-box,
+[data-theme="light"] .dino-header-box:hover {
+  border-color: #181614;
+  box-shadow: 6px 6px 0px #181614;
+}
+
+/* Corner registration ticks */
+.dino-tick {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 6;
+}
+
+[data-theme="light"] .dino-tick {
+  border-color: rgba(24, 22, 20, 0.4);
+}
+
+.dino-tick.tl { top: 5px; left: 5px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 4px; }
+.dino-tick.tr { top: 5px; right: 5px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 4px; }
+.dino-tick.bl { bottom: 5px; left: 5px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 4px; }
+.dino-tick.br { bottom: 5px; right: 5px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 4px; }
+
+/* Integrated Top Telemetry Bar */
+.dino-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+[data-theme="light"] .dino-topbar {
+  border-bottom-color: rgba(24, 22, 20, 0.12);
+  background: rgba(24, 22, 20, 0.035);
+}
+
+.dino-hud-left,
+.dino-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dino-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dino-status-dot.is-idle {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+.dino-status-dot.is-playing {
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+}
+
+.dino-status-dot.is-over {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+}
+
+.dino-tag {
+  font-weight: 700;
+  color: #f4f4f5;
+}
+
+[data-theme="light"] .dino-tag {
+  color: #181614;
+}
+
+.dino-keys {
+  color: rgba(244, 244, 245, 0.52);
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dino-keys kbd {
+  font-family: inherit;
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
+}
+
+[data-theme="light"] .dino-keys {
+  color: rgba(24, 22, 20, 0.58);
+}
+
+[data-theme="light"] .dino-keys kbd {
+  border-color: rgba(24, 22, 20, 0.22);
+  background: rgba(255, 255, 255, 0.75);
+  color: #181614;
+}
+
+/* Sleek unified counter capsule (HI | SCORE) */
+.dino-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 13, 18, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+[data-theme="light"] .dino-counter-pill {
+  border-color: rgba(24, 22, 20, 0.2);
+  background: rgba(251, 248, 241, 0.85);
+}
+
+.dino-counter-hi {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(244, 244, 245, 0.56);
+  font-weight: 600;
+}
+
+[data-theme="light"] .dino-counter-hi {
+  color: rgba(24, 22, 20, 0.56);
+}
+
+.dino-counter-lbl {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+.dino-counter-sep {
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="light"] .dino-counter-sep {
+  background: rgba(24, 22, 20, 0.18);
+}
+
+.dino-counter-cur {
+  color: #f4f4f5;
+  font-weight: 700;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.dino-counter-cur.is-flash {
+  color: #34d399;
+  transform: scale(1.08);
+}
+
+[data-theme="light"] .dino-counter-cur {
+  color: #181614;
+}
+
+[data-theme="light"] .dino-counter-cur.is-flash {
+  color: #15803d;
+}
+
+.dino-mute-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(244, 244, 245, 0.75);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dino-mute-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+[data-theme="light"] .dino-mute-btn {
+  border-color: rgba(24, 22, 20, 0.2);
+  background: rgba(24, 22, 20, 0.05);
+  color: rgba(24, 22, 20, 0.75);
+}
+
+[data-theme="light"] .dino-mute-btn:hover {
+  background: rgba(24, 22, 20, 0.12);
+  color: #181614;
+}
+
+/* Pixel Stage with subtle CRT scanlines — scales smoothly across all devices */
+.dino-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(88px, 12vw, 124px);
+}
+
+.dino-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.008) 0px,
+    rgba(255, 255, 255, 0.008) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+[data-theme="light"] .dino-stage::after {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(24, 22, 20, 0.008) 0px,
+    rgba(24, 22, 20, 0.008) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.dino-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Idle / Game Over Retro Prompt Badge */
+.dino-center-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dino-prompt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(12, 13, 18, 0.85);
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #f4f4f5;
+}
+
+[data-theme="light"] .dino-prompt-pill {
+  border-color: #181614;
+  background: #fbf8f1;
+  box-shadow: 3px 3px 0px #181614;
+  color: #181614;
+}
+
+.dino-prompt-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.dino-prompt-pill.is-over {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
+[data-theme="light"] .dino-prompt-pill.is-over {
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #b91c1c;
+}
+
+.dino-new-best {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  font-size: 9.5px;
+}
+
+[data-theme="light"] .dino-new-best {
+  background: rgba(21, 128, 61, 0.14);
+  color: #15803d;
+}
+
+.dino-retry-sub {
+  opacity: 0.7;
+  font-size: 9.5px;
+}
+
+.dino-duck-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 16, 20, 0.82);
+  color: #f4f4f5;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+[data-theme="light"] .dino-duck-btn {
+  border-color: rgba(24, 22, 20, 0.3);
+  background: rgba(251, 248, 241, 0.9);
+  color: #181614;
+}
+
+/* Pull split-layout closer to the Dino header banner */
+.dino-header-wrap + .split-layout {
+  padding-top: 26px !important;
+}
+
+/* ============================================================
+   DESKTOP DINO NAVBAR (>= 1024px)
+   On large screens, the Navbar itself IS the persistent Dino
+   game stage, with nav links & controls floating cleanly on top.
+   ============================================================ */
+
+.dino-nav-layer {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .dino-header-wrap {
+    display: none;
+  }
+
+  .dino-header-wrap + .split-layout {
+    padding-top: 104px !important;
+  }
+
+  #main-nav.has-dino-nav {
+    height: 90px !important;
+    align-items: flex-start !important;
+    padding-top: 12px !important;
+    overflow: hidden;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+    background: #090a0e !important;
+  }
+
+  [data-theme="light"] #main-nav.has-dino-nav {
+    border-bottom: 1.5px solid #181614 !important;
+    background: #f7f4ec !important;
+  }
+
+  #main-nav.has-dino-nav .nav-logo,
+  #main-nav.has-dino-nav .nav-links,
+  #main-nav.has-dino-nav .nav-r {
+    position: relative;
+    z-index: 4;
+  }
+
+  #main-nav.has-dino-nav .nav-logo {
+    margin-top: 12px;
+  }
+
+  #main-nav.has-dino-nav .nav-logo img {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  #main-nav.has-dino-nav .nav-links {
+    background: rgba(9, 10, 14, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 7px 20px;
+  }
+
+  [data-theme="light"] #main-nav.has-dino-nav .nav-links {
+    background: rgba(247, 244, 236, 0.84);
+    border-color: rgba(24, 22, 20, 0.18);
+  }
+
+  .dino-nav-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  .dino-nav-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.007) 0px,
+      rgba(255, 255, 255, 0.007) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  }
+
+  [data-theme="light"] .dino-nav-layer::after {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(24, 22, 20, 0.007) 0px,
+      rgba(24, 22, 20, 0.007) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  }
+
+  .dino-nav-hud {
+    position: absolute;
+    left: clamp(102px, 10.5vw, 156px);
+    top: 17px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+/* Responsive sizing */
+@media (max-width: 1024px) {
+  .dino-header-wrap {
+    padding: 92px 28px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .dino-header-wrap {
+    padding: 76px 14px 0;
+  }
+
+  .dino-header-box {
+    border-radius: 11px;
+  }
+
+  .dino-topbar {
+    padding: 6px 12px;
+    font-size: 9.5px;
+    gap: 6px;
+  }
+
+  .dino-keys,
+  .dino-runs,
+  .dino-last {
+    display: none;
+  }
+
+  .dino-stage {
+    height: clamp(84px, 22vw, 102px);
+  }
+
+  .dino-prompt-pill {
+    font-size: 9px;
+    padding: 5px 11px;
+    gap: 6px;
+  }
+
+  .dino-header-wrap + .split-layout {
+    padding-top: 18px !important;
+  }
+}

@@ -160,9 +160,23 @@ function createOldThemeOverlay(oldTheme) {
   const isStickyLeft =
     realSplitLeft && window.getComputedStyle(realSplitLeft).position === 'sticky';
 
+  const realDinoCanvases = Array.from(rootEl.querySelectorAll('canvas.dino-canvas'));
   const clone = rootEl.cloneNode(true);
-  // Remove duplicate overlay IDs/elements and blank <canvas> elements from clone (keep #scrollTopBtn visible!)
-  clone.querySelectorAll('#pre, #cur, #cur-r, #toast, canvas, .oneko-cat').forEach((el) => el.remove());
+  // Copy live Dino canvas bitmaps into the clone so the game never turns black during transition
+  const clonedDinoCanvases = Array.from(clone.querySelectorAll('canvas.dino-canvas'));
+  clonedDinoCanvases.forEach((clonedCanvas, idx) => {
+    const srcCanvas = realDinoCanvases[idx];
+    if (!srcCanvas || srcCanvas.width === 0 || srcCanvas.height === 0) {
+      clonedCanvas.remove();
+      return;
+    }
+    clonedCanvas.width = srcCanvas.width;
+    clonedCanvas.height = srcCanvas.height;
+    const cctx = clonedCanvas.getContext('2d');
+    if (cctx) cctx.drawImage(srcCanvas, 0, 0);
+  });
+  // Remove duplicate overlay IDs/elements and other blank <canvas> elements from clone
+  clone.querySelectorAll('#pre, #cur, #cur-r, #toast, canvas:not(.dino-canvas), .oneko-cat').forEach((el) => el.remove());
 
   // Freeze all animations/transitions inside the cloned snapshot so nothing flashes or replays
   const freezeStyle = document.createElement('style');

@@ -42,33 +42,68 @@ function playCatSound(src, volume = 0.24) {
   }
 }
 
+function getDinoExclusionRect() {
+  const banner = document.querySelector('.dino-header-box');
+  const bannerRect = banner?.getBoundingClientRect();
+  const el =
+    bannerRect && bannerRect.width > 0 && bannerRect.height > 0
+      ? banner
+      : document.querySelector('#main-nav.has-dino-nav');
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  if (r.width === 0 || r.height === 0) return null;
+  return {
+    left: r.left - 28,
+    right: r.right + 28,
+    top: r.top - 28,
+    bottom: r.bottom + 40,
+  };
+}
+
+function isInsideRect(x, y, rect) {
+  return rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+}
+
+function clampOutOfDino(x, y, rect) {
+  if (!isInsideRect(x, y, rect)) return { x, y };
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
+  // Prefer pushing below the Dino box so the cat never blocks the game or navbar
+  if (rect.bottom + 2 <= vh - 32) {
+    return { x, y: rect.bottom + 2 };
+  }
+  return { x, y: Math.max(24, rect.top - 2) };
+}
+
 function pickVisibleTarget() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
+  const dinoRect = getDinoExclusionRect();
   const spots = [];
   document.querySelectorAll(BUTTON_SELECTOR).forEach((el) => {
+    if (el.closest('.dino-header-wrap')) return;
     const r = el.getBoundingClientRect();
+    const x = Math.min(vw - 28, Math.max(28, r.left + r.width * (0.2 + Math.random() * 0.6)));
+    const y = Math.max(76, r.top - 14);
     if (
       r.width >= 26 &&
       r.height >= 20 &&
       r.top >= 76 &&
       r.bottom <= vh - 26 &&
       r.left >= 24 &&
-      r.right <= vw - 24
+      r.right <= vw - 24 &&
+      !isInsideRect(x, y, dinoRect)
     ) {
-      spots.push({
-        x: Math.min(vw - 28, Math.max(28, r.left + r.width * (0.2 + Math.random() * 0.6))),
-        y: Math.max(76, r.top - 14)
-      });
+      spots.push({ x, y });
     }
   });
 
   if (spots.length > 0 && Math.random() < 0.72) {
     return spots[Math.floor(Math.random() * spots.length)];
   }
+  const minY = dinoRect && dinoRect.bottom < vh - 100 ? Math.max(92, dinoRect.bottom + 10) : 92;
   return {
     x: 44 + Math.random() * Math.max(80, vw - 88),
-    y: 92 + Math.random() * Math.max(80, vh - 140)
+    y: minY + Math.random() * Math.max(60, vh - minY - 48)
   };
 }
 
@@ -146,9 +181,10 @@ const OnekoCat = ({ hidden = false }) => {
     const cur = posRef.current;
     const offsetX = (Math.random() > 0.5 ? 1 : -1) * (100 + Math.random() * 130);
     const offsetY = (Math.random() - 0.5) * 130;
-    const tx = Math.min(vw - 44, Math.max(44, cur.x + offsetX));
-    const ty = Math.min(vh - 44, Math.max(88, cur.y + offsetY));
-    setTreat({ x: tx, y: ty, id: Date.now() });
+    const rawTx = Math.min(vw - 44, Math.max(44, cur.x + offsetX));
+    const rawTy = Math.min(vh - 44, Math.max(88, cur.y + offsetY));
+    const clampedTreat = clampOutOfDino(rawTx, rawTy, getDinoExclusionRect());
+    setTreat({ x: clampedTreat.x, y: clampedTreat.y, id: Date.now() });
     setMenuOpen(false);
     setIsSleeping(false);
     if (forceWakeRef.current) forceWakeRef.current();
@@ -211,6 +247,15 @@ const OnekoCat = ({ hidden = false }) => {
     const onMouseMove = (e) => {
       lastMouseAt = Date.now();
       if (treatRef.current) return;
+      const dinoRect = getDinoExclusionRect();
+      if (e.target?.closest?.('.dino-header-wrap') || isInsideRect(e.clientX, e.clientY, dinoRect)) {
+        // Keep cat safely below the Dino game banner while user plays
+        if (dinoRect) {
+          targetX = Math.min(window.innerWidth - 26, Math.max(26, e.clientX));
+          targetY = Math.min(window.innerHeight - 26, dinoRect.bottom + 14);
+        }
+        return;
+      }
 
       const btn = e.target?.closest?.(BUTTON_SELECTOR);
       if (btn) {
@@ -253,6 +298,13 @@ const OnekoCat = ({ hidden = false }) => {
           setIsSleeping(false);
         }
         nextRoamAt = now + 7500 + Math.random() * 5500;
+      }
+
+      const dinoRect = getDinoExclusionRect();
+      if (isInsideRect(targetX, targetY, dinoRect)) {
+        const clampedT = clampOutOfDino(targetX, targetY, dinoRect);
+        targetX = clampedT.x;
+        targetY = clampedT.y;
       }
 
       const dx = targetX - nekoX;
@@ -349,6 +401,13 @@ const OnekoCat = ({ hidden = false }) => {
         stepLogic();
       }
 
+      const dinoRect = getDinoExclusionRect();
+      if (isInsideRect(targetX, targetY, dinoRect)) {
+        const clampedT = clampOutOfDino(targetX, targetY, dinoRect);
+        targetX = clampedT.x;
+        targetY = clampedT.y;
+      }
+
       const dx = targetX - nekoX;
       const dy = targetY - nekoY;
       const dist = Math.hypot(dx, dy);
@@ -366,13 +425,24 @@ const OnekoCat = ({ hidden = false }) => {
       }
 
       if (Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05) {
-        nekoX = Math.min(Math.max(24, nekoX + vx), window.innerWidth - 24);
-        nekoY = Math.min(Math.max(24, nekoY + vy), window.innerHeight - 24);
+        const nextX = Math.min(Math.max(24, nekoX + vx), window.innerWidth - 24);
+        const nextY = Math.min(Math.max(24, nekoY + vy), window.innerHeight - 24);
+        const clamped = clampOutOfDino(nextX, nextY, dinoRect);
+        if (clamped.y !== nextY) vy = 0;
+        if (clamped.x !== nextX) vx = 0;
+        nekoX = clamped.x;
+        nekoY = clamped.y;
         posRef.current = { x: nekoX, y: nekoY };
         const tilt = Math.max(-5, Math.min(5, vx * 1.4));
         const bounce = Math.abs(Math.sin(timestamp * 0.014)) * -1.8;
         renderTransform(tilt, bounce);
       } else {
+        const clamped = clampOutOfDino(nekoX, nekoY, dinoRect);
+        if (clamped.x !== nekoX || clamped.y !== nekoY) {
+          nekoX = clamped.x;
+          nekoY = clamped.y;
+          posRef.current = { x: nekoX, y: nekoY };
+        }
         renderTransform(0, 0);
       }
 

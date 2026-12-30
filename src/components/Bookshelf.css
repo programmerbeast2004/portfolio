@@ -293,9 +293,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   overflow: hidden;
   border-radius: 2px;
-  padding: 12px 0;
+  padding: 20px 0 18px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -325,33 +326,56 @@
 }
 
 .beui-spine-band-top { top: 8px; }
+.beui-spine-band-top-inner { top: 12px; opacity: 0.16; }
 .beui-spine-band-bottom { bottom: 8px; }
+.beui-spine-band-bottom-inner { bottom: 12px; opacity: 0.16; }
 
-.beui-spine-author {
+.beui-spine-corners {
+  pointer-events: none;
+  position: absolute;
+  inset: 5px;
+}
+
+.beui-spine-corners .sc {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-style: solid;
+  border-color: currentColor;
+  opacity: 0.45;
+}
+
+.beui-spine-corners .sc.tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.beui-spine-corners .sc.tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.beui-spine-corners .sc.bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.beui-spine-corners .sc.br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+.beui-spine-num {
   position: relative;
-  max-height: 30%;
-  min-height: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.72;
-  writing-mode: vertical-rl;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+.beui-spine-title-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
 }
 
 .beui-spine-title {
   position: relative;
-  margin-top: 12px;
-  min-height: 0;
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--serif, "DM Serif Display", Georgia, serif);
-  font-size: 14px;
+  font-size: 15px;
+  letter-spacing: 0.05em;
   line-height: 1;
   writing-mode: vertical-rl;
 }
@@ -381,51 +405,74 @@
   object-fit: cover;
 }
 
+/* Ornamental open-corner frame on front cover (no closed box line) */
+.beui-cover-border {
+  pointer-events: none;
+  position: absolute;
+  inset: 10px 10px 10px 14px;
+}
+
+.beui-cover-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-style: solid;
+  border-color: currentColor;
+  opacity: 0.45;
+}
+
+.beui-cover-corner.tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.beui-cover-corner.tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.beui-cover-corner.bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.beui-cover-corner.br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
 .beui-cover-top {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 4px 4px 0 6px;
 }
 
-.beui-cover-tag {
+.beui-cover-num {
   font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.65;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.72;
 }
 
 .beui-cover-title {
   font-family: var(--serif, "DM Serif Display", Georgia, serif);
-  font-size: 22px;
+  font-size: 21px;
   line-height: 1.12;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .beui-cover-bottom {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
+  padding: 0 4px 4px 6px;
+}
+
+.beui-cover-rule {
+  display: block;
+  width: 28px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.45;
 }
 
 .beui-cover-subtitle {
   font-family: var(--sans, "Inter", sans-serif);
-  font-size: 11px;
-  line-height: 1.35;
-  opacity: 0.78;
-}
-
-.beui-cover-author {
-  font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.72;
+  font-size: 10.5px;
+  line-height: 1.38;
+  opacity: 0.84;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .beui-cover-hinge {

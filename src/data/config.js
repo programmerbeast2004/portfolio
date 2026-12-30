@@ -30,7 +30,7 @@ export const portfolioConfig = {
     email: "apoorv.mehrotra.work@gmail.com",
     location: "India · Open to Onsite & Remote",
     available: true, // Changes the green/red dot status
-    photo_url: "/profile.jpg", // Add a URL to your photo if needed
+    photo_url: "/profile-doodle.png", // Add a URL to your photo if needed
 
     // Social links used by terminal and general site headers
     github_url: "https://github.com/programmerbeast2004",
