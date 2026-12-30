@@ -1140,7 +1140,7 @@ body.dark .h-bg-word {
 /* Hero: Pic & Socials on Left, Hero Content on Right        */
 /* Rest of the sections: Full width below the Hero           */
 /* ──────────────────────────────────────────────────────── */
-@media (min-width: 768px) and (max-width: 1024px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   #main-page {
     width: 100% !important;
     max-width: 100vw !important;
@@ -1149,37 +1149,23 @@ body.dark .h-bg-word {
 
   .split-layout {
     display: grid !important;
-    grid-template-columns: 280px minmax(0, 1fr) !important;
+    grid-template-columns: 275px minmax(0, 1fr) !important;
     max-width: 100% !important;
     width: 100% !important;
     margin: 0 auto !important;
-    column-gap: 24px !important;
-    row-gap: 32px !important;
-    padding: 85px 20px 40px !important;
+    column-gap: 28px !important;
+    padding: 20px 20px 48px !important;
     align-items: start !important;
     box-sizing: border-box !important;
-    overflow-x: clip !important;
   }
 
-  /* Unbox split columns so their children become direct grid items */
-  .split-left {
-    display: contents !important;
-  }
-
-  .split-right {
-    display: contents !important;
-  }
-
-  /* Segment 1: Pic & Socials Section placed in Column 1, Row 1 */
   #hero-profile {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
     align-items: center !important;
-    width: 280px !important;
-    max-width: 280px !important;
+    width: 275px !important;
+    max-width: 275px !important;
     min-width: 0 !important;
     padding: 0 !important;
     margin: 0 auto !important;
@@ -1191,8 +1177,8 @@ body.dark .h-bg-word {
     flex-direction: column !important;
     justify-content: flex-start !important;
     align-items: center !important;
-    width: 280px !important;
-    max-width: 280px !important;
+    width: 275px !important;
+    max-width: 275px !important;
     min-width: 0 !important;
     padding: 0 !important;
     margin: 0 auto !important;
@@ -1200,8 +1186,8 @@ body.dark .h-bg-word {
   }
 
   .h-inner-profile > div {
-    width: 280px !important;
-    max-width: 280px !important;
+    width: 275px !important;
+    max-width: 275px !important;
     box-sizing: border-box !important;
   }
 
@@ -1265,14 +1251,11 @@ body.dark .h-bg-word {
     margin-right: 4px !important;
   }
 
-  /* Segment 2: Main About Intro Segment placed in Column 2, Row 1 (Right of Profile Card) */
+  /* Segment 2: Main About Intro in sticky right column */
   #about {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
-    align-self: center !important;
     height: auto !important;
     min-height: auto !important;
     padding: 0 !important;
@@ -1337,10 +1320,9 @@ body.dark .h-bg-word {
     flex-wrap: wrap !important;
   }
 
-  /* The Rest of the Page: Spans Full Width (1 / -1) below the About Intro */
-  .split-right > *:not(#about),
-  .split-layout > .sep {
-    grid-column: 1 / -1 !important;
+  /* Keep all right-column sections flowing inside .split-right */
+  .split-right > *,
+  .split-right > .sep {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
@@ -1888,18 +1870,18 @@ body.dark .h-bg-word {
   }
 }
 
-@media (min-width: 1025px) and (max-width: 1199px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
   .split-layout {
     display: grid !important;
-    grid-template-columns: 340px 1fr !important;
+    grid-template-columns: 330px minmax(0, 1fr) !important;
     max-width: 100% !important;
     margin: 0 auto !important;
-    gap: 32px !important;
-    padding: 0 20px !important;
+    gap: 36px !important;
+    padding: 0 28px !important;
   }
 }
 
-@media (min-width: 1025px) {
+@media (min-width: 768px) {
   .h-eyebrow {
     font-size: clamp(18px, 1.85vw, 25px) !important;
     font-weight: 700 !important;
@@ -1925,10 +1907,9 @@ body.dark .h-bg-word {
 
   .split-left {
     position: sticky !important;
-    top: 80px !important;
-    /* Account for navbar */
+    top: 90px !important;
     align-self: flex-start !important;
-    height: calc(100vh - 80px) !important;
+    height: calc(100vh - 90px) !important;
     overflow: visible !important;
     display: flex !important;
     flex-direction: column !important;
@@ -1936,7 +1917,9 @@ body.dark .h-bg-word {
   }
 
   .split-right {
-    padding-top: 80px !important;
+    display: block !important;
+    min-width: 0 !important;
+    padding-top: 24px !important;
     padding-bottom: 24px !important;
   }
 
