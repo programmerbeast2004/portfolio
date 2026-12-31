@@ -242,7 +242,7 @@ export const ResumePage = () => {
             <ArrowLeft size={16} />Portfolio
           </Link>
           <h1 className="s-title resume-main-title" style={{ margin: 0, textAlign: 'center' }}>My <em>Resume</em></h1>
-          <a href={downloadUrl} target="_blank" rel="noreferrer" className="btn-s resume-dl-link" style={{ padding: '6px 14px', fontSize: '12px', height: 'auto', display: 'inline-flex', alignItems: 'center', gap: '6px', borderRadius: '6px', whiteSpace: 'nowrap' }}>
+          <a href={downloadUrl} target="_blank" rel="noreferrer" className="doodle-btn doodle-btn-hire resume-dl-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
             Download PDF
           </a>
         </div>

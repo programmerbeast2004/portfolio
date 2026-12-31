@@ -32,7 +32,7 @@ const Contact = () => {
                 href={`mailto:${personal.email}`}
                 className="cool-email"
                 style={{
-                  fontSize: 'clamp(13px, 3.7vw, 34px)',
+                  fontSize: 'clamp(13px, 2.4vw, 22px)',
                   fontWeight: '700',
                   whiteSpace: 'nowrap',
                   wordBreak: 'normal',

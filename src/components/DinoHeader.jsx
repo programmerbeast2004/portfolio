@@ -520,7 +520,7 @@ const DinoHeader = ({ mode = 'banner' }) => {
       const w = canvasRef.current?.clientWidth || 800;
       const px = isNavMode ? 1.75 : w < 420 ? 1.5 : w < 768 ? 1.85 : 2.15;
       s.dinoVy = (isNavMode ? 238 : 248) * px;
-      spawnDust(isNavMode ? 96 : 56, 5);
+      spawnDust(isNavMode ? 136 : 56, 5);
       playRetroBeep('jump', s.muted);
     }
   }, []);
@@ -642,7 +642,7 @@ const DinoHeader = ({ mode = 'banner' }) => {
       // Dynamic pixel unit & layout scaled cleanly for navbar (98px) or banner (88-124px)
       const px = isNavMode ? 1.75 : W < 420 ? 1.5 : W < 768 ? 1.85 : 2.15;
       const groundY = isNavMode ? Math.round(H - 10) : Math.round(H - Math.max(16, H * 0.18));
-      const dinoX = isNavMode ? 96 : Math.round(Math.max(20, Math.min(58, W * 0.05)));
+      const dinoX = isNavMode ? 136 : Math.round(Math.max(20, Math.min(58, W * 0.05)));
       const jumpVel = (isNavMode ? 235 : 245) * px;
       const gravity = (isNavMode ? 760 : 760) * px;
 

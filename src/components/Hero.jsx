@@ -61,18 +61,6 @@ export const HeroProfile = () => {
           theme="light"
           className="mx-auto"
         />
-        {/* Curved Cursive Human Signature centered directly under Portrait Card */}
-        <div className="hero-signature-wrap" aria-label={personal.name}>
-          <span className="hero-signature">{personal.name}</span>
-          <svg className="hero-signature-flourish" viewBox="0 0 240 16" fill="none" aria-hidden="true">
-            <path
-              d="M 8 11 Q 85 2, 165 8 T 232 6"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
       </div>
     </section>
   );
